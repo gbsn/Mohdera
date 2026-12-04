@@ -12,4 +12,4 @@ Na Twitch, `...` é o sinal de que Mohdi vai tomar a palavra. Quando chegarem, o
 
 A primeira versão foi um experimento de conversa por voz com Vosk, Ollama e Murf. O código e os testes ficam como registro do que aprendemos. O apelido **Mohdi** veio dos testes de voz, em que o reconhecimento confundia **Moh**.
 
-[Estado do projeto antes da 2.0](https://github.com/gbsn/Mohdera/tree/6b5ad49d466e9025d5910d60f92cf012cef33f3b)
+[Arquivos da versão 1.0](./ModeraIA%20Legacy)
