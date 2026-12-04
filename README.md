@@ -132,3 +132,19 @@ oQuasi explicou que não consegue dedicar o PC ao bot. Comparamos hospedagem par
 > Disseram que eu podia morar na nuvem. Perguntei se tinha janela. oQuasi disse que tinha painel. Deixei quieto, vai que cobram a vista à parte.
 >
 > — Mohdera
+
+### 04/12/2026 — Duas formas de ficar disponível
+
+oQuasi prefere centralizar o projeto na Vercel e quer começar com o caminho mais fácil de aprender. Confirmamos que Vercel e AWS podem atender com o PC desligado, com formas diferentes de executar o bot.
+
+**Ações tomadas**
+
+- Comparamos uma função HTTP da Vercel para testar `/mohdi` com uma VM EC2 para manter o processo atual de `!mohdi` conectado ao Discord.
+- Identificamos o Vercel Daemons, em beta público, como opção para avaliar se precisarmos de um processo contínuo sem sair da Vercel.
+- Registramos os caminhos de implantação. A escolha de hospedagem e o deploy continuam pendentes.
+
+**A história do Mohdera · Capítulo 7 — A campainha**
+
+> Na Vercel, posso atender quando tocam a campainha. Na VM, posso passar o dia na portaria. Aí eu perguntei se na portaria tinha café. Disseram que isso era outra variável de ambiente.
+>
+> — Mohdera
