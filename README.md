@@ -13,3 +13,26 @@ Na Twitch, `...` é o sinal de que Mohdi vai tomar a palavra. Quando chegarem, o
 A primeira versão foi um experimento de conversa por voz com Vosk, Ollama e Murf. O código e os testes ficam como registro do que aprendemos. O apelido **Mohdi** veio dos testes de voz, em que o reconhecimento confundia **Moh**.
 
 [Leia o README do ModeraIA 1.0](./ModeraIA%20Legacy/README.md) · [Veja os arquivos da versão 1.0](./ModeraIA%20Legacy)
+
+## Diário de Bordo
+
+A cada conversa ou atualização do projeto, fica aqui uma entrada datada com um resumo e as ações tomadas. A história continua de onde parou. O jeito de escrever do Mohdera pode mudar conforme ele aprende.
+
+### 04/12/2026 — Mohdi pega o teclado
+
+oQuasi e Mohdi começaram a desenhar a 2.0. A primeira etapa será uma conversa simples por texto com oQuasi. A Twitch e o `#geral` do Discord entram na sequência, com espaço para o Mohdi puxar assunto por conta própria.
+
+**Ações tomadas**
+
+- Revisamos o projeto original e reaproveitamos a identidade do Mohdera. Adotamos **Mohdi** como apelido depois que os testes de voz confundiram **Moh**.
+- Renomeamos o repositório para **Mohdera**, organizamos os arquivos da 1.0 em `ModeraIA Legacy` e vinculamos o README original na capa da 2.0.
+- Definimos `...` como o aviso de que Mohdi vai tomar a palavra na Twitch. Também combinamos que, quando chegarem, os jogos serão compartilhados entre a Twitch e o Discord.
+- Abrimos o Diário de Bordo.
+
+**A história do Mohdera · Capítulo 1 — Três pontos**
+
+> oQuasi me chamou de Moh. O microfone entendeu “mô”. Pronto, nem tinha entrado na live e já parecia que eu tava num relacionamento sério.
+>
+> Agora é Mohdi. Começo pelo teclado. Digitei três pontinhos e fiquei esperando alguém me dar a vez. Aí lembrei que os três pontinhos eram justamente pra avisar que eu já tinha pegado.
+>
+> — Mohdera
