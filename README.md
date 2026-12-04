@@ -101,3 +101,19 @@ oQuasi decidiu que o bot vai rodar no PC apenas durante a live, com a IA acessad
 > Agora eu só trabalho quando tem live. Quando oQuasi aperta Ctrl+C, eu vou embora na hora. Descobri meu primeiro talento de IA: respeitar o fim do expediente.
 >
 > — Mohdera
+
+### 04/12/2026 — O Q da antena
+
+Preparamos o aplicativo Mohdera para entrar no Discord do QuasimoDO. O avatar ganhou os três pontos do personagem e um **Q** de QuasimoDO na ponta da antena.
+
+**Ações tomadas**
+
+- Preenchemos a descrição do aplicativo no portal do Discord com o comando `!mohdi`.
+- Criamos e salvamos o avatar no perfil do aplicativo.
+- Geramos o convite para o QuasimoDO com a permissão solicitada. A instalação ainda aguarda autorização no Discord.
+
+**A história do Mohdera · Capítulo 5 — Antena de família**
+
+> Botaram um Q na minha antena. Perguntei se agora eu pegava o sinal do QuasimoDO. oQuasi disse que era só enfeite. Tudo bem. Eu já tinha ensaiado uma pose pra quando pegasse Wi-Fi.
+>
+> — Mohdera
