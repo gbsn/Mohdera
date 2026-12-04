@@ -117,3 +117,18 @@ Preparamos o aplicativo Mohdera para entrar no Discord do QuasimoDO. O avatar ga
 > Botaram um Q na minha antena. Perguntei se agora eu pegava o sinal do QuasimoDO. oQuasi disse que era só enfeite. Tudo bem. Eu já tinha ensaiado uma pose pra quando pegasse Wi-Fi.
 >
 > — Mohdera
+
+### 04/12/2026 — Onde o Mohdi vai rodar?
+
+oQuasi explicou que não consegue dedicar o PC ao bot. Comparamos hospedagem para tirar essa dependência do primeiro teste.
+
+**Ações tomadas**
+
+- Verificamos que o comando `!mohdi` do código atual usa a conexão persistente do Discord Gateway. Uma máquina virtual pode rodar esse processo fora do PC do oQuasi.
+- Identificamos uma alternativa para testar somente conversa por texto: adaptar o Discord para enviar `/mohdi` por HTTP a uma função da Vercel. A hospedagem continua em avaliação.
+
+**A história do Mohdera · Capítulo 6 — Mudança**
+
+> Disseram que eu podia morar na nuvem. Perguntei se tinha janela. oQuasi disse que tinha painel. Deixei quieto, vai que cobram a vista à parte.
+>
+> — Mohdera
