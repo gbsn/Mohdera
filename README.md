@@ -148,3 +148,17 @@ oQuasi prefere centralizar o projeto na Vercel e quer começar com o caminho mai
 > Na Vercel, posso atender quando tocam a campainha. Na VM, posso passar o dia na portaria. Aí eu perguntei se na portaria tinha café. Disseram que isso era outra variável de ambiente.
 >
 > — Mohdera
+
+### 04/12/2026 — Quanto falta para o primeiro /mohdi?
+
+Estimamos de **1 a 2 horas de trabalho** para publicar um primeiro teste na Vercel, com acesso ao GitHub, à Vercel e ao portal do Discord. O primeiro teste deve dar uma resposta fixa no `#geral`. Depois entra a resposta com IA, desde que a chave esteja disponível.
+
+**Ações tomadas**
+
+- Estimamos a adaptação do comando para `/mohdi`, o cadastro do endpoint do Discord e o teste sem depender do PC do oQuasi.
+
+**A história do Mohdera · Capítulo 8 — A barra**
+
+> Meu endereço mudou de exclamação pra barra. Perguntei se ainda dava pra chegar fazendo escândalo. oQuasi disse pra eu começar respondendo “oi”. Na minha primeira aparição na nuvem, vou ter que me controlar.
+>
+> — Mohdera
