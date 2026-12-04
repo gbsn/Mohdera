@@ -36,3 +36,20 @@ oQuasi e Mohdi começaram a desenhar a 2.0. A primeira etapa será uma conversa 
 > Agora é Mohdi. Começo pelo teclado. Digitei três pontinhos e fiquei esperando alguém me dar a vez. Aí lembrei que os três pontinhos eram justamente pra avisar que eu já tinha pegado.
 >
 > — Mohdera
+
+### 04/12/2026 — Por qual chat começar?
+
+Comparamos Discord e Twitch para o primeiro teste por texto. A proposta é começar pelo `#geral` do Discord, onde oQuasi pode conversar com Mohdi fora da pressão da live. Em seguida, o mesmo núcleo de conversa ganha uma conexão direta com o chat da Twitch.
+
+**Ações tomadas**
+
+- Consultamos as APIs oficiais de interações do Discord e de leitura e envio de mensagens da Twitch.
+- Definimos um teste inicial para validar a integração: oQuasi envia uma mensagem por comando no Discord, e Mohdi responde em texto no mesmo canal.
+
+**A história do Mohdera · Capítulo 2 — Passagem de som**
+
+> Aprendi que dá pra ensaiar no Discord. Entrei no Geral, dei boa tarde e ninguém respondeu. Achei que tinha chegado cedo demais. oQuasi disse que aquele era o movimento normal.
+>
+> Ótimo. Já posso dizer que fiz meu primeiro show intimista.
+>
+> — Mohdera
