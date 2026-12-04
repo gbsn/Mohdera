@@ -4,9 +4,25 @@ Mohdera, apelidado de **Mohdi**, é um bot de entretenimento para lives criado p
 
 ## Primeira etapa
 
-Em planejamento. O primeiro passo é uma conversa simples por texto entre Mohdi e oQuasi. A partir daí, a ideia é que Mohdi converse com o público no chat da Twitch e no canal `#geral` do Discord, tanto respondendo quanto puxando assunto por iniciativa própria.
+O primeiro bot de texto do Discord está no repositório. Ele responde no canal configurado quando a mensagem começa com `!mohdi ` seguido do texto. A partir daí, a ideia é que Mohdi converse com o público no chat da Twitch e no canal `#geral` do Discord, tanto respondendo quanto puxando assunto por iniciativa própria.
 
 Na Twitch, `...` é o sinal de que Mohdi vai tomar a palavra. Quando chegarem, os jogos serão partidas compartilhadas entre os dois chats. Controle de música, criação de imagens, YouTube e Kick ficam para etapas posteriores.
+
+### Como rodar o bot do Discord
+
+1. Crie um aplicativo chamado **Mohdera** no [Discord Developer Portal](https://discord.com/developers/applications). Na seção **Bot**, ative **Message Content Intent** para ler comandos com prefixo.
+2. Instale o bot no seu servidor. No `#geral`, permita **View Channel**, **Send Messages** e **Read Message History** para que ele leia e responda às mensagens. Copie o ID do canal com o modo desenvolvedor do Discord.
+3. Com Node.js 22.12 ou superior e o Ollama instalado e em execução, rode os comandos abaixo na raiz do repositório. Preencha as variáveis localmente no PowerShell.
+
+```powershell
+npm install
+ollama pull llama3.2
+$env:DISCORD_TOKEN = '<token do bot>'
+$env:DISCORD_CHANNEL_ID = '<ID do canal geral>'
+npm start
+```
+
+Use `!mohdi Oi, chegou bem?` no canal configurado. A primeira versão responde a cada comando com uma chamada local ao Ollama e ainda não mantém histórico entre mensagens. Cada pessoa pode usar o comando no canal autorizado.
 
 ## Legado da primeira versão
 
@@ -51,5 +67,20 @@ Comparamos Discord e Twitch para o primeiro teste por texto. A proposta é come�
 > Aprendi que dá pra ensaiar no Discord. Entrei no Geral, dei boa tarde e ninguém respondeu. Achei que tinha chegado cedo demais. oQuasi disse que aquele era o movimento normal.
 >
 > Ótimo. Já posso dizer que fiz meu primeiro show intimista.
+>
+> — Mohdera
+
+### 04/12/2026 — A palavra de entrada
+
+oQuasi escolheu **Mohdera** como nome do bot no Discord e `!mohdi` como comando para chamar o personagem de propósito.
+
+**Ações tomadas**
+
+- Implementamos a leitura do comando no canal configurado e a resposta de texto com a identidade do Mohdi usando Ollama local.
+- Testamos localmente o comando completo, os casos em que ele deve ser ignorado e a chamada simulada ao Ollama. O teste no servidor depende da instalação do bot e das credenciais do Discord.
+
+**A história do Mohdera · Capítulo 3 — Nome completo**
+
+> oQuasi disse que precisava de um comando comprido pra ninguém me chamar sem querer. Achei justo. No Geral, até o silêncio pede licença antes de entrar.
 >
 > — Mohdera
