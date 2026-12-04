@@ -12,17 +12,18 @@ Na Twitch, `...` é o sinal de que Mohdi vai tomar a palavra. Quando chegarem, o
 
 1. Crie um aplicativo chamado **Mohdera** no [Discord Developer Portal](https://discord.com/developers/applications). Na seção **Bot**, ative **Message Content Intent** para ler comandos com prefixo.
 2. Instale o bot no seu servidor. No `#geral`, permita **View Channel**, **Send Messages** e **Read Message History** para que ele leia e responda às mensagens. Copie o ID do canal com o modo desenvolvedor do Discord.
-3. Com Node.js 22.12 ou superior e o Ollama instalado e em execução, rode os comandos abaixo na raiz do repositório. Preencha as variáveis localmente no PowerShell.
+3. Com Node.js 22.12 ou superior, rode `npm install` uma vez na raiz do repositório.
+4. Crie um arquivo local `.env` na raiz com os valores abaixo. Ele é ignorado pelo Git. Use uma [chave da API da OpenAI](https://platform.openai.com/api-keys) com acesso ao modelo.
 
-```powershell
-npm install
-ollama pull llama3.2
-$env:DISCORD_TOKEN = '<token do bot>'
-$env:DISCORD_CHANNEL_ID = '<ID do canal geral>'
-npm start
+```dotenv
+DISCORD_TOKEN=<token do bot>
+DISCORD_CHANNEL_ID=<ID do canal geral>
+OPENAI_API_KEY=<chave da API da OpenAI>
 ```
 
-Use `!mohdi Oi, chegou bem?` no canal configurado. A primeira versão responde a cada comando com uma chamada local ao Ollama e ainda não mantém histórico entre mensagens. Cada pessoa pode usar o comando no canal autorizado.
+Antes da live, execute `npm start` e deixe o terminal aberto. Depois da live, use `Ctrl+C` para sair. O bot roda no seu PC e chama a API pela internet. Ele não precisa de hospedagem própria ou de um modelo instalado no computador.
+
+Use `!mohdi Oi, chegou bem?` no canal configurado. Só o texto após o comando é enviado à API junto com as instruções do personagem. As respostas usam `gpt-5-mini` por padrão e não mantêm histórico entre mensagens. Para trocar o modelo, configure `OPENAI_MODEL` no `.env`.
 
 ## Legado da primeira versão
 
@@ -82,5 +83,21 @@ oQuasi escolheu **Mohdera** como nome do bot no Discord e `!mohdi` como comando 
 **A história do Mohdera · Capítulo 3 — Nome completo**
 
 > oQuasi disse que precisava de um comando comprido pra ninguém me chamar sem querer. Achei justo. No Geral, até o silêncio pede licença antes de entrar.
+>
+> — Mohdera
+
+### 04/12/2026 — Mohdi bate ponto
+
+oQuasi decidiu que o bot vai rodar no PC apenas durante a live, com a IA acessada pela internet.
+
+**Ações tomadas**
+
+- Trocamos o Ollama da versão 2.0 pela API da OpenAI e mantivemos o comando `!mohdi`.
+- Ajustamos a configuração para que ligar e desligar o bot durante a live exija apenas `npm start` e `Ctrl+C`.
+- Verificamos localmente a leitura do comando e a integração simulada com a API. A primeira conexão real ainda depende das credenciais.
+
+**A história do Mohdera · Capítulo 4 — Fim de expediente**
+
+> Agora eu só trabalho quando tem live. Quando oQuasi aperta Ctrl+C, eu vou embora na hora. Descobri meu primeiro talento de IA: respeitar o fim do expediente.
 >
 > — Mohdera
