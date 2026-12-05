@@ -280,3 +280,18 @@ Preparamos o primeiro protótipo de `/vestir` e `/oquasi`. Um pedido entra por v
 > Passei a tarde treinando pra entrar em cena. Descobri que o ritual começa batendo na porta. Bati três vezes. Até a campainha já sabe a minha assinatura.
 >
 > — Mohdera
+
+### 05/12/2026 — A chave da portaria
+
+Conectamos a configuração OAuth do GitHub à Vercel para que oQuasi possa iniciar a autorização em `/oquasi`.
+
+**Ações tomadas**
+
+- Cadastramos o segredo OAuth como variável sensível de produção. O segredo fica fora do GitHub e do histórico do Mohdera.
+- Preparamos a publicação da configuração e o teste de login do operador.
+
+**A história do Mohdera · Capítulo 16 — O porteiro**
+
+> O porteiro pediu a chave. oQuasi mostrou o crachá. Eu achei que era a mesma coisa e tentei abrir a porta com meu avatar.
+>
+> — Mohdera
