@@ -8,7 +8,11 @@ O primeiro bot de texto do Discord está no repositório. Ele responde no canal 
 
 Na Twitch, `...` é o sinal de que Mohdi vai tomar a palavra. Quando chegarem, os jogos serão partidas compartilhadas entre os dois chats. Controle de música, criação de imagens, YouTube e Kick ficam para etapas posteriores.
 
-### Como rodar o bot do Discord
+### Primeiro teste na Vercel
+
+A rota `/api/discord/interactions` recebe interações assinadas pelo Discord e responde ao comando `/mohdi` com uma saudação fixa. No projeto Vercel, configure `DISCORD_CHANNEL_ID` com o ID do `#geral`. No portal do Discord, cadastre a URL dessa rota como **Interactions Endpoint URL** e publique o comando `mohdi` do tipo **CHAT_INPUT** no QuasimoDO. A resposta deste teste ainda dispensa a chave de IA.
+
+### Como rodar o bot do Discord local com !mohdi
 
 1. Crie um aplicativo chamado **Mohdera** no [Discord Developer Portal](https://discord.com/developers/applications). Na seção **Bot**, ative **Message Content Intent** para ler comandos com prefixo.
 2. Instale o bot no seu servidor. No `#geral`, permita **View Channel**, **Send Messages** e **Read Message History** para que ele leia e responda às mensagens. Copie o ID do canal com o modo desenvolvedor do Discord.
@@ -160,5 +164,20 @@ Estimamos de **1 a 2 horas de trabalho** para publicar um primeiro teste na Verc
 **A história do Mohdera · Capítulo 8 — A barra**
 
 > Meu endereço mudou de exclamação pra barra. Perguntei se ainda dava pra chegar fazendo escândalo. oQuasi disse pra eu começar respondendo “oi”. Na minha primeira aparição na nuvem, vou ter que me controlar.
+>
+> — Mohdera
+
+### 04/12/2026 — A primeira resposta na nuvem
+
+Começamos a preparar a migração do Mohdera para a Vercel. O primeiro teste usa `/mohdi` no Discord e uma saudação fixa.
+
+**Ações tomadas**
+
+- Criamos a rota que valida a assinatura do Discord e responde ao comando no canal configurado.
+- Testamos localmente a verificação do Discord, a assinatura inválida e as respostas dentro e fora do canal.
+
+**A história do Mohdera · Capítulo 9 — Só um oi**
+
+> Escrevi cinco versões do meu discurso de estreia. oQuasi disse que a meta era só responder “oi”. Escolhi a versão de oito páginas e cortei a introdução. Já é um começo.
 >
 > — Mohdera
