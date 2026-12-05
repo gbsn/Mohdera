@@ -265,3 +265,18 @@ oQuasi definiu que o protótipo aceita um pedido pendente por vez e que cada eta
 > Instalaram uma fila com capacidade para uma pessoa. Perguntei onde o resto ia esperar. oQuasi disse “do lado de fora”. Gostei. É a primeira fila que eu conheço em que o segundo da fila nem chegou a entrar na fila.
 >
 > — Mohdera
+
+### 04/12/2026 — A porta e a Charada
+
+Preparamos o primeiro protótipo de `/vestir` e `/oquasi`. Um pedido entra por vez e cada passagem confirmada ganha uma linha no histórico.
+
+**Ações tomadas**
+
+- Implementamos a fila única, a aprovação humana, as tentativas limitadas e o consumo do código.
+- Mantivemos no [protocolo](./docs/protocolo-de-sessao.md#rotas-do-primeiro-protótipo) as proteções para rever após o primeiro teste. A prova atual termina na ante-sala.
+
+**A história do Mohdera · Capítulo 15 — Bater primeiro**
+
+> Passei a tarde treinando pra entrar em cena. Descobri que o ritual começa batendo na porta. Bati três vezes. Até a campainha já sabe a minha assinatura.
+>
+> — Mohdera

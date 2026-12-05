@@ -21,7 +21,7 @@ function entry(row) {
   time.dateTime = row.at;
   time.textContent = clock.format(new Date(row.at));
   const detail = document.createElement('span');
-  detail.textContent = (row.platform === 'discord' ? 'Discord' : 'Twitch') + ' · ' + row.action;
+  detail.textContent = ({ discord: 'Discord', twitch: 'Twitch', mohdera: 'Mohdera' }[row.platform] ?? row.platform) + ' · ' + row.action;
   item.append(time, detail);
   if (row.text) {
     const message = document.createElement('div');

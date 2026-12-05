@@ -57,6 +57,14 @@ O registro da abertura inclui um identificador da sessão, o horário, o identif
 - **Limites da vaga única.** Ela protege a fila e o histórico da repetição de pedidos aceitos. A Vercel ainda recebe as requisições que tenta recusar. Proteção contra volume de tráfego é uma camada separada.
 - **Publicação.** A chave fixa da API é um caminho independente da Charada. Enquanto estiver ativa, o protótipo da autorização deve ser testado sem depender das credenciais reais de publicação. A regra de sessão só pode ser verificada de ponta a ponta no envio quando o caminho antigo estiver desativado ou sujeito à mesma validação.
 
+## Rotas do primeiro protótipo
+
+- `/vestir` abre a porta. `POST /api/ritual?action=open` cria um pedido com dez minutos para avaliação. Uma segunda tentativa de abrir pedido simultâneo recebe `409`.
+- `/oquasi` autentica o proprietário pelo GitHub e pede o PIN. Ele escolhe o pedido, inventa um código de seis dígitos, autoriza e entrega o código à IA. A Charada autorizada expira em dois minutos ou após três erros.
+- `POST /api/ritual?action=answer` recebe `reference` e `code` em JSON. O código bem-sucedido é consumido e abre a ante-sala. O consumo e a fila usam escrita condicional no Blob privado. A confirmação aguarda a gravação dos eventos.
+- A autenticação do operador exige `MOHDERA_GITHUB_CLIENT_ID`, `MOHDERA_GITHUB_CLIENT_SECRET`, `MOHDERA_RITUAL_SECRET` e `MOHDERA_PIN_DIGEST` na Vercel. Cadastre o callback `https://mohdera.vercel.app/api/ritual?action=callback` no aplicativo OAuth. O PIN fica fora do código e do histórico.
+- **Pendências pós-teste.** Vincular o resgate criptograficamente à IA que abriu o pedido, validar o workflow exato do GitHub e ligar a abertura de sessão após o registro obrigatório. Até essa integração, a ante-sala encerra a prova do ritual. A rota antiga de publicação é independente, e o teste do ritual dispensa credenciais de Discord e Twitch.
+
 ## Migração e teste de aceite
 
 - Criar a política privada de controle e o cadastro do primeiro cliente.
