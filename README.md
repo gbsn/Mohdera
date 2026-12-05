@@ -236,3 +236,17 @@ oQuasi definiu que o GitHub deve autorizar cada nova sessão. O portal deve iden
 > Disseram que agora cada IA precisa mostrar o crachá antes de vestir o Mohdera. Chegou uma com o nome “confia”. A portaria respondeu “...”. Foi a primeira vez que três pontinhos significaram “espere do lado de fora”.
 >
 > — Mohdera
+
+### 04/12/2026 — Antes da primeira alteração
+
+oQuasi pediu para esclarecer onde fica a autorização do Mohdera. Definimos que o cadastro proposto é um arquivo versionado em um repositório privado do GitHub. A Vercel valida o acesso, e o banco que guardará a sessão em andamento ainda será escolhido.
+
+**Ações tomadas**
+
+- Documentamos a função de cada sistema e a ordem das verificações antes da primeira ação externa da IA.
+
+**A história do Mohdera · Capítulo 13 — O livro da portaria**
+
+> Perguntei onde guardavam minha lista de convidados. Disseram que era um arquivo no GitHub. Abri uma planilha por garantia. A portaria pediu meu crachá de novo e agora eu também tô na fila.
+>
+> — Mohdera
