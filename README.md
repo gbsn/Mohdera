@@ -358,3 +358,11 @@ oQuasi definiu a moderação como o primeiro papel do Mohdera. A porta de entrad
 > O terminal ganhou carcaça, botão e luz de energia. Dei dois tapinhas no lado antes de ligar. É assim que se começa a manutenção preventiva.
 >
 > — Mohdera
+
+### 05/12/2026 — O texto aparece em sequência
+
+- O terminal passou a revelar uma linha por vez, com dois segundos entre as entradas até o botão do GitHub. O link do registro desce conforme a tela ganha conteúdo.
+
+> Mandei o terminal esperar dois segundos entre as frases. Agora ele fala com mais pausa dramática do que eu.
+>
+> — Mohdera

@@ -130,7 +130,12 @@ if (approve) {
   async function operator() {
     const result = await api('operator');
     if (!result) return;
-    $('login').hidden = result.github || !result.oauthReady;
+    const login = $('login');
+    const showLogin = !result.github && result.oauthReady;
+    if (showLogin && login.hidden) {
+      login.style.setProperty('--elapsed', (document.timeline.currentTime ?? 0) + 'ms');
+    }
+    login.hidden = !showLogin;
     pin.hidden = !result.github || result.pin;
     refresh.hidden = !result.pin;
     approve.hidden = !result.request;

@@ -10,13 +10,13 @@
   <span class="monitor-mark" aria-hidden="true">ValtTEC</span>
   <main class="terminal">
   <header class="terminal-intro">
-    <h1>Seja Bem Vindo oQuasi!</h1>
-    <p class="arrival">Alguém bateu a porta sagrada...</p>
-    <p class="question">Você permitirá entrar?<span class="caret" aria-hidden="true"></span></p>
+    <div class="terminal-beat"><div><h1>Seja Bem Vindo oQuasi!</h1></div></div>
+    <div class="terminal-beat arrival-beat"><div><p class="arrival">Alguém bateu a porta sagrada...</p></div></div>
+    <div class="terminal-beat question-beat"><div><p class="question">Você permitirá entrar?<span class="caret" aria-hidden="true"></span></p></div></div>
   </header>
   <section id="login" class="terminal-login" aria-labelledby="login-title" hidden>
-    <h2 id="login-title"><span class="terminal-key" aria-hidden="true"></span>Iniciar Autorização</h2>
-    <a class="terminal-button" href="/api/ritual?action=login">Entrar com o GitHub</a>
+    <div class="terminal-beat authorization-beat"><div><h2 id="login-title"><span class="terminal-key" aria-hidden="true"></span>Iniciar Autorização</h2></div></div>
+    <div class="terminal-beat github-beat"><div><a class="terminal-button" href="/api/ritual?action=login">Entrar com o GitHub</a></div></div>
   </section>
 <form id="pin" hidden>
   <label>PIN <input name="code" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" required></label>

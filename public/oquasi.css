@@ -28,8 +28,8 @@ body { min-height:100vh; display:grid; align-items:start; padding:clamp(.65rem,5
   vertical-align:-.1em; background:currentColor; box-shadow:0 0 .4rem #60ff74;
   animation:blink 1.2s steps(1,end) infinite;
 }
-.terminal-login { margin:2.05rem 0 1.1rem }
-.terminal-login h2 { display:flex; align-items:center; gap:.65rem; margin:0 0 .8rem; font-size:1.08rem; font-weight:600 }
+.terminal-login { margin:0 }
+.terminal-login h2 { display:flex; align-items:center; gap:.65rem; margin:2.05rem 0 .8rem; font-size:1.08rem; font-weight:600 }
 .terminal-key { width:1.55rem; height:1.05rem; position:relative; display:inline-block; flex:none; animation:key-signal 2s ease-in-out infinite }
 .terminal-key::before,.terminal-key::after { content:""; position:absolute; box-sizing:border-box }
 .terminal-key::before { width:.7rem; height:.7rem; top:.175rem; left:0; border:2px solid currentColor; border-radius:50% }
@@ -68,3 +68,25 @@ body { min-height:100vh; display:grid; align-items:start; padding:clamp(.65rem,5
 .vent { width:4.1rem; height:.6rem; border-radius:.15rem; background:repeating-linear-gradient(90deg,#232419 0 3px,transparent 3px 7px); opacity:.8 }
 .signal { width:.42rem; height:.42rem; border-radius:50%; background:#9bed75; box-shadow:0 0 .55rem #9bed7580 }
 .dial { width:1.05rem; height:1.05rem; border-radius:50%; border:1px solid #a29673; background:linear-gradient(140deg,#83795c,#312d21); box-shadow:0 .12rem .2rem #120f0b80 }
+
+.terminal-beat {
+  display:grid;
+  grid-template-rows:0fr;
+  visibility:hidden;
+  opacity:0;
+  animation:terminal-reveal .55s var(--beat,0s) ease-out both;
+}
+.terminal-beat > div { min-height:0; overflow:hidden; animation:terminal-unclip .55s var(--beat,0s) forwards }
+.arrival-beat { --beat:2s }
+.question-beat { --beat:4s }
+.authorization-beat { --beat:calc(6s - var(--elapsed,0s)) }
+.github-beat { --beat:calc(8s - var(--elapsed,0s)) }
+@keyframes terminal-reveal {
+  from { grid-template-rows:0fr; visibility:visible; opacity:0 }
+  to { grid-template-rows:1fr; visibility:visible; opacity:1 }
+}
+@keyframes terminal-unclip { from { overflow:hidden } to { overflow:visible } }
+@media(prefers-reduced-motion:reduce) {
+  .terminal-beat { animation:none; grid-template-rows:1fr; visibility:visible; opacity:1 }
+  .terminal-beat > div { animation:none; overflow:visible }
+}
