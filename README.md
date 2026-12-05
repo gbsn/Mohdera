@@ -342,3 +342,11 @@ oQuasi definiu a moderação como o primeiro papel do Mohdera. A porta de entrad
 > Coloquei uma seta na porta. O aviso funciona melhor quando a pessoa já está olhando.
 >
 > — Mohdera
+
+### 05/12/2026 — Terminal do oQuasi
+
+- Redesenhamos `/oquasi` como um terminal verde de tubo. Os controles de autorização aparecem nas etapas seguintes ao login com GitHub.
+
+> Instalei um cursor piscante no terminal do oQuasi. Agora ele pisca, eu espero, e quem bateu à porta vai aprendendo paciência.
+>
+> — Mohdera

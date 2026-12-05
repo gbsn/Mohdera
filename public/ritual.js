@@ -144,7 +144,7 @@ if (approve) {
     statusLine.textContent = !result.oauthReady ? 'O login do GitHub ainda está em configuração.'
       : result.request ? 'Pedido ' + result.request.reference + ' · ' +
         (result.request.status === 'pending' ? 'aguardando oQuasi' : 'Charada dada')
-      : result.pin ? 'Nenhum pedido aberto.' : result.github ? 'Confirme seu PIN.' : 'Entre com GitHub.';
+      : result.pin ? 'Nenhum pedido aberto.' : result.github ? 'Confirme seu PIN.' : '';
   }
   pin.elements.code.required = true;
   approve.elements.code.required = true;

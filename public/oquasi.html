@@ -5,9 +5,17 @@
 <meta name="referrer" content="no-referrer">
 <title>oQuasi · Mohdera</title>
 <link rel="stylesheet" href="/ritual.css">
-<main>
-<h1>oQuasi<span>...</span></h1>
-<a id="login" href="/api/ritual?action=login" hidden>Entrar com GitHub</a>
+<link rel="stylesheet" href="/oquasi.css">
+<main class="terminal">
+  <header class="terminal-intro">
+    <h1>Seja Bem Vindo oQuasi!</h1>
+    <p class="arrival">Alguém bateu a porta sagrada...</p>
+    <p class="question">Você permitirá entrar?<span class="caret" aria-hidden="true"></span></p>
+  </header>
+  <section id="login" class="terminal-login" aria-labelledby="login-title" hidden>
+    <h2 id="login-title"><span class="terminal-key" aria-hidden="true"></span>Iniciar Autorização</h2>
+    <a class="terminal-button" href="/api/ritual?action=login">Entrar com o GitHub</a>
+  </section>
 <form id="pin" hidden>
   <label>PIN <input name="code" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" required></label>
   <button>Confirmar PIN</button>
@@ -23,7 +31,7 @@
 </form>
 <button id="refresh" type="button" hidden>Ver pedido atual</button>
 <p id="status" role="status" aria-live="polite"></p>
-<a href="/">Ver registro</a>
+<a class="terminal-return" href="/">Ver registro</a>
 </main>
 <script src="/ritual.js" defer></script>
 </html>

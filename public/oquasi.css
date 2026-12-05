@@ -1,0 +1,49 @@
+:root {
+  font: 16px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color: #a7ff94;
+  background: #030604;
+  color-scheme: dark;
+}
+body { min-height:100vh; display:grid; align-items:start; padding:clamp(.65rem,5vw,4rem) }
+.terminal {
+  width:min(100%,54rem); max-width:none; box-sizing:border-box;
+  min-height: min(38rem, 90vh); padding:clamp(1.25rem,5vw,4rem);
+  position:relative; isolation:isolate; overflow:hidden;
+  border:1px solid #395044; border-radius:clamp(.85rem,2.7vw,1.55rem);
+  background:radial-gradient(ellipse at 45% 42%,#09180f,#030705 76%);
+  box-shadow:inset 0 0 3rem #000b,0 0 0 .35rem #111913,0 1rem 4rem #000b;
+  text-shadow:0 0 .45rem #56ff745c;
+}
+.terminal::after {
+  position:absolute; inset:0; z-index:2; pointer-events:none; content:"";
+  background:repeating-linear-gradient(to bottom,transparent 0 2px,#0003 2px 3px);
+}
+.terminal h1 { color:#beffad; font-size:clamp(1.6rem,5vw,3.25rem); letter-spacing:-.05em; text-wrap:balance }
+.terminal p { margin:0 }
+.terminal .arrival { margin-top:1.05rem; font-size:clamp(1.02rem, 3.5vw,1.35rem) }
+.terminal .question { margin-top:.65rem; font-size:clamp(.92rem, 3vw,1.06rem); color:#89e58a }
+.terminal-intro { animation:phosphor 6.7s infinite }
+.caret {
+  display:inline-block; width:.55em; height:.95em; margin-left:.44em;
+  vertical-align:-.1em; background:currentColor; box-shadow:0 0 .4rem #60ff74;
+  animation:blink 1.2s steps(1,end) infinite;
+}
+.terminal-login { margin:2.05rem 0 1.1rem }
+.terminal-login h2 { display:flex; align-items:center; gap:.65rem; margin:0 0 .8rem; font-size:1.08rem; font-weight:600 }
+.terminal-key { width:1.55rem; height:1.05rem; position:relative; display:inline-block; flex:none; animation:key-signal 2s ease-in-out infinite }
+.terminal-key::before,.terminal-key::after { content:""; position:absolute; box-sizing:border-box }
+.terminal-key::before { width:.7rem; height:.7rem; top:.175rem; left:0; border:2px solid currentColor; border-radius:50% }
+.terminal-key::after { left:.61rem; top:.475rem; width:.9rem; height:.45rem; border-top:2px solid currentColor; border-right:2px solid currentColor; box-shadow:inset -.22rem 0 #112219 }
+.terminal .terminal-button,.terminal button,.terminal input {
+  border:1px solid #699a63; border-radius:0; background:#08180d; color:#b4fca3; font:inherit;
+  box-shadow:inset 0 0 .55rem #2f653b3d;
+}
+.terminal .terminal-button { display:inline-block; padding:.55rem .85rem; text-decoration:none }
+.terminal :is(button,.terminal-button):hover { color:#dcffd0; background:#183420 }
+.terminal :is(button,.terminal-button,input,a):focus-visible { outline:2px solid #b9ff9d; outline-offset:3px }
+.terminal #status { color:#a7ff94; margin:.9rem 0; min-height:1.4rem }
+.terminal-return { color:#8ce28a; text-underline-offset:.22em }
+@keyframes blink { 50% { opacity:0 } }
+@keyframes phosphor { 0%,92%,96%,100% { opacity:1 } 94%,98% { opacity:.8 } }
+@keyframes key-signal { 50% { transform:translateY(-.18rem) rotate(-12deg); opacity:.7 } }
+@media(prefers-reduced-motion:reduce) { .terminal-intro,.caret,.terminal-key { animation:none } }
