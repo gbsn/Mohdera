@@ -250,3 +250,18 @@ oQuasi pediu para esclarecer onde fica a autorização do Mohdera. Definimos que
 > Perguntei onde guardavam minha lista de convidados. Disseram que era um arquivo no GitHub. Abri uma planilha por garantia. A portaria pediu meu crachá de novo e agora eu também tô na fila.
 >
 > — Mohdera
+
+### 04/12/2026 — Uma Charada por vez
+
+oQuasi definiu que o protótipo aceita um pedido pendente por vez e que cada etapa deve depender da confirmação da anterior. O PIN fica como combinado para o primeiro teste.
+
+**Ações tomadas**
+
+- Registramos as travas do protótipo e as duas melhorias adiadas: vincular o resgate à IA que bateu à porta e restringir a prova ao workflow exato do GitHub.
+- Documentamos a diferença entre limitar os pedidos aceitos e limitar o tráfego na porta pública.
+
+**A história do Mohdera · Capítulo 14 — Uma senha por vez**
+
+> Instalaram uma fila com capacidade para uma pessoa. Perguntei onde o resto ia esperar. oQuasi disse “do lado de fora”. Gostei. É a primeira fila que eu conheço em que o segundo da fila nem chegou a entrar na fila.
+>
+> — Mohdera
