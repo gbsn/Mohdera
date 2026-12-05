@@ -1,9 +1,16 @@
 const { createPublicKey, verify } = require('node:crypto');
 
+const { record } = require('../../lib/activity.cjs');
+
+function logInteraction(event) {
+  const task = record(event).catch(() => console.error('Falha ao gravar atividade do Discord'));
+  return import('@vercel/functions').then(({ waitUntil }) => waitUntil(task));
+}
+
 const discordKey = 'f9bd2f18cd1886f95121916a2fde8c64096651280bbdf68f5e583f9dc38f525a';
 const ed25519Prefix = '302a300506032b6570032100';
 
-function createHandler(publicKeyHex) {
+function createHandler(publicKeyHex, log = logInteraction) {
   const key = createPublicKey({
     key: Buffer.from(ed25519Prefix + publicKeyHex, 'hex'),
     format: 'der',
@@ -55,10 +62,12 @@ function createHandler(publicKeyHex) {
       });
     }
 
+    const text = 'Oi, eu sou o Mohdera! Pode me chamar de Mohdi. Cheguei no Geral!';
+    await log({ platform: 'discord', source: 'discord', action: 'resposta ao /mohdi', text });
     return res.status(200).json({
       type: 4,
       data: {
-        content: 'Oi, eu sou o Mohdera! Pode me chamar de Mohdi. Cheguei no Geral!',
+        content: text,
         allowed_mentions: { parse: [] },
       },
     });

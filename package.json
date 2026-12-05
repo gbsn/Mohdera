@@ -9,6 +9,8 @@
     "start": "node --env-file=.env bot.mjs"
   },
   "dependencies": {
-    "discord.js": "14.28.1"
+    "discord.js": "14.28.1",
+    "@vercel/blob": "2.9.0",
+    "@vercel/functions": "3.12.1"
   }
 }

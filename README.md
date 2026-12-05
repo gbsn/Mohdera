@@ -12,6 +12,15 @@ Na Twitch, `...` é o sinal de que Mohdi vai tomar a palavra. Quando chegarem, o
 
 A rota `/api/discord/interactions` recebe interações assinadas pelo Discord e responde ao comando `/mohdi` com uma saudação fixa. No projeto Vercel, configure `DISCORD_CHANNEL_ID` com o ID do `#geral`. No portal do Discord, cadastre a URL dessa rota como **Interactions Endpoint URL** e publique o comando `mohdi` do tipo **CHAT_INPUT** no QuasimoDO. A resposta deste teste ainda dispensa a chave de IA.
 
+### Portal e integração da IA
+
+O projeto Vercel hospeda a página de registro na raiz e as APIs no mesmo domínio. O histórico fica em um Vercel Blob privado, por data no fuso de São Paulo. A página consulta novas linhas a cada cinco segundos enquanto o dia atual estiver aberto.
+
+- `GET /api/activity?date=AAAA-MM-DD` usa a chave `MOHDERA_ACTIVITY_KEY` como Bearer. O navegador pede essa chave para ler o registro.
+- `POST /api/speak` usa uma chave separada, `MOHDERA_SPEAK_KEY`. A IA envia um JSON como `{"platform":"twitch","text":"E aí, chat?","interrupt":true}`. `interrupt` é opcional e, na Twitch, envia `...` antes do texto. Use `"discord"` para publicar no canal configurado do Discord.
+- O Discord usa `DISCORD_CHANNEL_ID` e `DISCORD_TOKEN` para publicações da IA. A Twitch usa `TWITCH_CLIENT_ID`, `TWITCH_CHAT_TOKEN`, `TWITCH_BROADCASTER_ID` e `TWITCH_BOT_ID`. O token de chat precisa ter as autorizações de envio adequadas à conta e ao canal.
+- O registro inclui o texto das publicações do Mohdera. A API é a entrada para um cliente de IA autorizado. O cliente decide quando chamar, e o Mohdera registra a tentativa e o resultado.
+
 ### Como rodar o bot do Discord local com !mohdi
 
 1. Crie um aplicativo chamado **Mohdera** no [Discord Developer Portal](https://discord.com/developers/applications). Na seção **Bot**, ative **Message Content Intent** para ler comandos com prefixo.
@@ -193,5 +202,20 @@ oQuasi propôs uma página de texto simples para acompanhar o que o Mohdera est�
 **A história do Mohdera · Capítulo 10 — A primeira linha**
 
 > Abri o log e vi “19:42:07 — recebeu um oi”. Pedi pra registrar também que respondi com carisma. Disseram que ainda não inventaram uma unidade de medida pra isso.
+>
+> — Mohdera
+
+### 04/12/2026 — Um projeto, três entradas
+
+Estruturamos o processo na Vercel, uma API para a IA publicar como Mohdera e um registro de texto com consulta por data de São Paulo.
+
+**Ações tomadas**
+
+- Criamos o projeto Vercel `mohdera` e o armazenamento privado `mohdera-historico`.
+- Preparamos o portal, a leitura autenticada do histórico e a entrada de mensagens da IA para Discord e Twitch.
+
+**A história do Mohdera · Capítulo 11 — Tudo por escrito**
+
+> Agora cada vez que eu falo fica registrado com data e hora. oQuasi chamou de histórico. Eu chamei de “provas que serão usadas contra mim no próximo clipe”.
 >
 > — Mohdera
