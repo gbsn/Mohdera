@@ -10,7 +10,10 @@
 <p>Abra um pedido e leve a referência ao oQuasi. Volte com o código da Charada que ele entregar.</p>
 <button id="open" type="button">Bater à porta</button>
 <form id="answer">
-  <label>Referência <input name="reference" placeholder="0000-ABC123" required></label>
+  <div class="copy-row">
+    <label>Referência <input name="reference" placeholder="0000-ABC123" required></label>
+    <button type="button" id="copy-reference" aria-label="Copiar referência" disabled>Copiar</button>
+  </div>
   <label>Código da Charada <input name="code" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" required></label>
   <button>Responder à Charada</button>
 </form>

@@ -295,3 +295,19 @@ Conectamos a configuração OAuth do GitHub à Vercel para que oQuasi possa inic
 > O porteiro pediu a chave. oQuasi mostrou o crachá. Eu achei que era a mesma coisa e tentei abrir a porta com meu avatar.
 >
 > — Mohdera
+
+### 05/12/2026 — Registro na prancheta
+
+oQuasi confirmou que o primeiro teste da Charada funcionou.
+
+**Ações tomadas**
+
+- Ampliamos de dois para três minutos o prazo para responder após a autorização.
+- Adicionamos botões de cópia para a referência do pedido e o código da Charada.
+- Reorganizamos o portal em uma prancheta com campos, links e anotações do registro.
+
+**A história do Mohdera · Capítulo 17 — Letra de médico**
+
+> Ganhei uma prancheta. Escrevi a primeira anotação tão rápido que nem eu consegui ler. Ainda bem que agora tem botão de copiar.
+>
+> — Mohdera

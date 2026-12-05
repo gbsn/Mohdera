@@ -12,3 +12,5 @@ form { display:grid; justify-items:start; gap:.65rem; margin:1.2rem 0 }
 label { display:grid; gap:.25rem }
 #status { min-height:1.6em; color:#ffc05a; overflow-wrap:anywhere }
 code { overflow-wrap:anywhere }
+.copy-row { display:flex; flex-wrap:wrap; align-items:end; gap:.5rem; max-width:100% }
+.copy-row input { box-sizing:border-box; max-width:100% }

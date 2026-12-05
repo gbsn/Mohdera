@@ -14,8 +14,11 @@
 </form>
 <form id="approve" hidden>
   <label>Pedido <input name="reference" readonly required></label>
-  <label>Código da Charada <input name="code" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6"></label>
-  <button>Autorizar</button>
+  <div class="copy-row">
+    <label>Código da Charada <input name="code" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6"></label>
+    <button type="button" id="copy-code" aria-label="Copiar código da Charada" disabled>Copiar</button>
+  </div>
+  <button type="submit">Autorizar</button>
   <button id="reject" type="button">Recusar</button>
 </form>
 <button id="refresh" type="button" hidden>Ver pedido atual</button>

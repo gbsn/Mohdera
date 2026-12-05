@@ -1,0 +1,47 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #242232;
+  background: #292235;
+}
+* { box-sizing: border-box }
+body { margin: 0; padding: clamp(.8rem, 4vw, 3rem) }
+.clipboard {
+  position: relative; max-width: 56rem; margin: 0 auto; padding: 2.15rem clamp(.65rem, 2.8vw, 1.55rem) 1.5rem;
+  border: 1px solid #bd9465; border-radius: 1.2rem; background: linear-gradient(120deg, #bc946e, #8e6549);
+  box-shadow: 0 1.2rem 3rem #110e17a6;
+}
+.clip {
+  position: absolute; z-index: 1; inset: .5rem auto auto 50%; translate: -50% 0; width: 9rem; height: 2rem;
+  border: 1px solid #a39da3; border-radius: .6rem .6rem .28rem .28rem;
+  background: linear-gradient(#e0dce0, #79737d 68%, #aca5ac); box-shadow: 0 .3rem .6rem #30232870;
+}
+.sheet {
+  background: #faf6e9; border-radius: .24rem; box-shadow: 0 .25rem .75rem #35231873;
+  padding: clamp(1.15rem, 5vw, 3.25rem); padding-top: clamp(1.6rem, 5vw, 3.25rem);
+}
+h1,h2 { font-family: Georgia, serif; letter-spacing: -.035em; margin: 0; line-height: 1.12 }
+h1 { font-size: clamp(1.9rem, 5.5vw, 3.6rem) }
+h1 span { color:#754b96 }
+h2 { font-size: 1.5rem }
+form { display:flex; flex-wrap:wrap; align-items:end; gap:.7rem; margin:1.3rem 0 .9rem }
+label { display:grid; gap:.25rem; font-weight:600; min-width:0 }
+input,button { min-height:2.55rem; max-width:100%; font:inherit; border:1px solid #8b748d; border-radius:.3rem; padding:.45rem .65rem }
+input { background:#fffdf4; color:inherit }
+button { color:#fff; background:#53316c; cursor:pointer; font-weight:600 }
+button:hover { background:#412453 }
+:focus-visible { outline:3px solid #7943a2; outline-offset:3px }
+nav { display:flex; flex-wrap:wrap; gap:1rem }
+nav a { color:#5a3275; text-underline-offset:.2em }
+hr { border:0; border-top:1px solid #a0927c; margin:1.3rem 0 1rem }
+.notes {
+  min-height: 16rem; padding-left: clamp(.65rem, 3vw, 1.45rem); border-left:1px solid #bc766f;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(1.8rem - 1px), #d8d4ca 1.8rem);
+}
+.notes h2 { background:#faf6e9; padding: .1rem 0 }
+#status { margin:.6rem 0; color:#514b55; overflow-wrap:anywhere }
+ol { list-style:none; padding:0; margin:0 0 .65rem }
+li { min-height:1.8rem; line-height:1.8rem; padding:.15rem 0; overflow-wrap:anywhere }
+time { color:#68447c; font:600 .91rem ui-monospace, monospace; margin-right:.7rem }
+li div { padding-left:.2rem; color:#4d455a; white-space:pre-wrap }
+@media(max-width:31rem) { form { display:grid; grid-template-columns:1fr } }
