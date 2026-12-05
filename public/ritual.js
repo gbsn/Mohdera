@@ -50,22 +50,75 @@ function connectCopy(field, button, pattern, label) {
 }
 
 if (answer) {
-  const syncCopy = connectCopy(answer.elements.reference, $('copy-reference'),
+  const stage = $('vestir-ritual');
+  const knock = $('open');
+  const reference = answer.elements.reference;
+  const code = answer.elements.code;
+  const showAnswer = $('show-answer');
+  const again = $('restart');
+  const syncCopy = connectCopy(reference, $('copy-reference'),
     /^\d{4}-[A-F0-9]{6}$/, 'Referência');
-  $('open').addEventListener('click', async () => {
-    $('open').disabled = true;
+  let requestTimer;
+  const savedRequest = 'mohdera-vestir-request';
+
+  function remember(request) {
+    try {
+      if (request) sessionStorage.setItem(savedRequest, JSON.stringify(request));
+      else sessionStorage.removeItem(savedRequest);
+    } catch {}
+  }
+
+  function showThreshold(request) {
+    remember(request);
+    stage.dataset.scene = 'threshold';
+    $('entrance').hidden = true;
+    $('threshold').hidden = false;
+    reference.value = request.reference;
+    syncCopy();
+    $('threshold-title').focus({ preventScroll: true });
+    clearTimeout(requestTimer);
+    requestTimer = setTimeout(() => {
+      statusLine.textContent = 'O prazo inicial terminou. Consulte o oQuasi ou volte à porta.';
+    }, Math.max(0, request.expiresAt - Date.now()));
+  }
+
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  setTimeout(() => { knock.hidden = false; }, motion.matches ? 0 : 6000);
+
+  try {
+    const previous = JSON.parse(sessionStorage.getItem(savedRequest));
+    if (previous && typeof previous.reference === 'string' && Number.isFinite(previous.expiresAt)
+        && previous.expiresAt + 3 * 60_000 > Date.now()) showThreshold(previous);
+    else remember();
+  } catch {}
+
+  knock.addEventListener('click', async () => {
+    knock.disabled = true;
     const result = await api('open', {});
-    $('open').disabled = false;
+    knock.disabled = false;
     if (result) {
-      answer.elements.reference.value = result.reference;
-      syncCopy();
-      statusLine.textContent = result.message + ' ' + result.reference;
+      statusLine.textContent = '';
+      showThreshold(result);
     }
   });
-  bind(answer, 'answer', () => {
-    $('anteroom').hidden = false;
+  showAnswer.addEventListener('click', () => {
+    showAnswer.hidden = true;
+    $('answer-step').hidden = false;
+    code.disabled = false;
+    code.focus({ preventScroll: true });
+  });
+  again.addEventListener('click', () => { remember(); location.reload(); });
+  bind(answer, 'answer', result => {
+    if (!result.anteroom) return;
+    clearTimeout(requestTimer);
+    remember();
     answer.reset();
     syncCopy();
+    statusLine.textContent = '';
+    $('threshold').hidden = true;
+    $('anteroom').hidden = false;
+    stage.dataset.scene = 'control';
+    $('room-title').focus({ preventScroll: true });
   });
 }
 

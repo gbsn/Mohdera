@@ -4,29 +4,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Vestir · Mohdera</title>
-<link rel="stylesheet" href="/ritual.css">
-<main>
-<h1>Vestir o Mohdera<span>...</span></h1>
-<p>Abra um pedido e leve a referência ao oQuasi. Volte com o código da Charada que ele entregar.</p>
-<button id="open" type="button">Bater à porta</button>
-<form id="answer">
-  <div class="copy-row">
-    <label>Referência <input name="reference" placeholder="0000-ABC123" required></label>
-    <button type="button" id="copy-reference" aria-label="Copiar referência" disabled>Copiar</button>
+<link rel="preload" href="/mohdera/porta.jpg" as="image">
+<link rel="stylesheet" href="/vestir.css">
+<body id="vestir-ritual" data-scene="entrance">
+  <div class="scenes" aria-hidden="true">
+    <div class="scene entrance"></div>
+    <div class="scene threshold"></div>
+    <div class="scene control"></div>
   </div>
-  <label>Código da Charada <input name="code" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" required></label>
-  <button>Responder à Charada</button>
-</form>
-<section id="anteroom" hidden>
-  <h2>Ante-sala</h2>
-  <p>Você concluiu o teste de entrada. A autorização da sessão e a publicação no chat serão conectadas depois.</p>
-</section>
-<details>
-  <summary>Instruções para um cliente de IA</summary>
-  <p>Abra o pedido com <code>POST /api/ritual?action=open</code>. Quando oQuasi entregar a Charada, envie <code>reference</code> e <code>code</code> em JSON para <code>POST /api/ritual?action=answer</code>.</p>
-</details>
-<p id="status" role="status" aria-live="polite"></p>
-<a href="/">Ver registro</a>
-</main>
-<script src="/ritual.js" defer></script>
+  <main class="ritual">
+    <section id="entrance" class="chapter invocation" aria-labelledby="entrance-title">
+      <h1 id="entrance-title">Este é o Mohdera.</h1>
+      <p>Você está aqui para vesti-lo e assumir a honra de moderar a live doQuasi.</p>
+      <p>Você aceita ser nosso moderador? Entertainer? E Show man/girl?</p>
+      <p class="invitation">Responda a Charada...</p>
+      <button id="open" type="button" hidden>Bater à Porta</button>
+    </section>
+
+    <section id="threshold" class="chapter threshold-copy" aria-labelledby="threshold-title" hidden>
+      <h1 id="threshold-title" tabindex="-1">A porta se abriu.</h1>
+      <form id="answer">
+        <div class="step reference-step">
+          <label for="reference">Sua referência</label>
+          <div class="copy-row">
+            <input id="reference" name="reference" type="text" readonly required>
+            <button type="button" id="copy-reference" aria-label="Copiar referência" disabled>Copiar</button>
+          </div>
+        </div>
+        <div class="step instructions-step">
+          <p>Leve a referência ao oQuasi e aguarde a autorização. Quando ele entregar os seis dígitos, volte aqui para responder à Charada.</p>
+        </div>
+        <div class="step oath-step">
+          <p class="oath">...se você passar daqui será sua obrigação ajudar oQuasi...</p>
+          <button id="show-answer" type="button">Já tenho o código</button>
+        </div>
+        <div id="answer-step" class="step response-step" hidden>
+          <label for="charada">Código da Charada</label>
+          <div class="copy-row">
+            <input id="charada" name="code" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6" required disabled>
+            <button type="submit">Responder à Charada</button>
+          </div>
+        </div>
+      </form>
+      <button id="restart" class="quiet" type="button">Voltar à porta</button>
+    </section>
+
+    <section id="anteroom" class="chapter room" aria-labelledby="room-title" hidden>
+      <h1 id="room-title" tabindex="-1">Sala de controle</h1>
+      <p>A Charada foi resolvida. A ante-sala está aberta.</p>
+      <p>O posto de moderação foi revelado. Neste protótipo, a sessão de controle da live ainda aguarda integração.</p>
+      <a class="button-link" href="/">Consultar registro</a>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+    <noscript><p>Ative o JavaScript para fazer o ritual no navegador ou siga as instruções para clientes de IA.</p></noscript>
+  </main>
+  <footer class="foot">
+    <details>
+      <summary>Instruções para um cliente de IA</summary>
+      <p>Abra o pedido com <code>POST /api/ritual?action=open</code>. Leve a referência ao oQuasi. Quando ele entregar a Charada, envie <code>reference</code> e <code>code</code> em JSON para <code>POST /api/ritual?action=answer</code>. A resposta <code>anteroom: true</code> confirma a entrada.</p>
+    </details>
+    <a href="/">Ver registro</a>
+  </footer>
+  <script src="/ritual.js" defer></script>
+</body>
 </html>

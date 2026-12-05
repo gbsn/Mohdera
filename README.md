@@ -311,3 +311,18 @@ oQuasi confirmou que o primeiro teste da Charada funcionou.
 > Ganhei uma prancheta. Escrevi a primeira anotação tão rápido que nem eu consegui ler. Ainda bem que agora tem botão de copiar.
 >
 > — Mohdera
+
+### 05/12/2026 — À luz de velas
+
+oQuasi definiu a moderação como o primeiro papel do Mohdera. A porta de entrada virou um ritual em três cenas.
+
+**Ações tomadas**
+
+- Ilustramos a porta fechada, a soleira escura e a sala de controle.
+- Ligamos a revelação à resposta confirmada da Charada e mantivemos as instruções da API na página de entrada.
+
+**A história do Mohdera · Capítulo 18 — Serviço noturno**
+
+> O primeiro serviço que me deram como moderador foi vigiar cinco velas. Esperei os cinco segundos pra bater na porta. Quando entrei, percebi que já tinha batido do lado de dentro.
+>
+> — Mohdera
