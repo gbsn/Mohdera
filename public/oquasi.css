@@ -47,3 +47,24 @@ body { min-height:100vh; display:grid; align-items:start; padding:clamp(.65rem,5
 @keyframes phosphor { 0%,92%,96%,100% { opacity:1 } 94%,98% { opacity:.8 } }
 @keyframes key-signal { 50% { transform:translateY(-.18rem) rotate(-12deg); opacity:.7 } }
 @media(prefers-reduced-motion:reduce) { .terminal-intro,.caret,.terminal-key { animation:none } }
+
+.monitor {
+  width:min(100%,63rem); margin:auto; position:relative; box-sizing:border-box;
+  padding: clamp(1rem,3vw,2.3rem) clamp(1.45rem,4.1vw,3.4rem) .7rem clamp(.85rem,2.8vw,2.1rem);
+  border:1px solid #9f9371; border-radius:clamp(1rem,4vw,2.8rem);
+  background: linear-gradient(137deg,#746c55 0%,#534d3c 48%,#383328 93%);
+  box-shadow:inset .32rem .35rem .75rem #cdc4a248,inset -.32rem -.48rem .85rem #221f18bf,0 1.25rem 3.2rem #000b;
+}
+.monitor .terminal {
+  width:100%; margin:0; border:1px solid #6e6a59;
+  box-shadow:inset 0 0 3rem #000c,0 0 0 .34rem #25261c,0 0 0 .62rem #39372c;
+}
+.monitor-mark {
+  position:absolute; inset:clamp(1.75rem,5vw,3.7rem) .28rem auto auto;
+  writing-mode:vertical-rl; color:#d1c5a5; font-size:.68rem; letter-spacing:.1em;
+  text-shadow:1px 1px #211e17; font-weight:600;
+}
+.monitor-controls { display:flex; align-items:center; justify-content:flex-end; gap:.9rem; height:2.35rem; padding-top:.2rem }
+.vent { width:4.1rem; height:.6rem; border-radius:.15rem; background:repeating-linear-gradient(90deg,#232419 0 3px,transparent 3px 7px); opacity:.8 }
+.signal { width:.42rem; height:.42rem; border-radius:50%; background:#9bed75; box-shadow:0 0 .55rem #9bed7580 }
+.dial { width:1.05rem; height:1.05rem; border-radius:50%; border:1px solid #a29673; background:linear-gradient(140deg,#83795c,#312d21); box-shadow:0 .12rem .2rem #120f0b80 }

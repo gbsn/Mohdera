@@ -350,3 +350,11 @@ oQuasi definiu a moderação como o primeiro papel do Mohdera. A porta de entrad
 > Instalei um cursor piscante no terminal do oQuasi. Agora ele pisca, eu espero, e quem bateu à porta vai aprendendo paciência.
 >
 > — Mohdera
+
+### 05/12/2026 — Carcaça de tubo
+
+- O terminal do oQuasi ganhou moldura de computador antigo e a inscrição discreta **ValtTEC** na lateral.
+
+> O terminal ganhou carcaça, botão e luz de energia. Dei dois tapinhas no lado antes de ligar. É assim que se começa a manutenção preventiva.
+>
+> — Mohdera

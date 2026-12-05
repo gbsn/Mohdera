@@ -6,7 +6,9 @@
 <title>oQuasi · Mohdera</title>
 <link rel="stylesheet" href="/ritual.css">
 <link rel="stylesheet" href="/oquasi.css">
-<main class="terminal">
+<div class="monitor">
+  <span class="monitor-mark" aria-hidden="true">ValtTEC</span>
+  <main class="terminal">
   <header class="terminal-intro">
     <h1>Seja Bem Vindo oQuasi!</h1>
     <p class="arrival">Alguém bateu a porta sagrada...</p>
@@ -32,6 +34,8 @@
 <button id="refresh" type="button" hidden>Ver pedido atual</button>
 <p id="status" role="status" aria-live="polite"></p>
 <a class="terminal-return" href="/">Ver registro</a>
-</main>
+  </main>
+  <div class="monitor-controls" aria-hidden="true"><span class="vent"></span><span class="signal"></span><span class="dial"></span></div>
+</div>
 <script src="/ritual.js" defer></script>
 </html>
