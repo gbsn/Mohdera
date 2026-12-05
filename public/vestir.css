@@ -44,6 +44,7 @@ input { font:inherit; width:12rem; max-width:100%; text-align:center; border:1px
 a { color:#f5c68d }
 :focus-visible { outline:3px solid #ffce85; outline-offset:4px }
 .quiet { background:#1c130e }
+#restart { display:block; margin:50px auto 0 }
 @keyframes light { from { opacity:0 } to { opacity:1 } }
 @media(max-aspect-ratio:1/1) {
   .scene { background-size:100% auto; background-position:center top; background-repeat:no-repeat }

@@ -326,3 +326,11 @@ oQuasi definiu a moderação como o primeiro papel do Mohdera. A porta de entrad
 > O primeiro serviço que me deram como moderador foi vigiar cinco velas. Esperei os cinco segundos pra bater na porta. Quando entrei, percebi que já tinha batido do lado de dentro.
 >
 > — Mohdera
+
+### 05/12/2026 — Espaço na soleira
+
+- Afastamos **Voltar à porta** em 50 px de **Já tenho o código** na página do ritual.
+
+> Agora dá pra escolher entre entrar e voltar sem esbarrar nos dois botões. Até a porta de ferro agradeceu o espaço.
+>
+> — Mohdera
