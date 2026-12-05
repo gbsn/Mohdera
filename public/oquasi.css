@@ -82,7 +82,7 @@ body { min-height:100vh; display:grid; align-items:start; padding:clamp(.65rem,5
 .authorization-beat { --beat:calc(6s - var(--elapsed,0s)) }
 .github-beat { --beat:calc(8s - var(--elapsed,0s)) }
 @keyframes terminal-reveal {
-  from { grid-template-rows:0fr; visibility:visible; opacity:0 }
+  from { grid-template-rows:0fr; visibility:hidden; opacity:0 }
   to { grid-template-rows:1fr; visibility:visible; opacity:1 }
 }
 @keyframes terminal-unclip { from { overflow:hidden } to { overflow:visible } }
