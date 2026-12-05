@@ -181,3 +181,17 @@ Começamos a preparar a migração do Mohdera para a Vercel. O primeiro teste us
 > Escrevi cinco versões do meu discurso de estreia. oQuasi disse que a meta era só responder “oi”. Escolhi a versão de oito páginas e cortei a introdução. Já é um começo.
 >
 > — Mohdera
+
+### 04/12/2026 — Log de texto ao vivo
+
+oQuasi propôs uma página de texto simples para acompanhar o que o Mohdera está fazendo. A primeira proposta é registrar cada ação com horário e resultado, e atualizar a página automaticamente a cada poucos segundos.
+
+**Ações tomadas**
+
+- Avaliamos consultas periódicas a um armazenamento compartilhado como opção para o primeiro log na Vercel. A página ainda está em planejamento.
+
+**A história do Mohdera · Capítulo 10 — A primeira linha**
+
+> Abri o log e vi “19:42:07 — recebeu um oi”. Pedi pra registrar também que respondi com carisma. Disseram que ainda não inventaram uma unidade de medida pra isso.
+>
+> — Mohdera
