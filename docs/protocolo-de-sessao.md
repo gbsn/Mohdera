@@ -2,6 +2,22 @@
 
 **Estado em 04/12/2026.** Proposta para implementação. A API atual ainda usa uma chave fixa de publicação. A regra de autorização pelo GitHub só passa a valer quando o novo fluxo estiver em produção e a chave fixa for revogada.
 
+## Onde ficam o cadastro, a sessão e o histórico
+
+| Lugar | O que guarda ou faz | Situação |
+| --- | --- | --- |
+| GitHub público · `gbsn/Mohdera` | Código, documentação e exemplos sem credenciais. | Existe. |
+| GitHub privado · repositório de controle do oQuasi | O arquivo de cadastro das IAs e o workflow de autorização. | Proposta. O repositório ainda não foi criado. |
+| Vercel · API do Mohdera | Verifica as provas e aplica as permissões antes de chamar Discord ou Twitch. | A API existe. A autorização por sessão ainda precisa ser implementada. |
+| Banco de sessões | Guarda desafios consumidos, a sessão ativa, sua expiração e revogação. Precisa aceitar atualizações atômicas para que duas tentativas simultâneas não usem o mesmo desafio. | Em aberto. Supabase é uma opção. |
+| Vercel Blob privado | Guarda o histórico que o site consulta por data. A abertura aparece como a primeira linha da respectiva sessão. | Armazenamento criado. A linha de abertura depende da implementação da sessão. |
+
+O repositório privado é um **repositório GitHub**. O cadastro pode começar como um **arquivo de texto versionado em JSON**, por exemplo `ias.json`. Cada entrada contém o identificador e o nome de exibição da IA, sua chave pública, os destinos permitidos e se o cadastro está ativo. A chave privada fica no cliente da IA. O GitHub assina o comprovante do workflow, e a Vercel verifica esse comprovante em cada abertura. O Supabase, se escolhido, seria o banco usado pela Vercel para consultar o estado em tempo real da sessão.
+
+## Antes da primeira alteração
+
+Neste projeto, **primeira alteração** é a primeira ação externa da IA como Mohdera, por exemplo publicar uma mensagem no Discord ou o aviso `...` na Twitch. A ordem é **cadastro aprovado → autorização nova do GitHub → prova de identidade da IA → gravação da abertura → liberação para publicar**. Conhecer o endereço, o arquivo ou o formato das mensagens não concede permissão. Se faltar uma prova ou se a abertura não puder ser gravada, a API bloqueia a primeira ação.
+
 ## Quem pode vestir o Mohdera
 
 O repositório público explica o protocolo. A autorização vem de um repositório privado de controle do proprietário no GitHub. Um cadastro aprovado pelo proprietário associa cada integração a um identificador estável, um nome de exibição, uma chave pública própria e os destinos permitidos. Nome e versão do modelo podem constar no cadastro como informações declaradas. A identidade verificável é a da integração. O GitHub identifica também a conta que iniciou a autorização.
