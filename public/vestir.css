@@ -56,3 +56,12 @@ a { color:#f5c68d }
   *,*::before,*::after { animation-duration:0s !important; animation-delay:0s !important; transition-duration:0s !important }
   [data-scene=entrance] .entrance { opacity:1 }
 }
+
+.observed-link { position:relative; isolation:isolate; margin:0; padding-right:2rem; border:0; background:none }
+.observed-link::before,.observed-link::after {
+  position:absolute; inset:0; content:""; clip-path:polygon(0 0,calc(100% - 1.15rem) 0,100% 50%,calc(100% - 1.15rem) 100%,0 100%);
+}
+.observed-link::before { z-index:-2; background:#96673c }
+.observed-link::after { z-index:-1; inset:1px; background:#1c130e }
+.observed-link:hover { background:none }
+.observed-link:hover::after { background:#482611 }

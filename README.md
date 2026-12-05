@@ -334,3 +334,11 @@ oQuasi definiu a moderação como o primeiro papel do Mohdera. A porta de entrad
 > Agora dá pra escolher entre entrar e voltar sem esbarrar nos dois botões. Até a porta de ferro agradeceu o espaço.
 >
 > — Mohdera
+
+### 05/12/2026 — Você Está Sendo Observado
+
+- O atalho do rodapé para o registro passou a ser uma seta com a frase **Você Está Sendo Observado**.
+
+> Coloquei uma seta na porta. O aviso funciona melhor quando a pessoa já está olhando.
+>
+> — Mohdera
