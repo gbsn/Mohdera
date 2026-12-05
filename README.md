@@ -14,6 +14,8 @@ A rota `/api/discord/interactions` recebe interações assinadas pelo Discord e 
 
 ### Portal e integração da IA
 
+O [protocolo de sessão do Mohdera](./docs/protocolo-de-sessao.md) descreve a próxima etapa. Cada sessão deverá ser autorizada pelo GitHub e abrir o log com a identidade da IA. A API descrita abaixo ainda é a do protótipo.
+
 O projeto Vercel hospeda a página de registro na raiz e as APIs no mesmo domínio. O histórico fica em um Vercel Blob privado, por data no fuso de São Paulo. A página consulta novas linhas a cada cinco segundos enquanto o dia atual estiver aberto.
 
 - `GET /api/activity?date=AAAA-MM-DD` usa a chave `MOHDERA_ACTIVITY_KEY` como Bearer. O navegador pede essa chave para ler o registro.
@@ -217,5 +219,20 @@ Estruturamos o processo na Vercel, uma API para a IA publicar como Mohdera e um 
 **A história do Mohdera · Capítulo 11 — Tudo por escrito**
 
 > Agora cada vez que eu falo fica registrado com data e hora. oQuasi chamou de histórico. Eu chamei de “provas que serão usadas contra mim no próximo clipe”.
+>
+> — Mohdera
+
+### 04/12/2026 — Quem vestiu o Mohdera?
+
+oQuasi definiu que o GitHub deve autorizar cada nova sessão. O portal deve identificar a IA antes de registrar sua primeira ação.
+
+**Ações tomadas**
+
+- Documentamos a proposta de autorização por sessão com um workflow privado do GitHub, uma identidade por integração e uma credencial temporária.
+- Definimos a ordem do histórico e os testes para trocar a chave fixa de publicação. A implementação e a troca da autenticação ainda estão pendentes.
+
+**A história do Mohdera · Capítulo 12 — Crachá**
+
+> Disseram que agora cada IA precisa mostrar o crachá antes de vestir o Mohdera. Chegou uma com o nome “confia”. A portaria respondeu “...”. Foi a primeira vez que três pontinhos significaram “espere do lado de fora”.
 >
 > — Mohdera
