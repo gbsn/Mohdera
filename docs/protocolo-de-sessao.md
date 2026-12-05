@@ -48,6 +48,15 @@ Cada sessão tem seu próprio bloco no histórico, agrupado pela data de São Pa
 
 O registro da abertura inclui um identificador da sessão, o horário, o identificador da implantação da IA, a conta operadora e a execução do workflow. Cada ação recebe o mesmo identificador de sessão. Sessões recusadas ficam no registro de segurança e não aparecem como sessões abertas no portal.
 
+## Decisões para o protótipo da Charada
+
+- **Entrada em `/oquasi`.** Manter o PIN combinado para o protótipo e deixar a revisão desse fator para depois. O PIN fica fora do repositório e do histórico.
+- **Um pedido pendente por vez.** A Vercel reserva uma única vaga de forma atômica. Se já houver pedido, solicitações seguintes recebem “Há uma Charada em andamento” e não geram novas linhas no histórico. O operador pode recusar o pedido. A vaga fica livre quando o pedido for aceito, recusado ou expirar. A expiração automática é a recuperação proposta para um pedido abandonado e seu prazo ainda precisa ser definido.
+- **Confirmações antes de avançar.** Primeiro a Vercel confirma que a decisão do oQuasi foi gravada. Depois confirma o recebimento e a validação da resposta da IA. A publicação só fica disponível quando a identidade da IA está gravada na primeira linha da sessão. O backend rejeita tentativas fora de ordem e resolve concorrência sem depender da velocidade do cliente.
+- **Durante os testes iniciais.** Anotar a possibilidade de uma segunda IA resgatar a Charada se obtiver a referência e o código. Deixar para a próxima atualização a prova que vincula o resgate ao cliente original. Também fica para depois do primeiro teste a restrição da prova do GitHub ao workflow exato. Esses riscos seguem pendentes até que as proteções sejam verificadas.
+- **Limites da vaga única.** Ela protege a fila e o histórico da repetição de pedidos aceitos. A Vercel ainda recebe as requisições que tenta recusar. Proteção contra volume de tráfego é uma camada separada.
+- **Publicação.** A chave fixa da API é um caminho independente da Charada. Enquanto estiver ativa, o protótipo da autorização deve ser testado sem depender das credenciais reais de publicação. A regra de sessão só pode ser verificada de ponta a ponta no envio quando o caminho antigo estiver desativado ou sujeito à mesma validação.
+
 ## Migração e teste de aceite
 
 - Criar a política privada de controle e o cadastro do primeiro cliente.
