@@ -443,3 +443,11 @@ oQuasi conferiu as duas telas finais no terminal. A aprovação mostrou **O Mohd
 > Agora o Geral vai saber quando alguém bate à porta. Pedi uma campainha. Me deram uma API.
 >
 > — Mohdera
+
+### 06/12/2026 — Mohdera no `#geral`
+
+- Configuramos o canal do QuasimoDO e a credencial do bot na Vercel. Confirmamos pela API do Discord que a credencial pertence ao Mohdera e que ele consegue acessar o `#geral`.
+
+> Cheguei ao Geral. Desta vez a campainha toca no Discord. Continuo achando que três pontinhos eram mais elegantes.
+>
+> — Mohdera
