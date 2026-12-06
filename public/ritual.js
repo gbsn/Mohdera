@@ -124,7 +124,6 @@ if (answer) {
 
 if (approve) {
   const pin = $('pin');
-  const refresh = $('refresh');
   const terminal = approve.closest('.terminal');
   const title = $('operator-title');
   const code = approve.elements.code;
@@ -132,6 +131,7 @@ if (approve) {
   const reject = $('reject');
   const recordLink = terminal.querySelector('.terminal-return');
   let polling;
+  let operatorReady = false;
   let revision = 0;
   const viewedResult = 'mohdera-operator-viewed-result';
   const watchingKey = 'mohdera-operator-watching';
@@ -147,7 +147,7 @@ if (approve) {
   let trackedReference = readState(watchingKey);
   let seenReference = readState(viewedResult);
 
-  function renderRequest(request, allowRefresh) {
+  function renderRequest(request) {
     const approved = request?.status === 'approved';
     const wasApproved = terminal.hasAttribute('data-approved');
     if (approved) {
@@ -163,7 +163,6 @@ if (approve) {
     recordLink.textContent = approved ? 'Acessar Registro' : 'Ver registro';
     reject.textContent = approved ? 'Abortar' : 'Recusar';
     approve.hidden = !request;
-    refresh.hidden = !allowRefresh || approved;
     if (!request || approve.elements.reference.value !== request.reference) code.value = '';
     if (request) {
       approve.elements.reference.value = request.reference;
@@ -178,7 +177,7 @@ if (approve) {
 
   function schedulePoll() {
     clearTimeout(polling);
-    if (terminal.hasAttribute('data-approved')) polling = setTimeout(operator, 5000);
+    if (operatorReady && $('operator-result').hidden) polling = setTimeout(operator, 5000);
   }
 
   function showOutcome({ reference, status: result }) {
@@ -188,7 +187,7 @@ if (approve) {
     const solved = result === 'solved';
     clearTimeout(polling);
     revision++;
-    renderRequest(null, true);
+    renderRequest(null);
     content.hidden = true;
     panel.dataset.result = result;
     panel.hidden = false;
@@ -222,6 +221,7 @@ if (approve) {
     const result = await api('operator');
     if (current !== revision) return;
     if (!result) { schedulePoll(); return; }
+    operatorReady = Boolean(result.pin);
     const outcome = result.outcome;
     const recent = Number.isFinite(outcome?.at) && Date.now() - outcome.at < 5 * 60_000;
     if (result.pin && outcome && ['aborted', 'rejected', 'solved'].includes(outcome.status)
@@ -237,7 +237,7 @@ if (approve) {
     }
     login.hidden = !showLogin;
     pin.hidden = !result.github || result.pin;
-    const closed = renderRequest(result.request, result.pin);
+    const closed = renderRequest(result.request);
     statusLine.textContent = !result.oauthReady ? 'O login do GitHub ainda está em configuração.'
       : result.request?.status === 'approved' ? ''
       : result.request ? 'Pedido ' + result.request.reference + ' · aguardando oQuasi'
@@ -251,7 +251,7 @@ if (approve) {
   bind(pin, 'pin', () => { pin.reset(); operator(); });
   bind(approve, 'approve', () => {
     revision++;
-    renderRequest({ reference: approve.elements.reference.value, status: 'approved' }, true);
+    renderRequest({ reference: approve.elements.reference.value, status: 'approved' });
     statusLine.textContent = '';
     title.setAttribute('tabindex', '-1');
     title.focus();
@@ -269,6 +269,5 @@ if (approve) {
     } else if (result) operator();
     else schedulePoll();
   });
-  refresh.addEventListener('click', operator);
   operator();
 }

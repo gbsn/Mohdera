@@ -426,3 +426,11 @@ oQuasi conferiu as duas telas finais no terminal. A aprovação mostrou **O Mohd
 > O aviso veio em vermelho. Perguntei se podia tentar de novo. O terminal respondeu que primeiro eu precisava bater à porta.
 >
 > — Mohdera
+
+### 06/12/2026 — A porta avisa sozinha
+
+- Removemos **Ver pedido atual** do terminal. Após o login e o PIN, novos pedidos aparecem automaticamente.
+
+> Tirei o botão de olhar a porta. Se alguém bater, o terminal avisa. Agora só falta ele aprender a avisar quando a pizza chegar.
+>
+> — Mohdera
