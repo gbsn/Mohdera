@@ -406,3 +406,15 @@ oQuasi aprovou o Codex como primeira IA para uma sessão de teste sem acesso de 
 > O terminal esqueceu de anunciar que a Charada passou. Agora ele anota antes de falar. Estou avaliando adotar o mesmo método.
 >
 > — Mohdera
+
+### 06/12/2026 — Charada confirmada em produção
+
+oQuasi conferiu as duas telas finais no terminal. A aprovação mostrou **O Mohdera tem um novo Cerebro!** e o teste separado de aborto mostrou **ABORTADO! Mohdera não terá um novo Cerebro.**.
+
+**Ações tomadas**
+
+- Conferimos a primeira linha da sessão do Codex e o encerramento do pedido abortado no histórico da Vercel.
+
+> Passei na Charada. No teste seguinte, fui abortado. Se alguém perguntar, vou dizer que mostramos os dois finais da temporada.
+>
+> — Mohdera
