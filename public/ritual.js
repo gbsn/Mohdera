@@ -185,16 +185,23 @@ if (approve) {
     const panel = $('operator-result');
     const content = $('operator-content');
     const headline = $('result-title');
-    const aborted = result === 'aborted';
+    const solved = result === 'solved';
     clearTimeout(polling);
     revision++;
     renderRequest(null, true);
     content.hidden = true;
     panel.dataset.result = result;
     panel.hidden = false;
-    headline.textContent = aborted
-      ? 'ABORTADO! Mohdera não terá um novo Cerebro.'
-      : 'O Mohdera tem um novo Cerebro!';
+    if (result === 'rejected') {
+      const marker = document.createElement('span');
+      marker.className = 'rejected-marker';
+      marker.textContent = 'RECUSADO!';
+      headline.replaceChildren(marker, ' Mohdera não terá um novo Cerebro.');
+    } else {
+      headline.textContent = solved
+        ? 'O Mohdera tem um novo Cerebro!'
+        : 'ABORTADO! Mohdera não terá um novo Cerebro.';
+    }
     headline.focus();
     setTimeout(() => {
       seenReference = reference;
@@ -207,7 +214,7 @@ if (approve) {
       headline.textContent = '';
       content.hidden = false;
       operator();
-    }, aborted ? 3000 : 15000);
+    }, solved ? 15000 : 3000);
   }
 
   async function operator() {
@@ -217,7 +224,7 @@ if (approve) {
     if (!result) { schedulePoll(); return; }
     const outcome = result.outcome;
     const recent = Number.isFinite(outcome?.at) && Date.now() - outcome.at < 5 * 60_000;
-    if (result.pin && outcome && ['aborted', 'solved'].includes(outcome.status)
+    if (result.pin && outcome && ['aborted', 'rejected', 'solved'].includes(outcome.status)
         && outcome.reference !== seenReference
         && (outcome.reference === trackedReference || (!result.request && recent))) {
       showOutcome(outcome);
@@ -254,10 +261,12 @@ if (approve) {
     revision++;
     clearTimeout(polling);
     reject.disabled = true;
-    const result = await api('reject', { reference: approve.elements.reference.value });
+    const reference = approve.elements.reference.value;
+    const result = await api('reject', { reference });
     reject.disabled = false;
-    if (result?.outcome?.status === 'aborted' && result.outcome.reference === trackedReference) showOutcome(result.outcome);
-    else if (result) operator();
+    if (result?.outcome?.reference === reference && ['aborted', 'rejected'].includes(result.outcome.status)) {
+      showOutcome(result.outcome);
+    } else if (result) operator();
     else schedulePoll();
   });
   refresh.addEventListener('click', operator);

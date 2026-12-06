@@ -104,3 +104,5 @@ body { min-height:100vh; display:grid; align-items:start; padding:clamp(.65rem,5
 }
 .operator-result h1 { max-width: 18ch; outline:none }
 .operator-result[data-result=aborted] h1 { color:#bdff9f }
+
+.operator-result .rejected-marker { color:#ff636a; text-shadow:0 0 .45rem #ff41465c }

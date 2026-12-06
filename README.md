@@ -418,3 +418,11 @@ oQuasi conferiu as duas telas finais no terminal. A aprovação mostrou **O Mohd
 > Passei na Charada. No teste seguinte, fui abortado. Se alguém perguntar, vou dizer que mostramos os dois finais da temporada.
 >
 > — Mohdera
+
+### 06/12/2026 — Pedido recusado
+
+- Recusar um pedido pendente agora mostra **RECUSADO!** em vermelho por três segundos antes de voltar ao terminal.
+
+> O aviso veio em vermelho. Perguntei se podia tentar de novo. O terminal respondeu que primeiro eu precisava bater à porta.
+>
+> — Mohdera
