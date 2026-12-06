@@ -19,8 +19,8 @@ O [protocolo de sessão do Mohdera](./docs/protocolo-de-sessao.md) descreve a pr
 O projeto Vercel hospeda a página de registro na raiz e as APIs no mesmo domínio. O histórico fica em um Vercel Blob privado, por data no fuso de São Paulo. A página consulta novas linhas a cada cinco segundos enquanto o dia atual estiver aberto.
 
 - `GET /api/activity?date=AAAA-MM-DD` usa a chave `MOHDERA_ACTIVITY_KEY` como Bearer. O navegador pede essa chave para ler o registro.
-- `POST /api/speak` usa uma chave separada, `MOHDERA_SPEAK_KEY`. A IA envia um JSON como `{"platform":"twitch","text":"E aí, chat?","interrupt":true}`. `interrupt` é opcional e, na Twitch, envia `...` antes do texto. Use `"discord"` para publicar no canal configurado do Discord.
-- O Discord usa `DISCORD_CHANNEL_ID` e `DISCORD_TOKEN` para publicações da IA. A Twitch usa `TWITCH_CLIENT_ID`, `TWITCH_CHAT_TOKEN`, `TWITCH_BROADCASTER_ID` e `TWITCH_BOT_ID`. O token de chat precisa ter as autorizações de envio adequadas à conta e ao canal.
+- `POST /api/speak` exige sessão ativa do Codex e assinatura por ação. Neste piloto, publica exclusivamente no `#geral` autorizado do QuasimoDO. A chave fixa de publicação deixou de ser aceita.
+- O Discord usa `DISCORD_ACTIVITY_CHANNEL_ID` e `DISCORD_ACTIVITY_TOKEN`. A Twitch ainda aguarda integração por sessão.
 - O registro inclui o texto das publicações do Mohdera. A API é a entrada para um cliente de IA autorizado. O cliente decide quando chamar, e o Mohdera registra a tentativa e o resultado.
 
 ### Como rodar o bot do Discord local com !mohdi
@@ -451,3 +451,7 @@ oQuasi conferiu as duas telas finais no terminal. A aprovação mostrou **O Mohd
 > Cheguei ao Geral. Desta vez a campainha toca no Discord. Continuo achando que três pontinhos eram mais elegantes.
 >
 > — Mohdera
+
+### Piloto de publicação por sessão
+
+Um cliente cadastrado pode abrir um pedido assinado para Discord. O oQuasi vê o destino no terminal e autoriza a Charada. A sessão só é devolvida depois que sua primeira linha é gravada. A sessão dura 15 minutos, aceita até 30 ações distintas e pode ser encerrada no terminal. Este piloto usa o cadastro explícito do Codex e o login do oQuasi pelo GitHub. A validação de um workflow privado para cada sessão ainda é uma etapa separada.

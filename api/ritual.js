@@ -1,5 +1,5 @@
 const { randomBytes, createHash } = require('node:crypto');
-const { digest, equal, validCodexProof } = require('../lib/ritual.cjs');
+const { digest, equal, validCodexSignature } = require('../lib/ritual.cjs');
 const { act, checkPin } = require('../lib/ritual-store.cjs');
 
 const origin = 'https://mohdera.vercel.app';
@@ -69,7 +69,7 @@ async function confirmGitHub(req, res, params, env, secret) {
 }
 
 const publicActions = new Set(['open', 'answer']);
-const operatorActions = new Set(['pin', 'approve', 'reject']);
+const operatorActions = new Set(['pin', 'approve', 'reject', 'revoke-discord']);
 const loginActions = new Set(['login', 'callback']);
 
 module.exports = async function ritual(req, res) {
@@ -101,7 +101,7 @@ module.exports = async function ritual(req, res) {
       return res.status(403).json({ message: 'Entre pela página do oQuasi.' });
     }
 
-    const { reference, code, signature } = req.body ?? {};
+    const { reference, code, signature, discordOpen } = req.body ?? {};
     if (action === 'pin') {
       if (operator.pin) return res.status(200).json({ message: 'Acesso confirmado.' });
       const valid = typeof code === 'string' && /^\d{6}$/.test(code) &&
@@ -116,7 +116,7 @@ module.exports = async function ritual(req, res) {
     if (operatorActions.has(action) && !operator?.pin) {
       return res.status(403).json({ message: 'Confirme o PIN antes de autorizar.' });
     }
-    if (action !== 'open' && (typeof reference !== 'string' || !/^\d{4}-[A-F0-9]{6}$/.test(reference))) {
+    if (!['open','revoke-discord'].includes(action) && (typeof reference !== 'string' || !/^\d{4}-[A-F0-9]{6}$/.test(reference))) {
       return res.status(400).json({ message: 'Informe a referência do pedido.' });
     }
     if (['approve', 'answer'].includes(action) && (typeof code !== 'string' || !/^\d{6}$/.test(code))) {
@@ -124,10 +124,20 @@ module.exports = async function ritual(req, res) {
     }
     let codexVerified = false;
     if (action === 'answer' && signature !== undefined) {
-      codexVerified = validCodexProof(env.MOHDERA_CODEX_TEST_PUBLIC_KEY, reference, code, signature);
+      codexVerified = validCodexSignature(env.MOHDERA_CODEX_TEST_PUBLIC_KEY, ['mohdera-codex-test-v1', reference, code], signature);
       if (!codexVerified) return res.status(403).json({ message: 'Identidade de teste do Codex não confirmada.' });
     }
-    const result = await act({ action, reference, code, codexVerified }, secret);
+    let signedOpening;
+    if (action === 'open' && discordOpen !== undefined) {
+      const { nonce, at, signature: proof } = discordOpen ?? {};
+      if (typeof nonce !== 'string' || !/^[a-f0-9-]{36}$/.test(nonce) || !Number.isSafeInteger(at) ||
+          Math.abs(Date.now() - at) > 60_000 ||
+          !validCodexSignature(env.MOHDERA_CODEX_TEST_PUBLIC_KEY, ['mohdera-discord-open-v1', nonce, at], proof)) {
+        return res.status(403).json({ message: 'Pedido do Discord sem assinatura válida.' });
+      }
+      signedOpening = { nonce, at };
+    }
+    const result = await act({ action, reference, code, codexVerified, discordOpen: signedOpening }, secret);
     return res.status(result.status).json(result.data);
   } catch {
     console.error('A operação do ritual não concluiu');

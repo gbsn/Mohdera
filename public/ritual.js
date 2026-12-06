@@ -129,6 +129,7 @@ if (approve) {
   const code = approve.elements.code;
   const syncCopy = connectCopy(code, $('copy-code'), /^\d{6}$/, 'Código da Charada');
   const reject = $('reject');
+  const endDiscordSession = $('end-discord-session');
   const recordLink = terminal.querySelector('.terminal-return');
   let polling;
   let operatorReady = false;
@@ -163,6 +164,7 @@ if (approve) {
     recordLink.textContent = approved ? 'Acessar Registro' : 'Ver registro';
     reject.textContent = approved ? 'Abortar' : 'Recusar';
     approve.hidden = !request;
+    $('discord-scope').hidden = !request?.discord || approved;
     if (!request || approve.elements.reference.value !== request.reference) code.value = '';
     if (request) {
       approve.elements.reference.value = request.reference;
@@ -222,6 +224,7 @@ if (approve) {
     if (current !== revision) return;
     if (!result) { schedulePoll(); return; }
     operatorReady = Boolean(result.pin);
+    endDiscordSession.hidden = !result.discordSession;
     const outcome = result.outcome;
     const recent = Number.isFinite(outcome?.at) && Date.now() - outcome.at < 5 * 60_000;
     if (result.pin && outcome && ['aborted', 'rejected', 'solved'].includes(outcome.status)
@@ -267,6 +270,15 @@ if (approve) {
     if (result?.outcome?.reference === reference && ['aborted', 'rejected'].includes(result.outcome.status)) {
       showOutcome(result.outcome);
     } else if (result) operator();
+    else schedulePoll();
+  });
+  endDiscordSession.addEventListener('click', async () => {
+    revision++;
+    clearTimeout(polling);
+    endDiscordSession.disabled = true;
+    const result = await api('revoke-discord', {});
+    endDiscordSession.disabled = false;
+    if (result) operator();
     else schedulePoll();
   });
   operator();

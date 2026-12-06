@@ -25,6 +25,7 @@
   <button>Confirmar PIN</button>
 </form>
 <form id="approve" hidden>
+  <p id="discord-scope" hidden>Autoriza o Codex a publicar no #geral do QuasimoDO por até 15 minutos.</p>
   <label id="pending-reference">Pedido <input name="reference" readonly required></label>
   <p id="approved-reference" hidden>Pedido: <strong id="authorized-number"></strong></p>
   <div class="copy-row">
@@ -37,6 +38,7 @@
     <button id="reject" type="button">Recusar</button>
   </div>
 </form>
+<button id="end-discord-session" type="button" hidden>Encerrar sessão do Codex</button>
 <p id="status" role="status" aria-live="polite"></p>
 <div class="record-links">
   <p id="current-request" hidden>Pedido Atual: <strong id="current-number"></strong></p>
@@ -46,5 +48,5 @@
   </main>
   <div class="monitor-controls" aria-hidden="true"><span class="vent"></span><span class="signal"></span><span class="dial"></span></div>
 </div>
-<script src="/ritual.js?v=pedidos-automaticos" defer></script>
+<script src="/ritual.js?v=sessao-discord" defer></script>
 </html>
