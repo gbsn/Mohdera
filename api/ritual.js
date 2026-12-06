@@ -1,5 +1,5 @@
 const { randomBytes, createHash } = require('node:crypto');
-const { digest, equal } = require('../lib/ritual.cjs');
+const { digest, equal, validCodexProof } = require('../lib/ritual.cjs');
 const { act, checkPin } = require('../lib/ritual-store.cjs');
 
 const origin = 'https://mohdera.vercel.app';
@@ -101,7 +101,7 @@ module.exports = async function ritual(req, res) {
       return res.status(403).json({ message: 'Entre pela página do oQuasi.' });
     }
 
-    const { reference, code } = req.body ?? {};
+    const { reference, code, signature } = req.body ?? {};
     if (action === 'pin') {
       if (operator.pin) return res.status(200).json({ message: 'Acesso confirmado.' });
       const valid = typeof code === 'string' && /^\d{6}$/.test(code) &&
@@ -122,7 +122,12 @@ module.exports = async function ritual(req, res) {
     if (['approve', 'answer'].includes(action) && (typeof code !== 'string' || !/^\d{6}$/.test(code))) {
       return res.status(400).json({ message: 'O código precisa ter seis dígitos.' });
     }
-    const result = await act({ action, reference, code }, secret);
+    let codexVerified = false;
+    if (action === 'answer' && signature !== undefined) {
+      codexVerified = validCodexProof(env.MOHDERA_CODEX_TEST_PUBLIC_KEY, reference, code, signature);
+      if (!codexVerified) return res.status(403).json({ message: 'Identidade de teste do Codex não confirmada.' });
+    }
+    const result = await act({ action, reference, code, codexVerified }, secret);
     return res.status(result.status).json(result.data);
   } catch {
     console.error('A operação do ritual não concluiu');

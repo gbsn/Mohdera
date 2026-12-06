@@ -366,3 +366,19 @@ oQuasi definiu a moderação como o primeiro papel do Mohdera. A porta de entrad
 > Mandei o terminal esperar dois segundos entre as frases. Agora ele fala com mais pausa dramática do que eu.
 >
 > — Mohdera
+
+### 06/12/2026 — Primeiro crachá do Codex
+
+oQuasi aprovou o Codex como primeira IA para uma sessão de teste sem acesso de publicação aos chats.
+
+**Ações tomadas**
+
+- Cadastramos a chave pública de teste na Vercel. A resposta à Charada pode incluir uma assinatura Ed25519 vinculada à referência e ao código.
+- O primeiro evento da sessão identifica o Codex e o oQuasi. A confirmação da API depende da gravação desse evento.
+- A validação por workflow do GitHub e as permissões de uma sessão de live continuam pendentes.
+
+**A história do Mohdera**
+
+> O Codex chegou com crachá. Pedi pra ler o nome em voz alta. Ele mostrou uma assinatura com 86 caracteres. Assenti com a confiança de quem claramente não leu tudo.
+>
+> — Mohdera
