@@ -10,7 +10,7 @@
   <span class="monitor-mark" aria-hidden="true">ValtTEC</span>
   <main class="terminal">
   <header class="terminal-intro">
-    <div class="terminal-beat"><div><h1>Seja Bem Vindo oQuasi!</h1></div></div>
+    <div class="terminal-beat"><div><h1 id="operator-title">Seja Bem Vindo oQuasi!</h1></div></div>
     <div class="terminal-beat arrival-beat"><div><p class="arrival">Alguém bateu a porta sagrada...</p></div></div>
     <div class="terminal-beat question-beat"><div><p class="question">Você permitirá entrar?<span class="caret" aria-hidden="true"></span></p></div></div>
   </header>
@@ -23,17 +23,24 @@
   <button>Confirmar PIN</button>
 </form>
 <form id="approve" hidden>
-  <label>Pedido <input name="reference" readonly required></label>
+  <label id="pending-reference">Pedido <input name="reference" readonly required></label>
+  <p id="approved-reference" hidden>Pedido: <strong id="authorized-number"></strong></p>
   <div class="copy-row">
     <label>Código da Charada <input name="code" type="password" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" maxlength="6"></label>
     <button type="button" id="copy-code" aria-label="Copiar código da Charada" disabled>Copiar</button>
   </div>
   <button type="submit">Autorizar</button>
-  <button id="reject" type="button">Recusar</button>
+  <div class="abort-row">
+    <span id="abort-label" hidden>Você ainda pode abortar o pedido:</span>
+    <button id="reject" type="button">Recusar</button>
+  </div>
 </form>
 <button id="refresh" type="button" hidden>Ver pedido atual</button>
 <p id="status" role="status" aria-live="polite"></p>
-<a class="terminal-return" href="/">Ver registro</a>
+<div class="record-links">
+  <p id="current-request" hidden>Pedido Atual: <strong id="current-number"></strong></p>
+  <a class="terminal-return" href="/">Ver registro</a>
+</div>
   </main>
   <div class="monitor-controls" aria-hidden="true"><span class="vent"></span><span class="signal"></span><span class="dial"></span></div>
 </div>

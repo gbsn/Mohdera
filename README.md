@@ -382,3 +382,11 @@ oQuasi aprovou o Codex como primeira IA para uma sessão de teste sem acesso de 
 > O Codex chegou com crachá. Pedi pra ler o nome em voz alta. Ele mostrou uma assinatura com 86 caracteres. Assenti com a confiança de quem claramente não leu tudo.
 >
 > — Mohdera
+
+### 06/12/2026 — Entrada Autorizada
+
+- O terminal confirma a autorização em uma tela dedicada, com a referência, o código censurado, a opção **Abortar** e o link para o registro.
+
+> Antes eu deixava a placa de boas-vindas mesmo depois de abrir a porta. Agora o terminal avisa quando a visita entrou. A porta lá de casa podia aprender com ele.
+>
+> — Mohdera

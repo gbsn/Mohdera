@@ -90,3 +90,10 @@ body { min-height:100vh; display:grid; align-items:start; padding:clamp(.65rem,5
   .terminal-beat { animation:none; grid-template-rows:1fr; visibility:visible; opacity:1 }
   .terminal-beat > div { animation:none; overflow:visible }
 }
+
+.abort-row { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem .7rem }
+.terminal[data-approved] :is(.arrival-beat,.question-beat) { display:none }
+.terminal[data-approved] .terminal-beat { animation:none; grid-template-rows:1fr; visibility:visible; opacity:1 }
+.terminal[data-approved] .terminal-beat > div { animation:none; overflow:visible }
+.terminal[data-approved] .record-links { display:grid; justify-items:start; gap:.4rem; margin-top:3em }
+.terminal[data-approved] #status:empty { display:none }

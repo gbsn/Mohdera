@@ -125,11 +125,50 @@ if (answer) {
 if (approve) {
   const pin = $('pin');
   const refresh = $('refresh');
+  const terminal = approve.closest('.terminal');
+  const title = $('operator-title');
   const code = approve.elements.code;
   const syncCopy = connectCopy(code, $('copy-code'), /^\d{6}$/, 'Código da Charada');
+  const reject = $('reject');
+  const recordLink = terminal.querySelector('.terminal-return');
+  let polling;
+  let revision = 0;
+
+  function renderRequest(request, allowRefresh) {
+    const approved = request?.status === 'approved';
+    const wasApproved = terminal.hasAttribute('data-approved');
+    terminal.toggleAttribute('data-approved', approved);
+    title.textContent = approved ? 'Entrada Autorizada!' : 'Seja Bem Vindo oQuasi!';
+    $('pending-reference').hidden = approved;
+    $('approved-reference').hidden = !approved;
+    $('abort-label').hidden = !approved;
+    $('current-request').hidden = !approved;
+    recordLink.textContent = approved ? 'Acessar Registro' : 'Ver registro';
+    reject.textContent = approved ? 'Abortar' : 'Recusar';
+    approve.hidden = !request;
+    refresh.hidden = !allowRefresh || approved;
+    if (!request || approve.elements.reference.value !== request.reference) code.value = '';
+    if (request) {
+      approve.elements.reference.value = request.reference;
+      $('authorized-number').textContent = request.reference;
+      $('current-number').textContent = request.reference;
+    }
+    code.readOnly = approved;
+    approve.querySelector('button[type=submit]').hidden = approved;
+    syncCopy();
+    return wasApproved && !request;
+  }
+
+  function schedulePoll() {
+    clearTimeout(polling);
+    if (terminal.hasAttribute('data-approved')) polling = setTimeout(operator, 5000);
+  }
+
   async function operator() {
+    const current = ++revision;
     const result = await api('operator');
-    if (!result) return;
+    if (current !== revision) return;
+    if (!result) { schedulePoll(); return; }
     const login = $('login');
     const showLogin = !result.github && result.oauthReady;
     if (showLogin && login.hidden) {
@@ -137,27 +176,34 @@ if (approve) {
     }
     login.hidden = !showLogin;
     pin.hidden = !result.github || result.pin;
-    refresh.hidden = !result.pin;
-    approve.hidden = !result.request;
-    if (!result.request || approve.elements.reference.value !== result.request.reference) code.value = '';
-    if (result.request) {
-      approve.elements.reference.value = result.request.reference;
-      code.readOnly = result.request.status !== 'pending';
-      approve.querySelector('button[type=submit]').hidden = result.request.status !== 'pending';
-    }
-    syncCopy();
+    const closed = renderRequest(result.request, result.pin);
     statusLine.textContent = !result.oauthReady ? 'O login do GitHub ainda está em configuração.'
-      : result.request ? 'Pedido ' + result.request.reference + ' · ' +
-        (result.request.status === 'pending' ? 'aguardando oQuasi' : 'Charada dada')
+      : result.request?.status === 'approved' ? ''
+      : result.request ? 'Pedido ' + result.request.reference + ' · aguardando oQuasi'
+      : closed && result.pin ? 'Pedido encerrado.'
       : result.pin ? 'Nenhum pedido aberto.' : result.github ? 'Confirme seu PIN.' : '';
+    schedulePoll();
   }
+
   pin.elements.code.required = true;
-  approve.elements.code.required = true;
+  code.required = true;
   bind(pin, 'pin', () => { pin.reset(); operator(); });
-  bind(approve, 'approve', () => { operator(); });
-  $('reject').addEventListener('click', async () => {
+  bind(approve, 'approve', () => {
+    revision++;
+    renderRequest({ reference: approve.elements.reference.value, status: 'approved' }, true);
+    statusLine.textContent = '';
+    title.setAttribute('tabindex', '-1');
+    title.focus();
+    schedulePoll();
+  });
+  reject.addEventListener('click', async () => {
+    revision++;
+    clearTimeout(polling);
+    reject.disabled = true;
     const result = await api('reject', { reference: approve.elements.reference.value });
+    reject.disabled = false;
     if (result) operator();
+    else schedulePoll();
   });
   refresh.addEventListener('click', operator);
   operator();
