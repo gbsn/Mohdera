@@ -73,3 +73,7 @@ O registro da abertura inclui um identificador da sessão, o horário, o identif
 - Testar o primeiro envio com sessão válida e confirmar que sua linha de abertura existe e vem primeiro. Repetir com autorização expirada, revogada, reutilizada ou emitida fora do workflow autorizado.
 
 [Referência de OpenID Connect no GitHub Actions](https://docs.github.com/en/actions/reference/security/oidc)
+
+## Últimas prioridades
+
+- Revisar como o portal concede acesso de leitura ao registro, incluindo a chave de leitura atual e como ela é entregue ao operador. Deixar essa decisão para depois das etapas prioritárias do Mohdera.
