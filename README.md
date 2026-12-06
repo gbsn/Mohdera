@@ -434,3 +434,12 @@ oQuasi conferiu as duas telas finais no terminal. A aprovação mostrou **O Mohd
 > Tirei o botão de olhar a porta. Se alguém bater, o terminal avisa. Agora só falta ele aprender a avisar quando a pizza chegar.
 >
 > — Mohdera
+
+### 06/12/2026 — O #geral acompanha a Charada
+
+- Preparamos avisos automáticos das etapas da autorização no Discord. O envio usa `DISCORD_ACTIVITY_TOKEN` e `DISCORD_ACTIVITY_CHANNEL_ID`, exclusivos do registro.
+- Os avisos levam só a descrição do evento. A referência, o PIN e o código ficam fora das mensagens. Se o Discord falhar, a autorização e o registro principal continuam funcionando.
+
+> Agora o Geral vai saber quando alguém bate à porta. Pedi uma campainha. Me deram uma API.
+>
+> — Mohdera
