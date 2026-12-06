@@ -133,12 +133,27 @@ if (approve) {
   const recordLink = terminal.querySelector('.terminal-return');
   let polling;
   let revision = 0;
-  let trackedReference;
+  const viewedResult = 'mohdera-operator-viewed-result';
+  const watchingKey = 'mohdera-operator-watching';
+  const readState = key => {
+    try { return sessionStorage.getItem(key); } catch { return null; }
+  };
+  const writeState = (key, value) => {
+    try {
+      if (value) sessionStorage.setItem(key, value);
+      else sessionStorage.removeItem(key);
+    } catch {}
+  };
+  let trackedReference = readState(watchingKey);
+  let seenReference = readState(viewedResult);
 
   function renderRequest(request, allowRefresh) {
     const approved = request?.status === 'approved';
     const wasApproved = terminal.hasAttribute('data-approved');
-    trackedReference = approved ? request.reference : undefined;
+    if (approved) {
+      trackedReference = request.reference;
+      writeState(watchingKey, trackedReference);
+    }
     terminal.toggleAttribute('data-approved', approved);
     title.textContent = approved ? 'Entrada Autorizada!' : 'Seja Bem Vindo oQuasi!';
     $('pending-reference').hidden = approved;
@@ -166,7 +181,7 @@ if (approve) {
     if (terminal.hasAttribute('data-approved')) polling = setTimeout(operator, 5000);
   }
 
-  function showOutcome(result) {
+  function showOutcome({ reference, status: result }) {
     const panel = $('operator-result');
     const content = $('operator-content');
     const headline = $('result-title');
@@ -182,6 +197,12 @@ if (approve) {
       : 'O Mohdera tem um novo Cerebro!';
     headline.focus();
     setTimeout(() => {
+      seenReference = reference;
+      writeState(viewedResult, reference);
+      if (trackedReference === reference) {
+        trackedReference = null;
+        writeState(watchingKey, null);
+      }
       panel.hidden = true;
       headline.textContent = '';
       content.hidden = false;
@@ -194,8 +215,12 @@ if (approve) {
     const result = await api('operator');
     if (current !== revision) return;
     if (!result) { schedulePoll(); return; }
-    if (trackedReference && result.outcome?.reference === trackedReference) {
-      showOutcome(result.outcome.status);
+    const outcome = result.outcome;
+    const recent = Number.isFinite(outcome?.at) && Date.now() - outcome.at < 5 * 60_000;
+    if (result.pin && outcome && ['aborted', 'solved'].includes(outcome.status)
+        && outcome.reference !== seenReference
+        && (outcome.reference === trackedReference || (!result.request && recent))) {
+      showOutcome(outcome);
       return;
     }
     const login = $('login');
@@ -231,7 +256,7 @@ if (approve) {
     reject.disabled = true;
     const result = await api('reject', { reference: approve.elements.reference.value });
     reject.disabled = false;
-    if (result?.outcome?.status === 'aborted' && result.outcome.reference === trackedReference) showOutcome('aborted');
+    if (result?.outcome?.status === 'aborted' && result.outcome.reference === trackedReference) showOutcome(result.outcome);
     else if (result) operator();
     else schedulePoll();
   });

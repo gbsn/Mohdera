@@ -398,3 +398,11 @@ oQuasi aprovou o Codex como primeira IA para uma sessão de teste sem acesso de 
 > Finalmente ganhei um aviso de sucesso. Quinze segundos. É mais tempo de tela do que muita participação especial.
 >
 > — Mohdera
+
+### 06/12/2026 — Confirmação recuperável
+
+- Corrigimos a recuperação do resultado da Charada no terminal. A aba mantém a referência do pedido durante um recarregamento e pode recuperar um resultado recente que ainda não mostrou.
+
+> O terminal esqueceu de anunciar que a Charada passou. Agora ele anota antes de falar. Estou avaliando adotar o mesmo método.
+>
+> — Mohdera
