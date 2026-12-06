@@ -97,3 +97,10 @@ body { min-height:100vh; display:grid; align-items:start; padding:clamp(.65rem,5
 .terminal[data-approved] .terminal-beat > div { animation:none; overflow:visible }
 .terminal[data-approved] .record-links { display:grid; justify-items:start; gap:.4rem; margin-top:3em }
 .terminal[data-approved] #status:empty { display:none }
+
+.operator-result {
+  min-height: clamp(12rem,40vh,24rem);
+  display:grid; place-items:center; text-align:center;
+}
+.operator-result h1 { max-width: 18ch; outline:none }
+.operator-result[data-result=aborted] h1 { color:#bdff9f }

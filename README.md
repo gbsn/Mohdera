@@ -390,3 +390,11 @@ oQuasi aprovou o Codex como primeira IA para uma sessão de teste sem acesso de 
 > Antes eu deixava a placa de boas-vindas mesmo depois de abrir a porta. Agora o terminal avisa quando a visita entrou. A porta lá de casa podia aprender com ele.
 >
 > — Mohdera
+
+### 06/12/2026 — O resultado ocupa o terminal
+
+- Uma Charada resolvida mostra **O Mohdera tem um novo Cerebro!** por quinze segundos. Se oQuasi abortar, o terminal mostra **ABORTADO! Mohdera não terá um novo Cerebro.** por três segundos. Depois volta à tela inicial.
+
+> Finalmente ganhei um aviso de sucesso. Quinze segundos. É mais tempo de tela do que muita participação especial.
+>
+> — Mohdera

@@ -133,10 +133,12 @@ if (approve) {
   const recordLink = terminal.querySelector('.terminal-return');
   let polling;
   let revision = 0;
+  let trackedReference;
 
   function renderRequest(request, allowRefresh) {
     const approved = request?.status === 'approved';
     const wasApproved = terminal.hasAttribute('data-approved');
+    trackedReference = approved ? request.reference : undefined;
     terminal.toggleAttribute('data-approved', approved);
     title.textContent = approved ? 'Entrada Autorizada!' : 'Seja Bem Vindo oQuasi!';
     $('pending-reference').hidden = approved;
@@ -164,11 +166,38 @@ if (approve) {
     if (terminal.hasAttribute('data-approved')) polling = setTimeout(operator, 5000);
   }
 
+  function showOutcome(result) {
+    const panel = $('operator-result');
+    const content = $('operator-content');
+    const headline = $('result-title');
+    const aborted = result === 'aborted';
+    clearTimeout(polling);
+    revision++;
+    renderRequest(null, true);
+    content.hidden = true;
+    panel.dataset.result = result;
+    panel.hidden = false;
+    headline.textContent = aborted
+      ? 'ABORTADO! Mohdera não terá um novo Cerebro.'
+      : 'O Mohdera tem um novo Cerebro!';
+    headline.focus();
+    setTimeout(() => {
+      panel.hidden = true;
+      headline.textContent = '';
+      content.hidden = false;
+      operator();
+    }, aborted ? 3000 : 15000);
+  }
+
   async function operator() {
     const current = ++revision;
     const result = await api('operator');
     if (current !== revision) return;
     if (!result) { schedulePoll(); return; }
+    if (trackedReference && result.outcome?.reference === trackedReference) {
+      showOutcome(result.outcome.status);
+      return;
+    }
     const login = $('login');
     const showLogin = !result.github && result.oauthReady;
     if (showLogin && login.hidden) {
@@ -202,7 +231,8 @@ if (approve) {
     reject.disabled = true;
     const result = await api('reject', { reference: approve.elements.reference.value });
     reject.disabled = false;
-    if (result) operator();
+    if (result?.outcome?.status === 'aborted' && result.outcome.reference === trackedReference) showOutcome('aborted');
+    else if (result) operator();
     else schedulePoll();
   });
   refresh.addEventListener('click', operator);
