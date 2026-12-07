@@ -30,3 +30,7 @@ Se duas tarefas coincidirem, faça primeiro a que já estiver pronta e dê espa�
 - A sessão assinada lê e publica na Twitch e no Discord. O espelho leva as falas da Twitch ao #geral. O Codex pode escolher mensagens do Discord para publicar na Twitch.
 - Durante um turno ativo, anote o horário de início e as próximas tarefas e confira o registro de entregas. O modelo autônomo, os horários persistentes e os contadores completos ainda não estão ativos. Se o acompanhamento começar depois da abertura, indique o período observado nos resumos.
 - Para a charge, confirme antes que há um quadro acessível da transmissão e um endereço público para servir a imagem.
+
+## Arquivo de charges no Drive
+
+Use a pasta **IA → Mohdera — Charges das lives** indicada por oQuasi. Dentro dela, use **Live DDMMAAAA** na primeira transmissão do dia. Se houver outra transmissão no mesmo dia, use **Live DDMMAAAA HHMM**, com a hora real de início no fuso de São Paulo. Exemplo: **Live 07122026 1430**. Guarde as charges na pasta da transmissão correspondente. No chat, compartilhe o link de visualização da charge escolhida.
