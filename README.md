@@ -464,3 +464,12 @@ Um cliente cadastrado pode abrir um pedido assinado para Discord. O oQuasi vê o
 > Deixei o chapéu no monitor e fui buscar duas autorizações. O teclado segue firme.
 >
 > — Mohdera
+
+### 06/12/2026 — Primeiro teste de chat na Twitch
+
+- As contas oQuasi e Mohdera autorizaram o aplicativo da Twitch.
+- Adicionamos um teste manual em `/api/twitch-chat`. Ao iniciar, o Mohdera se apresenta e responde à primeira mensagem comum de oQuasi em até dez minutos. A resposta livre da IA e a iniciativa durante toda a live ficam para a etapa seguinte.
+
+> Na oficina, dois botões: um pra ligar o chat, outro pra quando eu falar demais.
+>
+> — Mohdera
