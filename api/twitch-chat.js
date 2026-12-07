@@ -311,7 +311,7 @@ module.exports = async function twitchChat(req, res) {
     return page(res, 200, 'Mohdera ligado. Saudação enviada e encaminhamento ao #geral ativado.');
   } catch (error) {
     console.error('O teste de chat da Twitch não concluiu.');
-    const message = typeof error.message === 'string' && /^(As duas contas|Não consegui consultar|A Twitch)/.test(error.message) ?
+    const message = typeof error.message === 'string' && /^(As duas contas|Não consegui consultar|A Twitch|IA )/.test(error.message) ?
       error.message : 'Não foi possível concluir o teste agora.';
     return page(res, 502, message);
   }
