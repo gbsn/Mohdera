@@ -129,13 +129,15 @@ module.exports = async function ritual(req, res) {
     }
     let signedOpening;
     if (action === 'open' && discordOpen !== undefined) {
-      const { nonce, at, signature: proof } = discordOpen ?? {};
+      const { nonce, at, scope, signature: proof } = discordOpen ?? {};
       if (typeof nonce !== 'string' || !/^[a-f0-9-]{36}$/.test(nonce) || !Number.isSafeInteger(at) ||
           Math.abs(Date.now() - at) > 60_000 ||
-          !validCodexSignature(env.MOHDERA_CODEX_TEST_PUBLIC_KEY, ['mohdera-discord-open-v1', nonce, at], proof)) {
+          (scope !== undefined && scope !== 'live') ||
+          !validCodexSignature(env.MOHDERA_CODEX_TEST_PUBLIC_KEY,
+            [scope === 'live' ? 'mohdera-live-open-v1' : 'mohdera-discord-open-v1', nonce, at], proof)) {
         return res.status(403).json({ message: 'Pedido do Discord sem assinatura válida.' });
       }
-      signedOpening = { nonce, at };
+      signedOpening = { nonce, at, ...(scope === 'live' && { scope }) };
     }
     const result = await act({ action, reference, code, codexVerified, discordOpen: signedOpening }, secret);
     return res.status(result.status).json(result.data);

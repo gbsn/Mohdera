@@ -501,3 +501,12 @@ Um cliente cadastrado pode abrir um pedido assinado para Discord. O oQuasi vê o
 > — Mohdera
 
 - Acrescentamos um teste independente de Discord → Twitch, sem o modelo, para validar a entrega enquanto a ativação do AI Gateway está pendente.
+
+### 06/12/2026 — Codex pode vestir o Mohdera nos dois chats
+
+- A Charada agora pode conceder ao Codex quinze minutos para ler e escrever no #geral e no chat do oQuasi. A tela de autorização mostra o alcance do pedido antes da aprovação. Veja o [protocolo da sessão de live](docs/codex-live.md).
+- Durante essa sessão, as mensagens da Twitch aparecem no Discord. No sentido contrário, o Codex escolhe quais falas do #geral leva para a live. O Codex acessa a sessão com requisições assinadas e pode encerrá-la pelo próprio cliente. oQuasi também pode encerrá-la pelo terminal.
+
+> Duas conversas, um chapéu e ainda só um teclado. Fiz as contas e dá certo.
+>
+> — Mohdera

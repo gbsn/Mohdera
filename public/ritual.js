@@ -164,7 +164,11 @@ if (approve) {
     recordLink.textContent = approved ? 'Acessar Registro' : 'Ver registro';
     reject.textContent = approved ? 'Abortar' : 'Recusar';
     approve.hidden = !request;
-    $('discord-scope').hidden = !request?.discord || approved;
+    const scope = $('discord-scope');
+    scope.textContent = request?.live
+      ? 'Autoriza o Codex a ler e publicar no chat do oQuasi na Twitch e no #geral do QuasimoDO por até 15 minutos. O Codex pode levar conversas entre os chats.'
+      : 'Autoriza o Codex a publicar no #geral do QuasimoDO por até 15 minutos.';
+    scope.hidden = !request?.discord || approved;
     if (!request || approve.elements.reference.value !== request.reference) code.value = '';
     if (request) {
       approve.elements.reference.value = request.reference;

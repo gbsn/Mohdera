@@ -82,6 +82,7 @@ async function say(accessToken, condition, text, reply, pilotId) {
     throw new Error('A Twitch não confirmou a mensagem (HTTP ' + response.status + ').');
   }
   await record({ ...entry, action: 'mensagem publicada', messageId: result.message_id });
+  return result.message_id;
 }
 
 function pilot(update) {
@@ -202,8 +203,29 @@ async function event(req, res) {
       typeof message.message?.text !== 'string') {
     return res.status(204).end();
   }
-  const currentSession = (await pilot(() => undefined)).data;
   const receivedAt = Date.parse(timestamp);
+  const live = await transact((state, now) => {
+    const session = state.discordSession;
+    if (session?.scope !== 'live' || session.expiresAt <= now || !session.twitch ||
+        receivedAt < session.twitch.startedAt || message.broadcaster_user_id !== session.twitch.condition.broadcaster_user_id ||
+        data.subscription.condition?.user_id !== session.twitch.condition.user_id) return {};
+    const { twitch } = session;
+    const dataForRelay = { id: session.id, condition: twitch.condition, startedAt: twitch.startedAt };
+    if (message.chatter_user_id === twitch.condition.user_id || twitch.messages.some(row => row.id === message.message_id)) {
+      return { data: dataForRelay };
+    }
+    const row = { id: message.message_id, at: receivedAt, author: message.chatter_user_login ?? 'participante',
+      text: message.message.text.slice(0, 500) };
+    return { data: dataForRelay, changes: true, state: { ...state,
+      discordSession: { ...session, twitch: { ...twitch, messages: [...twitch.messages, row].slice(-100) } } } };
+  });
+  if (live.data) {
+    if (message.chatter_user_id !== live.data.condition.user_id || !/^\[Discord\] /.test(message.message.text)) {
+      await relayToDiscord(message, receivedAt, live.data);
+    }
+    return res.status(204).end();
+  }
+  const currentSession = (await pilot(() => undefined)).data;
   const condition = currentSession?.condition;
   if (!condition || message.broadcaster_user_id !== condition.broadcaster_user_id ||
       data.subscription.condition?.user_id !== condition.user_id ||
@@ -318,3 +340,5 @@ module.exports = async function twitchChat(req, res) {
     return page(res, 502, message);
   }
 };
+
+module.exports.liveAccess = { connections, token, subscribe, say };
