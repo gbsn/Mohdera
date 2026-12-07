@@ -141,8 +141,8 @@ module.exports = async function ritual(req, res) {
     }
     const result = await act({ action, reference, code, codexVerified, discordOpen: signedOpening }, secret);
     return res.status(result.status).json(result.data);
-  } catch {
-    console.error('A operação do ritual não concluiu');
+  } catch (error) {
+    console.error('A operação do ritual não concluiu', { action, errorType: error?.constructor?.name });
     return res.status(503).json({ message: 'Não foi possível confirmar esta etapa. Tente novamente.' });
   }
 };
