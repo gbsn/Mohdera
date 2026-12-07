@@ -26,6 +26,19 @@ module.exports = async function twitchOAuth(req, res) {
   if (!secret || !env.TWITCH_CLIENT_SECRET) return page(res, 503, 'A conexão com a Twitch ainda está em configuração.');
   const params = new URL(req.url, origin).searchParams;
   if (!isOperator(req, secret)) return page(res, 403, 'Entre pelo terminal oQuasi com o seu GitHub e volte a esta página.');
+  if (req.method === 'GET' && params.get('check') === 'app') {
+    try {
+      const response = await fetch('https://id.twitch.tv/oauth2/token', {
+        method: 'POST',
+        body: new URLSearchParams({ client_id: clientId, client_secret: env.TWITCH_CLIENT_SECRET, grant_type: 'client_credentials' }),
+        signal: AbortSignal.timeout(6000),
+      });
+      if (response.ok) return page(res, 200, 'A Twitch aceitou a credencial do aplicativo.');
+      return page(res, 502, 'A Twitch recusou a credencial do aplicativo (HTTP ' + response.status + ').');
+    } catch {
+      return page(res, 503, 'A Twitch não respondeu ao teste da credencial.');
+    }
+  }
   if (req.method === 'POST') {
     const role = params.get('role');
     if (req.headers.origin !== origin || !Object.hasOwn(accounts, role)) return page(res, 403, 'Pedido de autorização inválido.');
