@@ -1,7 +1,8 @@
-const { createHmac } = require('node:crypto');
+const { createHash, createHmac } = require('node:crypto');
 const { equal } = require('../lib/ritual.cjs');
 const { transact } = require('../lib/ritual-store.cjs');
-const { record } = require('../lib/activity.cjs');
+const { dayFormat, record } = require('../lib/activity.cjs');
+const { sendMessage } = require('../lib/messages.cjs');
 const { isOperator } = require('./ritual.js').operatorAccess;
 
 const origin = 'https://mohdera.vercel.app';
@@ -84,11 +85,33 @@ async function say(accessToken, condition, text, reply, pilotId) {
 
 function pilot(update) {
   return transact((state, now) => {
-    const current = state.twitchPilot?.until > now ? state.twitchPilot : null;
+    const saved = state.twitchPilot;
+    const current = saved && (saved.until === undefined || saved.until > now) ? saved : null;
     const next = update(current, now);
     return next === undefined ? { data: current } :
       { changes: true, state: { ...state, twitchPilot: next }, data: next };
   });
+}
+
+async function relayToDiscord(message, receivedAt, current) {
+  const env = {
+    DISCORD_TOKEN: process.env.DISCORD_ACTIVITY_TOKEN,
+    DISCORD_CHANNEL_ID: process.env.DISCORD_ACTIVITY_CHANNEL_ID,
+  };
+  if (!env.DISCORD_TOKEN || !env.DISCORD_CHANNEL_ID) throw new Error('Destino Discord indisponível.');
+  const author = /^[a-z0-9_]{1,25}$/i.test(message.chatter_user_login ?? '') ? message.chatter_user_login : 'participante';
+  const body = message.message.text.replace(/[\u0000-\u001f\u007f]+/g, ' ').trim().slice(0, 500);
+  if (!body) return;
+  const text = '[Twitch] ' + author + ': ' + body.replace(/[\\`*_~|<>\[\]]/g, '\\$&');
+  const delivery = createHash('sha256').update('twitch-discord:' + message.message_id).digest('hex').slice(0, 24);
+  const messageId = await sendMessage({ platform: 'discord', text, nonce: delivery }, env);
+  const at = new Date(receivedAt);
+  const id = at.getTime() + '-twitch-' + delivery;
+  const { put } = await import('@vercel/blob');
+  await put('activity/' + dayFormat.format(at) + '/' + id + '.json', JSON.stringify({
+    id, at: at.toISOString(), platform: 'discord', source: 'twitch-relay', action: 'mensagem da Twitch encaminhada',
+    pilotId: current.id, author, messageId, twitchMessageId: message.message_id,
+  }), { access: 'private', contentType: 'application/json', allowOverwrite: true });
 }
 
 async function event(req, res) {
@@ -116,12 +139,21 @@ async function event(req, res) {
   }
   const message = data.event;
   if (header('type') !== 'notification' || !message?.message_id ||
-      typeof message.message?.text !== 'string' || message.chatter_user_id !== message.broadcaster_user_id) {
+      typeof message.message?.text !== 'string') {
     return res.status(204).end();
   }
+  const currentSession = (await pilot(() => undefined)).data;
+  const receivedAt = Date.parse(timestamp);
+  const condition = currentSession?.condition;
+  if (!condition || message.broadcaster_user_id !== condition.broadcaster_user_id ||
+      data.subscription.condition?.user_id !== condition.user_id ||
+      message.chatter_user_id === condition.user_id || receivedAt < currentSession.startedAt) {
+    return res.status(204).end();
+  }
+  await relayToDiscord(message, receivedAt, currentSession);
+  if (message.chatter_user_id !== condition.broadcaster_user_id) return res.status(204).end();
   const reservation = await pilot(current => {
-    if (!current || current.used || message.broadcaster_user_id !== current.condition.broadcaster_user_id ||
-        data.subscription.condition?.user_id !== current.condition.user_id || Date.parse(timestamp) < current.startedAt) return;
+    if (current?.id !== currentSession.id || current.used || receivedAt > current.startedAt + 600_000) return;
     return { ...current, used: true, messageId: message.message_id };
   });
   if (!reservation.changes) return res.status(204).end();
@@ -139,8 +171,8 @@ async function event(req, res) {
 
 function page(res, status, message) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  const forms = status === 200 ? '<form method="post" action="?action=start"><button>Iniciar teste no chat</button></form>' +
-    '<form method="post" action="?action=stop"><button>Encerrar teste</button></form>' : '';
+  const forms = status === 200 ? '<form method="post" action="?action=start"><button>Ligar Mohdera no chat</button></form>' +
+    '<form method="post" action="?action=stop"><button>Desligar Mohdera</button></form>' : '';
   return res.status(status).end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Teste Twitch · Mohdera</title><main><h1>Teste Twitch · Mohdera</h1><p>' +
     message + '</p>' + forms + '<p><a href="/oquasi">Terminal oQuasi</a> · <a href="/api/twitch-chat">Atualizar</a> · <a href="https://www.twitch.tv/oquasi/chat">Ver chat</a></p></main></html>');
 }
@@ -160,26 +192,26 @@ module.exports = async function twitchChat(req, res) {
   try {
     if (req.method === 'GET') {
       const current = (await pilot(() => undefined)).data;
-      return page(res, 200, current ? (current.used ? 'O teste recebeu uma mensagem do oQuasi. Confira a resposta no chat e no registro.' :
-        'Teste ativo. Envie uma mensagem normal no chat como oQuasi.') :
-        'O teste publica uma saudação e responde à primeira mensagem do oQuasi em até dez minutos.');
+      return page(res, 200, current ? (current.used ? 'Mohdera ligado. O chat da Twitch está sendo encaminhado ao #geral do Discord.' :
+        'Mohdera ligado. O chat da Twitch está sendo encaminhado ao #geral do Discord.') :
+        'Ao ligar, as mensagens da Twitch passam a ser encaminhadas ao #geral do Discord até você desligar o Mohdera.');
     }
     if (req.method !== 'POST') return res.status(405).end();
     if (action === 'stop') {
       await pilot(() => null);
-      return page(res, 200, 'Teste encerrado.');
+      return page(res, 200, 'Mohdera desligado. O encaminhamento ao Discord foi interrompido.');
     }
     if (action !== 'start') return res.status(404).end();
-    if ((await pilot(() => undefined)).data) return page(res, 200, 'Já existe um teste ativo. Abra o chat ou encerre o teste.');
+    if ((await pilot(() => undefined)).data) return page(res, 200, 'O Mohdera já está ligado.');
     const condition = await connections();
     const accessToken = await token();
     await subscribe(accessToken, condition);
     const next = await pilot((current, now) => current ? undefined :
-      { id: require('node:crypto').randomUUID(), condition, startedAt: now, until: now + 600_000, used: false });
-    if (!next.changes) return page(res, 200, 'Já existe um teste ativo.');
+      { id: require('node:crypto').randomUUID(), condition, startedAt: now, used: false });
+    if (!next.changes) return page(res, 200, 'O Mohdera já está ligado.');
     try { await say(accessToken, condition, greeting, null, next.data.id); }
     catch (error) { await pilot(active => active?.id === next.data.id ? null : undefined); throw error; }
-    return page(res, 200, 'Saudação enviada. Escreva uma mensagem normal no chat como oQuasi.');
+    return page(res, 200, 'Mohdera ligado. Saudação enviada e encaminhamento ao #geral ativado.');
   } catch (error) {
     console.error('O teste de chat da Twitch não concluiu.');
     const message = typeof error.message === 'string' && /^(As duas contas|Não consegui consultar|A Twitch)/.test(error.message) ?
