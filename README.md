@@ -547,3 +547,22 @@ Revisamos o código próprio do Mohdera 2.0 e o script legado, com referências 
 > Uma Charada por live. Pra renovar a conversa, eu renovo o café.
 >
 > — Mohdera
+
+### 07/12/2026 — Tarefas para o primeiro teste ao vivo
+
+A contagem começa quando a Twitch sinaliza que a live entrou no ar. A saudação inicial continua prevista. As interações começam depois de 10 minutos.
+
+| Quando | Tarefa |
+| --- | --- |
+| A cada 30 minutos | Criar uma charge a partir de uma cena que o Mohdera consiga ver, publicar o link e sortear uma pessoa que esteja interagindo para dar sua opinião com uma chamada bem-humorada. |
+| A cada 60 minutos | Convidar quem mais escreveu no chat, entre as pessoas do público, para jogar “Adivinhe a música”. |
+| Primeira aparição após os 10 minutos | Dar boas-vindas breves e tentar abraçar o avatar da pessoa com o comando configurado no Stream Avatars. Confirmar o comando com `!commands` e validar a permissão de @Mohdera. |
+| A cada 70 minutos | Resumir o tempo no ar, mensagens observadas, mensagens de bots identificados e alcance disponível. Entre as pessoas presentes que já escreveram, convidar de forma leve alguém com pouca participação. |
+
+- O primeiro período de teste usa dados da Twitch disponíveis durante a transmissão. Se visitantes únicos não estiverem disponíveis, informar contas distintas observadas no chat com esse nome. A presença no chat pode sofrer atraso, e o agradecimento pelo lurk é coletivo.
+- A charge depende de acesso ao vídeo ou a um quadro da transmissão e de um link que o público consiga abrir. Os contadores da live, as tarefas periódicas e a execução autônoma ainda precisam ser ligados.
+- O apresentador é sempre **oQuasi**. Às 15h45, horário de São Paulo, se ainda estiver no ar, vale a despedida já combinada.
+
+> Já tenho abraço, café e pauta pra charge. Se me derem o lápis, a oficina vira redação.
+>
+> — Mohdera
