@@ -162,9 +162,9 @@ async function discordWorker(session, accessToken) {
         const text = row.content.trim().replace(/[\r\n]/g, ' ').slice(0, 370);
         await say(accessToken, session.condition, '[Discord] ' + author + ': ' + text, null, session.id);
         cursor = row.id;
-        await engage(session.id, { id: row.id, platform: 'discord', author, text }, 'chat', accessToken);
+        if (session.brain.ai) await engage(session.id, { id: row.id, platform: 'discord', author, text }, 'chat', accessToken);
       }
-      if (!rows.length) await engage(session.id, null, 'idle', accessToken);
+      if (session.brain.ai && !rows.length) await engage(session.id, null, 'idle', accessToken);
     } catch (error) {
       console.error('O piloto da conversa encontrou um erro no ciclo do Discord.');
       await pilot((current, now) => current?.id === session.id && current.brain ?
@@ -213,7 +213,7 @@ async function event(req, res) {
   // Mensagens publicadas pelo próprio bot já chegam pelo EventSub para o Discord.
   if (message.chatter_user_id === condition.user_id && /^\[Discord\] /.test(message.message.text)) return res.status(204).end();
   await relayToDiscord(message, receivedAt, currentSession);
-  if (currentSession.brain?.until > Date.now() && message.chatter_user_id !== condition.user_id) {
+  if (currentSession.brain?.ai && currentSession.brain.until > Date.now() && message.chatter_user_id !== condition.user_id) {
     const { waitUntil } = await import('@vercel/functions');
     const incoming = { id: message.message_id, platform: 'twitch',
       author: message.chatter_user_login ?? 'participante', text: message.message.text.slice(0, 440) };
@@ -241,6 +241,7 @@ async function event(req, res) {
 function page(res, status, message) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   const forms = status === 200 ? '<form method="post" action="?action=start"><button>Ligar Mohdera no chat</button></form>' +
+    '<form method="post" action="?action=bridge"><button>Testar Discord → Twitch por 5 minutos</button></form>' +
     '<form method="post" action="?action=brain"><button>Ativar conversa com IA por 5 minutos</button></form>' +
     '<form method="post" action="?action=stop"><button>Desligar Mohdera</button></form>' : '';
   return res.status(status).end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Teste Twitch · Mohdera</title><main><h1>Teste Twitch · Mohdera</h1><p>' +
@@ -263,8 +264,8 @@ module.exports = async function twitchChat(req, res) {
     if (req.method === 'GET') {
       const current = (await pilot(() => undefined)).data;
       if (current?.brain?.until > Date.now()) return page(res, 200, current.brain.lastError ?
-        'Conversa com IA ativa. O acompanhamento do Discord encontrou um erro durante este teste.' :
-        'Conversa com IA ativa. A Twitch e o #geral participam.');
+        'Teste ativo. O acompanhamento do Discord encontrou um erro durante esta sessão.' :
+        current.brain.ai ? 'Conversa com IA ativa. A Twitch e o #geral participam.' : 'Teste Discord → Twitch ativo.');
       return page(res, 200, current ? (current.used ? 'Mohdera ligado. O chat da Twitch está sendo encaminhado ao #geral do Discord.' :
         'Mohdera ligado. O chat da Twitch está sendo encaminhado ao #geral do Discord.') :
         'Ao ligar, as mensagens da Twitch passam a ser encaminhadas ao #geral do Discord até você desligar o Mohdera.');
@@ -274,20 +275,21 @@ module.exports = async function twitchChat(req, res) {
       await pilot(() => null);
       return page(res, 200, 'Mohdera desligado. O encaminhamento ao Discord foi interrompido.');
     }
-    if (action === 'brain') {
+    if (action === 'brain' || action === 'bridge') {
+      const ai = action === 'brain';
       const current = (await pilot(() => undefined)).data;
       if (!current) return page(res, 200, 'Ligue o Mohdera antes de iniciar a conversa.');
       if (current.brain?.until > Date.now()) return page(res, 200, 'Já existe uma conversa com IA ativa.');
-      const opening = await generate([], 'hello');
+      const opening = ai ? await generate([], 'hello') : 'Abri a ponte de teste por cinco minutos. Podem mandar uma mensagem pelo #geral do Discord.';
       if (!opening) return page(res, 502, 'A IA não gerou uma saudação.');
       const accessToken = await token();
       const reserved = await pilot((live, now) => live?.id === current.id && !(live.brain?.until > now) ?
-        { ...live, used: true, brain: { startedAt: now, until: now + brainLength, lastInput: now,
+        { ...live, used: true, brain: { ai, startedAt: now, until: now + brainLength, lastInput: now,
           lastSpoken: now - 15_000, count: 0, history: [] } } : undefined);
       if (!reserved.changes) return page(res, 200, 'A sessão mudou. Atualize o painel.');
       try {
-        await record({ platform: 'mohdera', source: 'session', action: 'conversa iniciada',
-          identity: 'GPT-5 mini via Vercel AI Gateway', authorizedBy: 'oQuasi', pilotId: current.id });
+        await record({ platform: 'mohdera', source: 'session', action: ai ? 'conversa iniciada' : 'teste Discord → Twitch iniciado',
+          identity: ai ? 'GPT-5 mini via Vercel AI Gateway' : 'Mohdera', authorizedBy: 'oQuasi', pilotId: current.id });
         await say(accessToken, current.condition, opening, null, current.id);
       }
       catch (error) {
@@ -296,7 +298,7 @@ module.exports = async function twitchChat(req, res) {
       }
       const { waitUntil } = await import('@vercel/functions');
       waitUntil(discordWorker(reserved.data, accessToken).catch(() => console.error('A leitura do Discord foi interrompida.')));
-      return page(res, 200, 'A IA se apresentou no chat. A conversa está ligada por cinco minutos.');
+      return page(res, 200, ai ? 'A IA se apresentou no chat. A conversa está ligada por cinco minutos.' : 'Ponte ativa por cinco minutos. Envie uma mensagem no #geral do Discord.');
     }
     if (action !== 'start') return res.status(404).end();
     if ((await pilot(() => undefined)).data) return page(res, 200, 'O Mohdera já está ligado.');

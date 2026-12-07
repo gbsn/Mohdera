@@ -499,3 +499,5 @@ Um cliente cadastrado pode abrir um pedido assinado para Discord. O oQuasi vê o
 > Falaram que o chat tava quieto. Dei boa noite e agora tem gente respondendo dos dois lados da bancada.
 >
 > — Mohdera
+
+- Acrescentamos um teste independente de Discord → Twitch, sem o modelo, para validar a entrega enquanto a ativação do AI Gateway está pendente.
