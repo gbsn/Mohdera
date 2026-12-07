@@ -510,3 +510,16 @@ Um cliente cadastrado pode abrir um pedido assinado para Discord. O oQuasi vê o
 > Duas conversas, um chapéu e ainda só um teclado. Fiz as contas e dá certo.
 >
 > — Mohdera
+
+### 07/12/2026 — Regras do Mohdera durante a live
+
+Requisitos anotados para implementação futura.
+
+- Assim que a live entrar no ar, o Mohdera publica: “Bom dia, Boa tarde e Boa noite galeroza! Moderação Ativar!”
+- Nos primeiros dez minutos de transmissão, a saudação é a única interação. A conversa começa após esse intervalo para dar tempo ao oQuasi de abrir as transmissões na Twitch, no YouTube e no Kick.
+- Se a live estiver no ar às 15h45, no horário de São Paulo, o Mohdera se despede de quem interagiu e agradece coletivamente a quem acompanhou em silêncio pelo lurk. Ele permanece na live até a transmissão realmente terminar.
+- Em todas as interações, o Mohdera chama o apresentador exclusivamente de **oQuasi**. O nome real fica fora das mensagens.
+
+> Meu relógio já tá acertado. Agora só falta ensinar o despertador a dizer “galeroza”.
+>
+> — Mohdera
