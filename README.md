@@ -490,3 +490,12 @@ Um cliente cadastrado pode abrir um pedido assinado para Discord. O oQuasi vê o
 > Pense num moderador que falava na Twitch e virava mímico no Discord. Pronto, arrumei.
 >
 > — Mohdera
+
+### 06/12/2026 — Conversa com IA nos dois chats
+
+- O painel da Twitch ganhou um piloto voluntário de cinco minutos, com resposta contextual por Vercel AI Gateway e uma fala de abertura.
+- Durante o piloto, mensagens humanas do #geral são encaminhadas à Twitch com a origem e o autor. O bot ignora as próprias cópias para evitar repetição. A leitura do Discord roda no servidor durante a janela do teste.
+
+> Falaram que o chat tava quieto. Dei boa noite e agora tem gente respondendo dos dois lados da bancada.
+>
+> — Mohdera

@@ -2,6 +2,7 @@ const { createHash, createHmac } = require('node:crypto');
 const { equal } = require('../lib/ritual.cjs');
 const { transact } = require('../lib/ritual-store.cjs');
 const { dayFormat, record } = require('../lib/activity.cjs');
+const { generate, discordSince } = require('../lib/twitch-brain.cjs');
 const { sendMessage } = require('../lib/messages.cjs');
 const { isOperator } = require('./ritual.js').operatorAccess;
 
@@ -114,6 +115,65 @@ async function relayToDiscord(message, receivedAt, current) {
   }), { access: 'private', contentType: 'application/json', allowOverwrite: true });
 }
 
+const brainLength = 5 * 60_000;
+const discordEpoch = 1420070400000n;
+
+function remember(current, incoming, now, mode) {
+  const brain = current?.brain;
+  if (!brain || brain.until <= now || (incoming && brain.history.some(x => x.id === incoming.id))) return;
+  const history = incoming ? [...brain.history, incoming].slice(-12) : brain.history;
+  const eligible = brain.count < 12 && (mode === 'idle' ? now - brain.lastSpoken >= 90_000 && now - brain.lastInput >= 90_000 :
+    now - brain.lastSpoken >= 15_000);
+  if (!incoming && !eligible) return;
+  return { ...current, brain: { ...brain, history, lastInput: incoming ? now : brain.lastInput,
+    ...(eligible ? { count: brain.count + 1, lastSpoken: now, turn: brain.count + 1,
+      turnInput: incoming?.id ?? 'idle' } : {}) } };
+}
+
+async function engage(sessionId, incoming, mode, accessToken) {
+  const reservation = await pilot((current, now) => current?.id === sessionId ? remember(current, incoming, now, mode) : undefined);
+  const current = reservation.data;
+  if (!reservation.changes) return;
+  const brain = current.brain;
+  const allowed = brain.turn && brain.turnInput === (incoming?.id ?? 'idle');
+  if (!allowed) return;
+  const text = await generate(brain.history, mode);
+  if (!text) return;
+  const live = (await pilot(() => undefined)).data;
+  if (live?.id !== sessionId || live.brain?.until <= Date.now() || live.brain?.turn !== brain.turn) return;
+  const tokenValue = accessToken ?? await token();
+  if (mode === 'idle') await say(tokenValue, current.condition, '...', null, current.id);
+  await say(tokenValue, current.condition, text, incoming?.platform === 'twitch' ? incoming.id : null, current.id);
+}
+
+async function discordWorker(session, accessToken) {
+  const deadline = session.brain.until - 15_000;
+  let cursor = ((BigInt(session.brain.startedAt) - discordEpoch) << 22n).toString();
+  while (Date.now() < deadline) {
+    const live = (await pilot(() => undefined)).data;
+    if (live?.id !== session.id || live.brain?.until !== session.brain.until) return;
+    try {
+      const rows = await discordSince(cursor);
+      for (const row of rows) {
+        if (Date.now() >= deadline) return;
+        if (row.author?.bot || row.webhook_id || !row.content?.trim()) { cursor = row.id; continue; }
+        if ((await pilot(() => undefined)).data?.id !== session.id) return;
+        const author = (row.author.global_name || row.author.username || 'participante').replace(/[\r\n]/g, ' ').slice(0, 40);
+        const text = row.content.trim().replace(/[\r\n]/g, ' ').slice(0, 370);
+        await say(accessToken, session.condition, '[Discord] ' + author + ': ' + text, null, session.id);
+        cursor = row.id;
+        await engage(session.id, { id: row.id, platform: 'discord', author, text }, 'chat', accessToken);
+      }
+      if (!rows.length) await engage(session.id, null, 'idle', accessToken);
+    } catch (error) {
+      console.error('O piloto da conversa encontrou um erro no ciclo do Discord.');
+      await pilot((current, now) => current?.id === session.id && current.brain ?
+        { ...current, brain: { ...current.brain, lastError: now } } : undefined);
+    }
+    await new Promise(resolve => setTimeout(resolve, 4500));
+  }
+}
+
 async function event(req, res) {
   const header = key => req.headers['twitch-eventsub-message-' + key];
   const id = header('id'), timestamp = header('timestamp'), signature = header('signature');
@@ -150,7 +210,16 @@ async function event(req, res) {
       receivedAt < currentSession.startedAt) {
     return res.status(204).end();
   }
+  // Mensagens publicadas pelo próprio bot já chegam pelo EventSub para o Discord.
+  if (message.chatter_user_id === condition.user_id && /^\[Discord\] /.test(message.message.text)) return res.status(204).end();
   await relayToDiscord(message, receivedAt, currentSession);
+  if (currentSession.brain?.until > Date.now() && message.chatter_user_id !== condition.user_id) {
+    const { waitUntil } = await import('@vercel/functions');
+    const incoming = { id: message.message_id, platform: 'twitch',
+      author: message.chatter_user_login ?? 'participante', text: message.message.text.slice(0, 440) };
+    waitUntil(engage(currentSession.id, incoming, 'chat').catch(() => console.error('A IA da Twitch não respondeu.')));
+    return res.status(204).end();
+  }
   if (message.chatter_user_id !== condition.broadcaster_user_id) return res.status(204).end();
   const reservation = await pilot(current => {
     if (current?.id !== currentSession.id || current.used || receivedAt > current.startedAt + 600_000) return;
@@ -172,6 +241,7 @@ async function event(req, res) {
 function page(res, status, message) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   const forms = status === 200 ? '<form method="post" action="?action=start"><button>Ligar Mohdera no chat</button></form>' +
+    '<form method="post" action="?action=brain"><button>Ativar conversa com IA por 5 minutos</button></form>' +
     '<form method="post" action="?action=stop"><button>Desligar Mohdera</button></form>' : '';
   return res.status(status).end('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Teste Twitch · Mohdera</title><main><h1>Teste Twitch · Mohdera</h1><p>' +
     message + '</p>' + forms + '<p><a href="/oquasi">Terminal oQuasi</a> · <a href="/api/twitch-chat">Atualizar</a> · <a href="https://www.twitch.tv/oquasi/chat">Ver chat</a></p></main></html>');
@@ -192,6 +262,9 @@ module.exports = async function twitchChat(req, res) {
   try {
     if (req.method === 'GET') {
       const current = (await pilot(() => undefined)).data;
+      if (current?.brain?.until > Date.now()) return page(res, 200, current.brain.lastError ?
+        'Conversa com IA ativa. O acompanhamento do Discord encontrou um erro durante este teste.' :
+        'Conversa com IA ativa. A Twitch e o #geral participam.');
       return page(res, 200, current ? (current.used ? 'Mohdera ligado. O chat da Twitch está sendo encaminhado ao #geral do Discord.' :
         'Mohdera ligado. O chat da Twitch está sendo encaminhado ao #geral do Discord.') :
         'Ao ligar, as mensagens da Twitch passam a ser encaminhadas ao #geral do Discord até você desligar o Mohdera.');
@@ -200,6 +273,30 @@ module.exports = async function twitchChat(req, res) {
     if (action === 'stop') {
       await pilot(() => null);
       return page(res, 200, 'Mohdera desligado. O encaminhamento ao Discord foi interrompido.');
+    }
+    if (action === 'brain') {
+      const current = (await pilot(() => undefined)).data;
+      if (!current) return page(res, 200, 'Ligue o Mohdera antes de iniciar a conversa.');
+      if (current.brain?.until > Date.now()) return page(res, 200, 'Já existe uma conversa com IA ativa.');
+      const opening = await generate([], 'hello');
+      if (!opening) return page(res, 502, 'A IA não gerou uma saudação.');
+      const accessToken = await token();
+      const reserved = await pilot((live, now) => live?.id === current.id && !(live.brain?.until > now) ?
+        { ...live, used: true, brain: { startedAt: now, until: now + brainLength, lastInput: now,
+          lastSpoken: now - 15_000, count: 0, history: [] } } : undefined);
+      if (!reserved.changes) return page(res, 200, 'A sessão mudou. Atualize o painel.');
+      try {
+        await record({ platform: 'mohdera', source: 'session', action: 'conversa iniciada',
+          identity: 'GPT-5 mini via Vercel AI Gateway', authorizedBy: 'oQuasi', pilotId: current.id });
+        await say(accessToken, current.condition, opening, null, current.id);
+      }
+      catch (error) {
+        await pilot(live => live?.id === current.id ? { ...live, brain: null } : undefined);
+        throw error;
+      }
+      const { waitUntil } = await import('@vercel/functions');
+      waitUntil(discordWorker(reserved.data, accessToken).catch(() => console.error('A leitura do Discord foi interrompida.')));
+      return page(res, 200, 'A IA se apresentou no chat. A conversa está ligada por cinco minutos.');
     }
     if (action !== 'start') return res.status(404).end();
     if ((await pilot(() => undefined)).data) return page(res, 200, 'O Mohdera já está ligado.');
