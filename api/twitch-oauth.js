@@ -19,7 +19,7 @@ function page(res, status, message, form = '') {
 
 module.exports = async function twitchOAuth(req, res) {
   res.setHeader('Cache-Control', 'private, no-store');
-  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('Referrer-Policy', 'same-origin');
   res.setHeader('Content-Security-Policy', "default-src 'none'; form-action 'self' https://id.twitch.tv; frame-ancestors 'none'; base-uri 'none'");
   const env = process.env;
   const secret = env.MOHDERA_RITUAL_SECRET;
