@@ -147,7 +147,7 @@ async function event(req, res) {
   const condition = currentSession?.condition;
   if (!condition || message.broadcaster_user_id !== condition.broadcaster_user_id ||
       data.subscription.condition?.user_id !== condition.user_id ||
-      message.chatter_user_id === condition.user_id || receivedAt < currentSession.startedAt) {
+      receivedAt < currentSession.startedAt) {
     return res.status(204).end();
   }
   await relayToDiscord(message, receivedAt, currentSession);

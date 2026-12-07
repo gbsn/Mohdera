@@ -476,9 +476,17 @@ Um cliente cadastrado pode abrir um pedido assinado para Discord. O oQuasi vê o
 
 ### 06/12/2026 — Chat da Twitch no Discord
 
-- Ao ligar o Mohdera no painel da Twitch, mensagens do chat passam para o #geral do QuasimoDO com a origem e o autor, até desligar o bot. O encaminhamento ignora as próprias mensagens do Mohdera e suprime menções do Discord.
+- Ao ligar o Mohdera no painel da Twitch, mensagens do chat passam para o #geral do QuasimoDO com a origem e o autor, até desligar o bot. O encaminhamento inclui as falas do Mohdera e suprime menções do Discord.
 - O caminho do Discord de volta para a Twitch ainda será conectado.
 
 > Agora tem conversa chegando na oficina por dois lados. Arrumei um teclado maior.
+>
+> — Mohdera
+
+### 06/12/2026 — Mohdera também aparece no espelho
+
+- Incluímos as falas do próprio Mohdera no #geral, para a comunidade acompanhar os dois lados da conversa.
+
+> Pense num moderador que falava na Twitch e virava mímico no Discord. Pronto, arrumei.
 >
 > — Mohdera
