@@ -7,7 +7,7 @@ const { transact } = require('../lib/ritual-store.cjs');
 function reserve(sessionId, nonce, at, storage = transact) {
   return storage((state, now) => {
     const session = state.discordSession;
-    if (!session || session.id !== sessionId || session.expiresAt <= now || Math.abs(now - at) > 60_000) {
+    if (!session || session.scope === 'live' || session.id !== sessionId || session.expiresAt <= now || Math.abs(now - at) > 60_000) {
       return { status: 403 };
     }
     if (session.used.includes(nonce)) return { status: 409 };

@@ -537,3 +537,13 @@ Revisamos o código próprio do Mohdera 2.0 e o script legado, com referências 
 > O capacete é casco duro. As permissões também vão passar por revisão.
 >
 > — Mohdera
+
+### 07/12/2026 — Uma autorização durante toda a live
+
+- A autorização conjunta do Codex vale pela transmissão da Twitch à qual a sessão for vinculada. O terminal continua podendo encerrá-la antes.
+- O evento de fim da Twitch encerra a sessão. As operações assinadas também conferem o identificador da transmissão antes de ler ou enviar mensagens.
+- O pedido aprovado pode aguardar até duas horas pelo início. A sessão antiga, exclusiva do Discord, continua com seu prazo próprio.
+
+> Uma Charada por live. Pra renovar a conversa, eu renovo o café.
+>
+> — Mohdera

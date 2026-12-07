@@ -1,5 +1,5 @@
 const { record } = require('../lib/activity.cjs');
-const { validCodexSignature } = require('../lib/ritual.cjs');
+const { sessionActive, validCodexSignature } = require('../lib/ritual.cjs');
 const { transact } = require('../lib/ritual-store.cjs');
 const { sendMessage } = require('../lib/messages.cjs');
 const { discordSince } = require('../lib/twitch-brain.cjs');
@@ -14,7 +14,7 @@ function createHandler({ store = transact, services = access, readDiscord = disc
   send = sendMessage, env = process.env } = {}) {
   const snapshot = id => store((state, now) => {
     const session = state.discordSession;
-    return { data: session?.id === id && session.scope === 'live' && session.expiresAt > now ? session : null };
+    return { data: session?.id === id && session.scope === 'live' && sessionActive(session, now) ? session : null };
   });
 
   return async function codexLive(req, res) {
@@ -37,12 +37,12 @@ function createHandler({ store = transact, services = access, readDiscord = disc
     try {
       const result = await store((state, now) => {
         const session = state.discordSession;
-        if (session?.id !== sessionId || session.scope !== 'live' || session.expiresAt <= now) return { status: 403 };
+        if (session?.id !== sessionId || session.scope !== 'live' || !sessionActive(session, now)) return { status: 403 };
         if (action === 'read') return { status: 200, data: session };
-        const used = session.liveUsed ?? [];
-        if (used.includes(nonce)) return { status: 409 };
+        const used = (session.liveUsed ?? []).filter(item => typeof item === 'object' && now - item.at <= 120_000);
+        if (used.some(item => item.nonce === nonce)) return { status: 409 };
         if (used.length >= 60 && action !== 'stop') return { status: 429 };
-        const update = { ...session, liveUsed: [...used, nonce] };
+        const update = { ...session, liveUsed: [...used, { nonce, at }] };
         return { status: 200, data: update, changes: true,
           state: { ...state, discordSession: action === 'stop' ? null : update } };
       });
@@ -53,19 +53,34 @@ function createHandler({ store = transact, services = access, readDiscord = disc
       }
       const session = result.data;
       if (action === 'start') {
-        if (session.twitch) return res.status(200).json({ startedAt: session.twitch.startedAt, expiresAt: session.expiresAt });
-        const condition = await services.connections();
-        await services.subscribe(await services.token(), condition);
+        const condition = session.twitch?.condition ?? await services.connections();
+        const accessToken = await services.token();
+        const streamId = await services.currentStream(accessToken, condition.broadcaster_user_id);
+        if (session.twitch?.streamId && streamId !== session.twitch.streamId) {
+          await services.closeBroadcast(sessionId, session.twitch.streamId, 'Sessão encerrada pelo fim da transmissão na Twitch.');
+          return res.status(403).json({ message: 'A transmissão autorizada terminou.' });
+        }
+        if (!streamId) return res.status(409).json({ message: 'Aguardando o canal oQuasi entrar ao vivo.' });
+        if (session.twitch?.streamId) return res.status(200).json({ startedAt: session.twitch.startedAt, streamId, expiresAt: null });
+        await services.subscribe(accessToken, condition);
+        await services.subscribe(accessToken, { broadcaster_user_id: condition.broadcaster_user_id }, 'stream.offline');
         const prepared = await store((state, now) => {
           const active = state.discordSession;
-          if (active?.id !== sessionId || active.expiresAt <= now) return { status: 403 };
-          if (active.twitch) return { status: 200, data: active.twitch.startedAt };
-          return { status: 200, data: now, changes: true, state: { ...state,
-            discordSession: { ...active, twitch: { condition, startedAt: now, messages: [] } } } };
+          if (active?.id !== sessionId || !sessionActive(active, now)) return { status: 403 };
+          if (active.twitch?.streamId) return active.twitch.streamId === streamId ?
+            { status: 200, data: active.twitch.startedAt } : { status: 409 };
+          return { status: 200, data: now, changes: true, state: { ...state, twitchPilot: null,
+            discordSession: { ...active, expiresAt: null, twitch: { condition, streamId, startedAt: now, messages: [] } } } };
         });
-        return res.status(prepared.status).json({ startedAt: prepared.data, expiresAt: session.expiresAt });
+        return res.status(prepared.status).json({ startedAt: prepared.data, streamId, expiresAt: null });
       }
-      if (!session.twitch) return res.status(409).json({ message: 'Inicie a conexão da sessão.' });
+      if (!session.twitch?.streamId) return res.status(409).json({ message: 'Inicie a conexão da sessão com a live no ar.' });
+      const accessToken = await services.token();
+      const stream = await services.currentStream(accessToken, session.twitch.condition.broadcaster_user_id);
+      if (stream !== session.twitch.streamId) {
+        await services.closeBroadcast(sessionId, session.twitch.streamId, 'Sessão encerrada pelo fim da transmissão na Twitch.');
+        return res.status(403).json({ message: 'A transmissão autorizada terminou.' });
+      }
       const since = ((BigInt(session.twitch.startedAt) - epoch) << 22n).toString();
       const after = cursor && BigInt(cursor) > BigInt(since) ? cursor : since;
       const discordRows = async () => (await readDiscord(after))
@@ -93,9 +108,8 @@ function createHandler({ store = transact, services = access, readDiscord = disc
       if (action === 'relay' || platform === 'twitch') {
         const reply = action === 'speak' && messageId ? session.twitch.messages.find(row => row.id === messageId)?.id : undefined;
         if (action === 'speak' && messageId && !reply) return res.status(404).end();
-        const token = await services.token();
         if (!(await snapshot(sessionId)).data) return res.status(403).end();
-        const published = await services.say(token, condition, output, reply, sessionId);
+        const published = await services.say(accessToken, condition, output, reply, sessionId);
         return res.status(200).json({ published });
       }
       const settings = { DISCORD_TOKEN: env.DISCORD_ACTIVITY_TOKEN, DISCORD_CHANNEL_ID: env.DISCORD_ACTIVITY_CHANNEL_ID };

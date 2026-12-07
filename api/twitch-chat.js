@@ -1,5 +1,5 @@
 const { createHash, createHmac } = require('node:crypto');
-const { equal } = require('../lib/ritual.cjs');
+const { equal, sessionActive } = require('../lib/ritual.cjs');
 const { transact } = require('../lib/ritual-store.cjs');
 const { dayFormat, record } = require('../lib/activity.cjs');
 const { generate, discordSince } = require('../lib/twitch-brain.cjs');
@@ -48,10 +48,10 @@ async function helix(route, accessToken, body) {
   });
 }
 
-async function subscribe(accessToken, condition) {
+async function subscribe(accessToken, condition, subscriptionType = topic) {
   let after;
   do {
-    const query = new URLSearchParams({ type: topic });
+    const query = new URLSearchParams({ type: subscriptionType });
     if (after) query.set('after', after);
     const existing = await helix('eventsub/subscriptions?' + query, accessToken);
     if (!existing.ok) throw new Error('Não consegui consultar as inscrições da Twitch (HTTP ' + existing.status + ').');
@@ -63,10 +63,29 @@ async function subscribe(accessToken, condition) {
     after = result.pagination?.cursor;
   } while (after);
   const response = await helix('eventsub/subscriptions', accessToken, {
-    type: topic, version: '1', condition,
+    type: subscriptionType, version: '1', condition,
     transport: { method: 'webhook', callback, secret: webhookKey() },
   });
   if (!response.ok) throw new Error('A Twitch recusou a inscrição de chat (HTTP ' + response.status + ').');
+}
+
+async function currentStream(accessToken, broadcasterId) {
+  const response = await helix('streams?' + new URLSearchParams({ user_id: broadcasterId }), accessToken);
+  if (!response.ok) throw new Error('Não foi possível confirmar a transmissão na Twitch.');
+  const { data } = await response.json();
+  if (!Array.isArray(data)) throw new Error('Resposta inválida ao consultar a transmissão.');
+  const stream = data.find(row => row.user_id === broadcasterId && row.type === 'live');
+  return stream?.id ?? null;
+}
+
+async function closeBroadcast(sessionId, streamId, reason) {
+  return transact((state, now) => {
+    const session = state.discordSession;
+    if (session?.id !== sessionId || session.twitch?.streamId !== streamId) return {};
+    const event = { id: String(now) + '-' + require('node:crypto').randomUUID(), at: new Date(now).toISOString(),
+      platform: 'mohdera', source: 'session', sessionId, action: reason };
+    return { changes: true, state: { ...state, discordSession: null, outbox: [...state.outbox, event] } };
+  });
 }
 
 async function say(accessToken, condition, text, reply, pilotId) {
@@ -192,11 +211,22 @@ async function event(req, res) {
   if (!equal(expected, signature)) return res.status(403).end();
   let data;
   try { data = JSON.parse(bytes); } catch { return res.status(400).end(); }
-  if (data.subscription?.type !== topic) return res.status(204).end();
+  if (![topic, 'stream.offline'].includes(data.subscription?.type)) return res.status(204).end();
   if (header('type') === 'webhook_callback_verification') {
     if (typeof data.challenge !== 'string') return res.status(400).end();
     res.setHeader('Content-Type', 'text/plain');
     return res.status(200).end(data.challenge);
+  }
+  if (data.subscription.type === 'stream.offline') {
+    if (header('type') !== 'notification') return res.status(204).end();
+    const { data: active } = await transact(state => ({ data: state.discordSession }));
+    if (!active?.twitch?.streamId || data.event?.broadcaster_user_id !== active.twitch.condition.broadcaster_user_id ||
+        Date.parse(timestamp) < active.twitch.startedAt) return res.status(204).end();
+    const stream = await currentStream(await token(), active.twitch.condition.broadcaster_user_id);
+    if (stream !== active.twitch.streamId) {
+      await closeBroadcast(active.id, active.twitch.streamId, 'Sessão encerrada pelo fim da transmissão na Twitch.');
+    }
+    return res.status(204).end();
   }
   const message = data.event;
   if (header('type') !== 'notification' || !message?.message_id ||
@@ -206,7 +236,7 @@ async function event(req, res) {
   const receivedAt = Date.parse(timestamp);
   const live = await transact((state, now) => {
     const session = state.discordSession;
-    if (session?.scope !== 'live' || session.expiresAt <= now || !session.twitch ||
+    if (session?.scope !== 'live' || !sessionActive(session, now) || !session.twitch ||
         receivedAt < session.twitch.startedAt || message.broadcaster_user_id !== session.twitch.condition.broadcaster_user_id ||
         data.subscription.condition?.user_id !== session.twitch.condition.user_id) return {};
     const { twitch } = session;
@@ -341,4 +371,4 @@ module.exports = async function twitchChat(req, res) {
   }
 };
 
-module.exports.liveAccess = { connections, token, subscribe, say };
+module.exports.liveAccess = { connections, token, subscribe, say, currentStream, closeBroadcast };

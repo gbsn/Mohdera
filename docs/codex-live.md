@@ -1,6 +1,6 @@
 # Vestir o Mohdera para a live
 
-A autorização vale por até 15 minutos. O operador pode encerrar a sessão no terminal `/oquasi`. O aplicativo usa uma chave pública Ed25519 cadastrada e mantém a chave privada no cliente.
+A autorização fica disponível por até duas horas enquanto aguarda o início. Depois de conectar, vale até o fim da transmissão identificada na Twitch. O operador pode encerrar a sessão no terminal `/oquasi`. O aplicativo usa uma chave pública Ed25519 cadastrada e mantém a chave privada no cliente.
 
 1. No `POST /api/ritual?action=open`, envie `discordOpen` com `scope: "live"`, `nonce` (UUID), `at` (Unix em milissegundos) e `signature`. Assine o JSON compacto do array `["mohdera-live-open-v1",nonce,at]` com Ed25519 e codifique em base64url.
 2. Leve a referência ao oQuasi. A autorização humana é feita no terminal. Depois, no `POST /api/ritual?action=answer`, envie `reference`, `code` e a assinatura de `["mohdera-codex-test-v1",reference,code]`. Confirme que o resultado contém `session.mode: "live"`.
@@ -8,7 +8,7 @@ A autorização vale por até 15 minutos. O operador pode encerrar a sessão no 
 
 | Ação | Campos específicos | Resultado |
 | --- | --- | --- |
-| `start` | | Ativa a captura da Twitch e a leitura do Discord a partir do início da sessão conectada. |
+| `start` | | Vincula a sessão à transmissão no ar e ativa os dois chats. Se o canal ainda estiver offline, repita a conexão ao entrar no ar, sem repetir a Charada. |
 | `read` | `cursor` opcional, com o ID da última mensagem lida no Discord | Retorna mensagens humanas do #geral e as últimas 100 mensagens humanas capturadas na Twitch. Use os IDs para reconhecer mensagens já vistas. |
 | `speak` | `platform` (`twitch` ou `discord`) e `text`. Na Twitch, `messageId` opcional para responder diretamente. | Publica como Mohdera. Para tomar a palavra, envie `...` como mensagem separada. |
 | `relay` | `messageId` de uma mensagem do #geral recebida nesta sessão | Encaminha à Twitch com autor e origem, sem repetir a cópia no Discord. |
