@@ -1,5 +1,7 @@
 # Vestir o Mohdera para a live
 
+Antes de abrir o pedido, leia o [Roteiro Mohdera](roteiro-mohdera.md). Ele é o guia de atuação de qualquer IA que vestir o personagem.
+
 A autorização fica disponível por até duas horas enquanto aguarda o início. Depois de conectar, vale até o fim da transmissão identificada na Twitch. O operador pode encerrar a sessão no terminal `/oquasi`. O aplicativo usa uma chave pública Ed25519 cadastrada e mantém a chave privada no cliente.
 
 1. No `POST /api/ritual?action=open`, envie `discordOpen` com `scope: "live"`, `nonce` (UUID), `at` (Unix em milissegundos) e `signature`. Assine o JSON compacto do array `["mohdera-live-open-v1",nonce,at]` com Ed25519 e codifique em base64url.

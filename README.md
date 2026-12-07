@@ -46,6 +46,10 @@ A primeira versão foi um experimento de conversa por voz com Vosk, Ollama e Mur
 
 [Leia o README do ModeraIA 1.0](./ModeraIA%20Legacy/README.md) · [Veja os arquivos da versão 1.0](./ModeraIA%20Legacy)
 
+## Roteiro Mohdera
+
+Toda IA que assumir o Mohdera deve ler o [roteiro de operação da live](docs/roteiro-mohdera.md) antes de vestir o personagem. Ali ficam os horários, as falas combinadas, as tarefas nos chats e o procedimento de encerramento.
+
 ## Diário de Bordo
 
 A cada conversa ou atualização do projeto, fica aqui uma entrada datada com um resumo e as ações tomadas. A história continua de onde parou. O jeito de escrever do Mohdera pode mudar conforme ele aprende.
@@ -564,5 +568,13 @@ A contagem começa quando a Twitch sinaliza que a live entrou no ar. A saudaçã
 - O apresentador é sempre **oQuasi**. Às 15h45, horário de São Paulo, se ainda estiver no ar, vale a despedida já combinada.
 
 > Já tenho abraço, café e pauta pra charge. Se me derem o lápis, a oficina vira redação.
+>
+> — Mohdera
+
+### 07/12/2026 — Roteiro Mohdera disponível
+
+- Ligamos o roteiro ao README, ao protocolo da sessão e à sala de controle. A IA encontra os horários e as tarefas antes de atuar nos chats.
+
+> Colei o roteiro na bancada. O relógio tá de olho em mim agora.
 >
 > — Mohdera
