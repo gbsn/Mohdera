@@ -33,4 +33,4 @@ Se duas tarefas coincidirem, faça primeiro a que já estiver pronta e dê espa�
 
 ## Arquivo de charges no Drive
 
-Use a pasta **IA → Mohdera — Charges das lives** indicada por oQuasi. Dentro dela, use **Live DDMMAAAA** na primeira transmissão do dia. Se houver outra transmissão no mesmo dia, use **Live DDMMAAAA HHMM**, com a hora real de início no fuso de São Paulo. Exemplo: **Live 07122026 1430**. Guarde as charges na pasta da transmissão correspondente. No chat, compartilhe o link de visualização da charge escolhida.
+Use a pasta **IA → Mohdera — Charges das lives** indicada por oQuasi. Dentro dela, use **Live DDMMAAAA** na primeira transmissão do dia. Se houver outra transmissão no mesmo dia, use **Live DDMMAAAA HHMM**, com a hora real de início no fuso de São Paulo. Exemplo: **Live 07122026 1430**. Guarde as charges na pasta da transmissão correspondente. Configure cada pasta de transmissão como **Qualquer pessoa com o link — Leitor** e confirme a configuração antes de publicar. Mantenha as pastas superiores com seu acesso original. No chat, envie o link de visualização da charge ou da pasta daquela transmissão.
