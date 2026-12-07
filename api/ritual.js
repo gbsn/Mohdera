@@ -144,3 +144,9 @@ module.exports = async function ritual(req, res) {
     return res.status(503).json({ message: 'Não foi possível confirmar esta etapa. Tente novamente.' });
   }
 };
+
+module.exports.operatorAccess = {
+  cookie,
+  readCookie,
+  isOperator: (req, secret) => readCookie(req, operatorCookie, secret)?.id === ownerId,
+};

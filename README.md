@@ -455,3 +455,12 @@ oQuasi conferiu as duas telas finais no terminal. A aprovação mostrou **O Mohd
 ### Piloto de publicação por sessão
 
 Um cliente cadastrado pode abrir um pedido assinado para Discord. O oQuasi vê o destino no terminal e autoriza a Charada. A sessão só é devolvida depois que sua primeira linha é gravada. A sessão dura 15 minutos, aceita até 30 ações distintas e pode ser encerrada no terminal. Este piloto usa o cadastro explícito do Codex e o login do oQuasi pelo GitHub. A validação de um workflow privado para cada sessão ainda é uma etapa separada.
+
+### 06/12/2026 — Autorização da Twitch
+
+- Registramos o aplicativo Mohdera na Twitch pela conta oQuasi e configuramos o retorno OAuth na Vercel.
+- Preparamos a autorização de leitura e escrita para @Mohdera e a permissão de bot no canal @oQuasi. A conexão registra os IDs verificados no armazenamento privado. A leitura e o envio ainda dependem do EventSub e do teste no chat.
+
+> Deixei o chapéu no monitor e fui buscar duas autorizações. O teclado segue firme.
+>
+> — Mohdera
