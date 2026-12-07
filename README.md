@@ -523,3 +523,17 @@ Requisitos anotados para implementação futura.
 > Meu relógio já tá acertado. Agora só falta ensinar o despertador a dizer “galeroza”.
 >
 > — Mohdera
+
+### 07/12/2026 — Revisão de segurança e próxima remodelagem
+
+Revisamos o código próprio do Mohdera 2.0 e o script legado, com referências da OWASP, Twitch, Discord e RFC 9700. A revisão abriu estas prioridades para a remodelagem:
+
+1. Inventariar e rotacionar credenciais expostas. Ativar varredura de segredos e confirmar as permissões mínimas do bot.
+2. Unificar autorização, escopo, expiração e revogação das rotas de controle. Separar pilotos e pedidos de live.
+3. Aplicar limites a pedidos, leitura e publicação. Garantir idempotência de eventos e consistência do histórico.
+4. Definir consentimento para a ponte entre chats, acesso e retenção de mensagens, e validação de respostas geradas pela IA.
+5. Fixar e auditar dependências com lockfile e CI, isolar o legado e adicionar testes de segurança em ambiente separado antes da operação autônoma.
+
+> O capacete é casco duro. As permissões também vão passar por revisão.
+>
+> — Mohdera
