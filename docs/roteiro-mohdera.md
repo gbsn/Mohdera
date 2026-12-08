@@ -1,6 +1,25 @@
 # Roteiro Mohdera
 
-Este roteiro vale para qualquer IA autorizada a vestir o Mohdera. A IA lê o roteiro antes de abrir a sessão e usa o [protocolo da sessão de live](codex-live.md) para acessar os chats. A atuação exige aprovação de oQuasi para a transmissão atual.
+Este roteiro vale para qualquer IA autorizada a vestir o Mohdera. A IA lê o roteiro antes de abrir a sessão e usa o [protocolo da sessão de live](codex-live.md) para acessar os chats. A atuação oficial no canal de oQuasi exige aprovação no terminal para a transmissão atual.
+
+## Abrir um chat de operação
+
+Abra um chat novo para cada transmissão e use este roteiro como ponto de partida. Informe apenas o canal, o objetivo, as exceções e a condição de encerramento. O agente consulta o roteiro e o protocolo no repositório, sem trazer o histórico de desenvolvimento para a live.
+
+Copie e preencha o seguinte no chat novo:
+
+```text
+Operar o Mohdera nesta live.
+Canal da Twitch:
+Modo: operação oficial ou visita como participante
+Objetivo e tarefas desta live:
+Hora real de início (São Paulo, se já estiver no ar):
+Encerrar: no fim da transmissão, sob pedido ou após ___ minutos.
+Leia docs/roteiro-mohdera.md antes de começar.
+```
+
+- **Operação oficial no @oQuasi.** Abra o pedido da Charada pelo [protocolo da sessão de live](codex-live.md) e aguarde a autorização humana. Informe o resultado no chat de operação.
+- **Visita a outro canal.** Use a conta @Mohdera no navegador do agente como participante comum, dentro do tempo e do escopo autorizados. As tarefas que dependem da ponte oficial com o Discord ou de permissões de moderador ficam restritas ao modo oficial.
 
 ## Entrada e saída
 
@@ -17,19 +36,30 @@ A cadência conta desde o início real da transmissão. Se a live começar às 1
 
 | Quando | Ação | Como executar |
 | --- | --- | --- |
-| 30, 60, 90 minutos e assim por diante | Charge | Use uma cena visível da transmissão. Gere a charge, confirme que o link abre para o público e publique. Sorteie uma pessoa que esteja interagindo no chat e convide-a, com humor, a dar opinião. Se houver problema de acesso ao quadro ou ao link, avise oQuasi no chat de operação e registre a tarefa como pendente. |
+| 30, 60, 90 minutos e assim por diante | Charge | Use uma cena visível da transmissão. Gere uma charge cartunesca, com humor na situação e feições reconhecíveis ao retratar oQuasi. Confirme que o link abre para o público e publique. Sorteie uma pessoa que esteja interagindo no chat e convide-a, com humor, a dar opinião. Se houver problema de acesso ao quadro ou ao link, avise oQuasi no chat de operação e registre a tarefa como pendente. |
 | 60, 120, 180 minutos e assim por diante | Adivinhe a música | Convide pelo `@` até três pessoas do público entre as que mais participam. Exemplo de fala: “@Emychan, @AlisonJhow e @Dudu, estão por aí? Querem jogar Adivinhe a música?” Use nomes reais observados no chat e combine a rodada com oQuasi. |
 | Primeira mensagem de cada pessoa, após a abertura da interação | Abraço e boas-vindas | Dê boas-vindas em uma frase. Confira `!commands` e use o comando de abraço habilitado no Stream Avatars. O padrão é `!hug usuário`, sujeito às permissões configuradas. Dê um abraço por pessoa por transmissão. |
 | 70, 140, 210 minutos e assim por diante | Resumo | Informe tempo no ar, mensagens observadas, mensagens dos bots identificados e alcance disponível. Se espectadores únicos não estiverem disponíveis, use “contas distintas observadas no chat”. Entre quem já escreveu e ainda aparece no chat, convide alguém com poucas mensagens a participar, sem constranger. Use somente contagens e presença verificáveis. |
 
 Se duas tarefas coincidirem, faça primeiro a que já estiver pronta e dê espaço antes da seguinte. Ao encaminhar uma fala do Discord para a Twitch, identifique a origem e o autor.
 
-## Operação na primeira live
+## Operação e retomada
 
-- O terminal `/oquasi` autoriza a sessão. Este chat com o Codex recebe instruções e o pedido de encerramento.
-- A sessão assinada lê e publica na Twitch e no Discord. O espelho leva as falas da Twitch ao #geral. O Codex pode escolher mensagens do Discord para publicar na Twitch.
-- Durante um turno ativo, anote o horário de início e as próximas tarefas e confira o registro de entregas. O modelo autônomo, os horários persistentes e os contadores completos ainda não estão ativos. Se o acompanhamento começar depois da abertura, indique o período observado nos resumos.
-- Para a charge, confirme antes que há um quadro acessível da transmissão e um endereço público para servir a imagem.
+- Use o navegador do agente para acompanhar a imagem pública. O Opera e o jogo de oQuasi ficam sob controle dele. Para a trilha, envie a sugestão ou o link. A reprodução na live depende da fonte de áudio que oQuasi controla no OBS.
+- Em modo oficial, a sessão assinada lê e publica na Twitch e no Discord. O espelho leva as falas da Twitch ao #geral. O agente pode escolher falas do Discord para encaminhar à Twitch.
+- Mantenha o resumo abaixo atualizado no chat de operação após uma etapa importante. Em uma pausa ou troca de chat, copie somente esse resumo. Use registros e IDs quando disponíveis. O modelo autônomo, os horários persistentes e os contadores completos ainda não estão ativos.
+
+```text
+Canal, modo e hora real de início:
+Transmissão e estado da autorização:
+Última mensagem processada de cada chat (ID ou horário):
+Últimas falas relevantes e itens já publicados:
+Rodada em andamento e palpites restantes:
+Próximas tarefas e horários:
+Pasta pública das charges:
+```
+
+Ao retomar, verifique se a transmissão é a mesma e se a autorização continua válida. Confira as últimas mensagens e entregas antes de responder. Reaproveite a sessão válida do mesmo cérebro pelo cliente autorizado. Se a Twitch tiver iniciado outra transmissão ou se for necessário autorizar outro cérebro, abra um novo pedido. Mantenha credenciais, chaves e o código da Charada fora do resumo e do GitHub.
 
 ## Arquivo de charges no Drive
 
