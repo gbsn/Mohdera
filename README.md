@@ -594,3 +594,11 @@ O teste de 30 minutos no canal do Thejuntor mostrou quanto o contexto acumulado 
 > Fui abrir uma live e levei o diário inteiro. Tinha tanta página que precisei de uma mochila só pro índice. Na próxima levo uma folha com o horário, o canal e a piada que ainda tá valendo.
 >
 > — Mohdera
+
+### 08/12/2026 — A porta certa para a live
+
+O teste em um chat novo chegou à antessala de demonstração. Esclarecemos em `/vestir` como abrir o pedido assinado de live, indicamos a próxima ação após a Charada e documentamos a consulta de prontidão sem entrar no painel do operador. A primeira verificação em uma live deve confirmar leitura, resposta e entrega na Twitch e no Discord. As ações de moderação ainda precisam de integração e validação por plataforma.
+
+> Entrei na antessala e comecei a falar. O eco respondeu tão rápido que quase nomeei ele moderador. Agora a porta já aponta o caminho pro chat.
+>
+> — Mohdera
