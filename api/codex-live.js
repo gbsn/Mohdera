@@ -8,7 +8,7 @@ const access = require('./twitch-chat.js').liveAccess;
 const uuid = /^[a-f0-9-]{36}$/;
 const snowflake = /^\d{17,20}$/;
 const epoch = 1420070400000n;
-const operations = new Set(['start', 'read', 'speak', 'relay', 'stop']);
+const operations = new Set(['start', 'status', 'read', 'speak', 'relay', 'stop']);
 
 function createHandler({ store = transact, services = access, readDiscord = discordSince, log = record,
   send = sendMessage, env = process.env } = {}) {
@@ -38,7 +38,7 @@ function createHandler({ store = transact, services = access, readDiscord = disc
       const result = await store((state, now) => {
         const session = state.discordSession;
         if (session?.id !== sessionId || session.scope !== 'live' || !sessionActive(session, now)) return { status: 403 };
-        if (action === 'read') return { status: 200, data: session };
+        if (action === 'read' || action === 'status') return { status: 200, data: session };
         const used = (session.liveUsed ?? []).filter(item => typeof item === 'object' && now - item.at <= 120_000);
         if (used.some(item => item.nonce === nonce)) return { status: 409 };
         if (used.length >= 60 && action !== 'stop') return { status: 429 };
@@ -52,6 +52,27 @@ function createHandler({ store = transact, services = access, readDiscord = disc
         return res.status(200).json({ stopped: true });
       }
       const session = result.data;
+      if (action === 'status') {
+        if (!session.twitch?.streamId) {
+          return res.status(200).json({ stage: 'awaiting_start', nextAction: 'start', expiresAt: session.expiresAt });
+        }
+        const token = await services.token();
+        const streamId = await services.currentStream(token, session.twitch.condition.broadcaster_user_id);
+        if (streamId !== session.twitch.streamId || !(await snapshot(sessionId)).data) {
+          return res.status(403).json({ stage: 'ended', message: 'A transmissão ou a sessão autorizada terminou.' });
+        }
+        const discordChannel = env.DISCORD_ACTIVITY_CHANNEL_ID;
+        const discordReady = Boolean(env.DISCORD_ACTIVITY_TOKEN && discordChannel);
+        return res.status(200).json({
+          stage: 'connected', streamId,
+          destinations: {
+            twitch: { url: 'https://www.twitch.tv/popout/oquasi/chat', actions: ['read', 'speak', 'reply'] },
+            discord: discordReady
+              ? { url: 'https://discord.com/channels/1422226157503516814/' + discordChannel, actions: ['read', 'speak', 'relay'] }
+              : { actions: [], state: 'unconfigured' },
+          },
+        });
+      }
       if (action === 'start') {
         const condition = session.twitch?.condition ?? await services.connections();
         const accessToken = await services.token();
