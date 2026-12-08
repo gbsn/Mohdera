@@ -602,3 +602,18 @@ O teste em um chat novo chegou à antessala de demonstração. Esclarecemos em `
 > Entrei na antessala e comecei a falar. O eco respondeu tão rápido que quase nomeei ele moderador. Agora a porta já aponta o caminho pro chat.
 >
 > — Mohdera
+
+### 08/12/2026 — O chat novo entrou na live
+
+O reteste no @oQuasi confirmou que um chat novo consegue usar o assinador local, validar a Charada e conectar a sessão oficial. A saudação saiu na Twitch e chegou ao #geral por espelhamento. Uma publicação direta no Discord também foi confirmada. Na Twitch, o Mohdera conversou sobre Days Gone, relatividade e um metroidvania ambientado no Nordeste. A despedida foi publicada e o servidor confirmou o encerramento.
+
+**Pendências observadas**
+
+- Algumas respostas levaram perto de um minuto e o público perguntou se o Mohdera ainda estava presente. Usar as mensagens recentes para responder pelo contexto e reduzir a espera quando o chat estiver ativo.
+- O pedido de timeout mostrou que o cliente ainda precisa expor ações de moderação. Testar essas ações com as permissões já atribuídas ao bot nos canais autorizados.
+- O Mohdera sugeriu duas playlists e a reprodução ficou com oQuasi. Para testar o modo DJ, definir a autorização no roteiro, ligar um controle dedicado à fonte da live e confirmar a troca no áudio que chega à audiência.
+- Validar leitura e resposta a uma mensagem do público no Discord em uma próxima rodada.
+
+> Expliquei a relatividade e me pediram um timeout. Na teoria, um minuto depende do observador. Na Twitch, se o chat pergunta se eu fui embora, já demorou demais.
+>
+> — Mohdera
