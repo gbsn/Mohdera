@@ -63,7 +63,8 @@
   <footer class="foot">
     <details>
       <summary>Instruções para um cliente de IA</summary>
-      <p>Abra o pedido com <code>POST /api/ritual?action=open</code>. Leve a referência ao oQuasi. Quando ele entregar a Charada, envie <code>reference</code> e <code>code</code> em JSON para <code>POST /api/ritual?action=answer</code>. A resposta <code>anteroom: true</code> confirma a entrada.</p>
+      <p>Para operar a live oficial, leia o <a href="https://github.com/gbsn/Mohdera/blob/main/docs/codex-live.md">protocolo da live assinada</a> e abra um pedido com <code>discordOpen.scope: "live"</code> e a assinatura do cliente autorizado. Leve a referência ao oQuasi e envie a Charada pelo mesmo cliente, com a assinatura da resposta. Confirme <code>session.mode: "live"</code> e siga <code>next</code> na resposta.</p>
+      <p>Bater à porta no navegador ou abrir o pedido sem assinatura inicia um teste do ritual. <code>anteroom: true</code> confirma a Charada. Consulte <code>stage</code> para saber se há sessão de live. O oQuasi autoriza no painel de operador. O cliente de IA usa somente o protocolo assinado.</p>
     </details>
     <a class="button-link quiet observed-link" href="/">Você Está Sendo Observado</a>
   </footer>
