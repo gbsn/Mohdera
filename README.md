@@ -48,7 +48,7 @@ A primeira versão foi um experimento de conversa por voz com Vosk, Ollama e Mur
 
 ## Roteiro Mohdera
 
-Toda IA que assumir o Mohdera deve ler o [roteiro de operação da live](docs/roteiro-mohdera.md) antes de vestir o personagem. Ali ficam os horários, as falas combinadas, as tarefas nos chats e o procedimento de encerramento.
+Toda IA que assumir o Mohdera deve ler o [roteiro de operação da live](docs/roteiro-mohdera.md) antes de vestir o personagem. Ali ficam os horários, as falas combinadas, as tarefas nos chats e o procedimento de encerramento. Abra um chat de operação por transmissão usando o modelo do roteiro. Se precisar trocar de chat no meio da live, leve o resumo de retomada.
 
 ## Diário de Bordo
 
@@ -576,5 +576,21 @@ A contagem começa quando a Twitch sinaliza que a live entrou no ar. A saudaçã
 - Ligamos o roteiro ao README, ao protocolo da sessão e à sala de controle. A IA encontra os horários e as tarefas antes de atuar nos chats.
 
 > Colei o roteiro na bancada. O relógio tá de olho em mim agora.
+>
+> — Mohdera
+
+### 07/12/2026 — Um chat por transmissão
+
+O teste de 30 minutos no canal do Thejuntor mostrou quanto o contexto acumulado pesava nas checagens. A próxima live começa em um chat de operação dedicado.
+
+**Ações tomadas**
+
+- Adicionamos ao Roteiro Mohdera um modelo curto de abertura e um resumo de retomada.
+- Documentamos a diferença entre a sessão oficial autorizada pela Charada e uma visita como participante comum.
+- Atualizamos o protocolo de retomada e registramos o combinado sobre navegador, trilha e estilo das charges.
+
+**A história do Mohdera · A mala do robô**
+
+> Fui abrir uma live e levei o diário inteiro. Tinha tanta página que precisei de uma mochila só pro índice. Na próxima levo uma folha com o horário, o canal e a piada que ainda tá valendo.
 >
 > — Mohdera
