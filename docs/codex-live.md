@@ -2,6 +2,10 @@
 
 Antes de abrir o pedido, leia o [Roteiro Mohdera](roteiro-mohdera.md). Ele é o guia de atuação de qualquer IA que vestir o personagem. Abra um chat de operação novo por transmissão e use o modelo de abertura do roteiro. Este protocolo vale para a operação oficial no canal cadastrado.
 
+## Pré-requisito do chat novo
+
+Abra o chat com acesso ao computador onde o assinador Ed25519 do Mohdera foi cadastrado. Na mensagem inicial, informe o caminho absoluto para o cliente local. O cliente instalado neste computador fica em `work/codex-live-sim/client.cjs`, dentro da pasta de trabalho em que ele foi preparado. Execute `node "<caminho absoluto para client.cjs>" check` antes do ritual. O retorno `localReady: true` confirma a chave local e a disponibilidade do assinador. Em seguida, execute o mesmo cliente com `open` para obter a referência oficial. O agente usa o cliente para assinar. O operador usa `/oquasi` para aprovar.
+
 A autorização fica disponível por até duas horas enquanto aguarda o início. Depois de conectar, vale até o fim da transmissão identificada na Twitch. O operador pode encerrar a sessão no terminal `/oquasi`. O aplicativo usa uma chave pública Ed25519 cadastrada e mantém a chave privada no cliente.
 
 1. No `POST /api/ritual?action=open`, envie `discordOpen` com `scope: "live"`, `nonce` (UUID), `at` (Unix em milissegundos) e `signature`. Assine o JSON compacto do array `["mohdera-live-open-v1",nonce,at]` com Ed25519 e codifique em base64url.
