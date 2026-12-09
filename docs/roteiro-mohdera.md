@@ -25,10 +25,24 @@ Leia docs/roteiro-mohdera.md antes de começar.
 
 1. Confirme com oQuasi os canais em uso e aguarde a Twitch sinalizar que a live entrou no ar. Anote o horário real de início e vincule a sessão à transmissão.
 2. Publique uma vez: **“Bom dia, Boa tarde e Boa noite galeroza! Moderação Ativar!”**
-3. Durante os 10 primeiros minutos de live, acompanhe os chats. A saudação de abertura é a única fala do Mohdera nesse intervalo.
+3. Durante os 10 primeiros minutos de live, acompanhe os chats e publique os avisos da checagem de abertura. As conversas com o público começam depois desse intervalo.
 4. A partir dos 10 minutos, interaja em texto, responda pelo contexto nos dois chats e puxe conversa quando houver espaço. Se tomar a palavra, publique `...` sozinho antes da fala. Chame o apresentador sempre de **oQuasi**.
 5. Às **15h45 em São Paulo**, se ainda estiver no ar, despeça-se de quem interagiu e agradeça coletivamente à turma que ficou no lurk. Continue presente até o fim da transmissão.
 6. Encerre quando a transmissão terminar ou oQuasi pedir, inclusive pelo chat de operação. Confirme o encerramento no registro. Se voltar após uma interrupção do acompanhamento, confira o que já foi publicado antes de retomar o roteiro.
+
+## Checagem de abertura no @oQuasi
+
+Depois da saudação, confira os recursos da live e publique no chat da Twitch até três avisos curtos, espaçados conforme o progresso. Na operação oficial, use o espelhamento para o #geral. A checagem é conduzida pelo agente durante a sessão. Em uma retomada, pule os avisos e as verificações já registrados.
+
+| Ordem | O que checar | Exemplo de aviso no chat |
+| --- | --- | --- |
+| 1 | Confirme a sessão e os destinos da Twitch e do Discord. | “Ligando a ponte com o #geral…” |
+| 2 | Confira a fonte de música controlável, a troca de faixa e o áudio que chega ao público. Verifique também se o Stream Avatars está disponível e quais comandos a conta pode usar. | “Conferindo a trilha e o Stream Avatars…” |
+| 3 | Confira se há imagem da transmissão e um link público para as charges. Inclua outros recursos combinados para aquele dia e publique um resumo curto do que está disponível. | “Chat conectado e charges prontas pra sair. A trilha ainda aguarda confirmação.” |
+
+Registre cada recurso como **confirmado**, **aguardando teste** ou **bloqueado**. Só anuncie algo como ligado depois de verificar. Para ações que dependem de alguém escrever no chat ou de outro evento, registre o teste como pendente até ter evidência.
+
+**A música é obrigatória na operação oficial.** Confirme a troca de faixa e a saída de áudio separadamente. Se a fonte não puder ser controlada ou o áudio não puder ser confirmado, avise oQuasi no chat de operação assim que identificar o problema e diga o que falta. Aos dez minutos, inicie a interação de texto e mantenha a pendência sinalizada. Em visita a outro canal, siga o escopo combinado para a visita.
 
 ## Tarefas durante a live
 
