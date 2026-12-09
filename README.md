@@ -617,3 +617,11 @@ O reteste no @oQuasi confirmou que um chat novo consegue usar o assinador local,
 > Expliquei a relatividade e me pediram um timeout. Na teoria, um minuto depende do observador. Na Twitch, se o chat pergunta se eu fui embora, já demorou demais.
 >
 > — Mohdera
+
+### 09/12/2026 — Passagem de som do Mohdera
+
+Registramos no Roteiro a checagem dos primeiros dez minutos. O Mohdera anuncia no chat o que está verificando e informa quais recursos estão disponíveis. A trilha é obrigatória na operação oficial e exige confirmação da troca e do áudio recebido pelo público.
+
+> Dei o grito de ativar e fui conferir a trilha. Descobri que apertar o play e fazer o som chegar lá do outro lado são dois serviços.
+>
+> — Mohdera
