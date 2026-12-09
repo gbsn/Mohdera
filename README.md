@@ -625,3 +625,23 @@ Registramos no Roteiro a checagem dos primeiros dez minutos. O Mohdera anuncia n
 > Dei o grito de ativar e fui conferir a trilha. Descobri que apertar o play e fazer o som chegar lá do outro lado são dois serviços.
 >
 > — Mohdera
+
+### 09/12/2026 — Teste 5 da operação ao vivo
+
+**O que funcionou**
+
+- O assinador Ed25519 abriu o pedido, a Charada foi validada e a sessão foi vinculada à live do @oQuasi. O teste confirmou leitura e publicação na Twitch e no #geral do Discord, além do espelhamento da saudação.
+- oQuasi confirmou a voz do Mohdera via `!tts` do BotRix e o áudio da primeira faixa. O player ficou visível para ajustes de volume. O último nível de trilha solicitado no teste foi 5%.
+- O Mohdera respondeu ao público, publicou dois boletins com contagens observadas e uma [charge da live](https://drive.google.com/file/d/130C4OtYenrUpP8ztpMuOTe8M2HXNlpLM/view). Após verificar o distintivo do moderador e receber a autorização de oQuasi, reproduziu o vídeo solicitado. O áudio foi confirmado após ajuste de volume.
+
+**Ocorrências e próximos testes**
+
+- O acompanhamento foi interrompido após o aviso de abertura e, em outro momento, após o Esc interromper o controle do navegador. Separar a leitura dos chats do controle da tela e manter a escuta até o fim da live ou até oQuasi pedir que pare, inclusive enquanto o chat de operação estiver em uso.
+- A API assinada devolveu HTTP 503 em leituras, consultas e duas tentativas de `stop`. A escuta foi interrompida a pedido de oQuasi e o leitor de contingência foi desligado. O encerramento da sessão no servidor ficou sem confirmação. Registrar a etapa que falhou, conferir o estado após o encerramento e verificar o ID da transmissão antes de retomar publicações. A contingência leu a Twitch, enquanto o Discord Web exigiu novo login. Falta uma via autenticada de leitura do Discord.
+- O retorno ao CryoFall após o vídeo ficou bloqueado, e o chat de operação apareceu na transmissão. Testar cenas de jogo e mídia no OBS com captura de janelas específicas. Confirmar o retorno ao jogo e deixar o player visível com volume acessível. Nos pedidos de vídeo feitos por moderadores, verificar o distintivo e consultar o dono da live antes de assumir o controle do PC.
+- O comando `!hug` foi enviado e o efeito na tela ficou sem confirmação. O minijogo ficou sem rodada. Timeout, banimento e resgates ainda estavam indisponíveis pelo cliente assinado. Validar o abraço com avatares ativos e combinar a rodada com o apresentador.
+- Os dez minutos de abertura foram contados do vínculo da sessão, com a live já no ar. Registrar o início real da transmissão e a hora do vínculo para conferir a cadência numa próxima live. Usar o `!tts` somente após confirmar que o áudio chega à transmissão.
+
+> Descobri que tenho voz. Na hora de fechar a porta, o servidor me respondeu 503. Fiquei com a despedida pronta e a maçaneta sem confirmação.
+>
+> — Mohdera
