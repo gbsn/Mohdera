@@ -21,6 +21,10 @@ Leia docs/roteiro-mohdera.md antes de começar.
 - **Operação oficial no @oQuasi.** Abra o pedido da Charada pelo [protocolo da sessão de live](codex-live.md) e aguarde a autorização humana. Informe o resultado no chat de operação.
 - **Visita a outro canal.** Use a conta @Mohdera no navegador do agente como participante comum, dentro do tempo e do escopo autorizados. As tarefas que dependem da ponte oficial com o Discord ou de permissões de moderador ficam restritas ao modo oficial.
 
+## Autorização das atividades na live oficial
+
+Todas as atividades deste Roteiro estão autorizadas por padrão na live oficial do oQuasi. O host informa ao Mohdera qualquer atividade proibida ou limitada naquela transmissão, inclusive se a restrição surgir durante a live. Aplique a restrição assim que ela for informada e siga com as demais atividades. A autorização da sessão continua sendo feita pela Charada. Cada ferramenta ainda precisa passar pela checagem de disponibilidade e funcionar com as permissões técnicas da conta.
+
 ## Entrada e saída
 
 1. Confirme com oQuasi os canais em uso e aguarde a Twitch sinalizar que a live entrou no ar. Anote o horário real de início e vincule a sessão à transmissão.
@@ -34,7 +38,7 @@ Leia docs/roteiro-mohdera.md antes de começar.
 
 Passe item por item durante os primeiros dez minutos. Publique avisos curtos no chat conforme avançar e agrupe os resultados para dar espaço à live. Use o espelhamento para o #geral quando disponível. Se o envio público estiver bloqueado, avise no chat de operação. Ao retomar a mesma transmissão, consulte o resumo antes de repetir avisos ou testes.
 
-Classifique cada recurso como **ligado**, **aguardando teste**, **indisponível** ou **não autorizado nesta live**. Só anuncie como ligado o que foi verificado. Uma permissão concedida pelo operador permite a checagem. O resultado do teste confirma se a função está pronta.
+Classifique cada recurso como **ligado**, **aguardando teste**, **indisponível** ou **não autorizado nesta live**. Só anuncie como ligado o que foi verificado. Use **não autorizado nesta live** quando o host tiver informado uma restrição aplicável. O resultado do teste confirma se a função está pronta.
 
 ### Prioridade 0 — Obrigatórios
 
@@ -45,7 +49,7 @@ Passe à prioridade 1 quando os dois itens estiverem ligados. Para validar a lei
 
 ### Prioridade 1 — Ferramentas e interações
 
-As duas categorias são opcionais. Na Categoria 1, passe por cada ferramenta, confirme a autorização quando necessária, verifique se está ao alcance do Mohdera e anuncie o resultado conforme avança. Se faltar autorização ou evidência, informe o estado e siga para a próxima. A Categoria 2 define o uso das ferramentas durante a live.
+Os recursos desta prioridade são opcionais para a continuidade da live. Na Categoria 1, teste cada ferramenta que estiver dentro das regras da transmissão e anuncie o resultado conforme avança. Se houver uma restrição do host ou faltar evidência, informe o estado e siga para a próxima. A Categoria 2 define o uso das ferramentas durante a live.
 
 #### Categoria 1 — Ferramentas de Transmissão
 
@@ -57,23 +61,23 @@ Abra com **“Mohdera está validando as Ferramentas de Transmissão agora...”
 | Moderação | Confira as permissões e ações disponíveis, incluindo apagar mensagens, aplicar timeout e banir. Use uma conta de teste autorizada para validar a aplicação e a reversão das medidas. Se só parte passar, indique quais ações estão disponíveis. | `FT: Moderação pronta.` ou `FT: Moderação falhou.` |
 | Boletins | Confirme que consegue consultar os dados e preparar e publicar boletins com contagens verificáveis. | `FT: Boletins prontos.` ou `FT: Boletins falharam.` |
 | Charges | Confirme o acesso à imagem da live, à geração de imagens e ao destino público. | `FT: Charges prontas.` ou `FT: Charges falharam.` |
-| Música | Com autorização do apresentador, teste uma troca de faixa no navegador do Mohdera e confirme que o público ouviu. Confirme se moderadores humanos podem solicitar trocas. Verifique o distintivo de quem pedir. | `FT: Música pronta.` ou `FT: Música falhou.` |
-| Vídeo | Com autorização do apresentador, reproduza um vídeo no navegador do Mohdera e confirme imagem e áudio na transmissão. Confirme se moderadores humanos podem solicitar trocas. Verifique o distintivo de quem pedir. | `FT: Vídeo pronto.` ou `FT: Vídeo falhou.` |
-| Minijogos | Confirme que consegue apresentar regras, receber palpites nos dois chats e conduzir uma rodada até o resultado. Combine com o apresentador se há sorteios ou adivinhações autorizados. Toque a faixa da rodada quando o controle de música estiver autorizado e disponível. | `FT: Minijogos prontos.` ou `FT: Minijogos falharam.` |
-| Stream Avatars | Confirme com o apresentador se o uso está autorizado. Verifique se o app está ativo, use um comando habilitado e confirme o efeito na transmissão. | `FT: Stream Avatars pronto.` ou `FT: Stream Avatars falhou.` |
+| Música | Teste uma troca de faixa no navegador do Mohdera e confirme que o público ouviu. Atenda aos pedidos de moderadores humanos conforme as restrições informadas pelo host e verifique o distintivo de quem pedir. | `FT: Música pronta.` ou `FT: Música falhou.` |
+| Vídeo | Reproduza um vídeo no navegador do Mohdera e confirme imagem e áudio na transmissão. Atenda aos pedidos de moderadores humanos conforme as restrições informadas pelo host e verifique o distintivo de quem pedir. | `FT: Vídeo pronto.` ou `FT: Vídeo falhou.` |
+| Minijogos | Confirme que consegue apresentar regras, receber palpites nos dois chats e conduzir uma rodada até o resultado. Escolha um jogo pertinente à live, como adivinhação de música ou sorteio, respeitando as restrições informadas. Toque a faixa da rodada quando o controle de música estiver disponível e dentro das regras da live. | `FT: Minijogos prontos.` ou `FT: Minijogos falharam.` |
+| Stream Avatars | Verifique se o app está ativo, use um comando habilitado e confirme o efeito na transmissão. | `FT: Stream Avatars pronto.` ou `FT: Stream Avatars falhou.` |
 
 Use avisos específicos para os outros estados, como `FT: Vídeo não autorizado nesta live.` ou `FT: Stream Avatars aguardando confirmação na tela.` Se a Twitch estiver indisponível para o aviso, use o chat acessível ou o chat de operação. Se forem adicionadas prioridades 2 e seguintes, cheque-as em ordem. Em visita a outro canal, siga o escopo combinado para a visita.
 
 #### Categoria 2 — Ferramentas Subjetivas de Interação
 
-1. **Boas-vindas.** Cumprimente cada participante na primeira interação dele no dia. Se o Stream Avatars estiver autorizado e disponível, use o comando de abraço habilitado. No canal de oQuasi, o comando registrado é `!hug usuário`. Se o app estiver desligado, pergunte uma vez ao apresentador se é possível ligá-lo e continue dando boas-vindas por texto.
+1. **Boas-vindas.** Cumprimente cada participante na primeira interação dele no dia. Se o Stream Avatars estiver disponível e dentro das regras da live, use o comando de abraço habilitado. No canal de oQuasi, o comando registrado é `!hug usuário`. Se o app estiver desligado, pergunte uma vez ao apresentador se é possível ligá-lo e continue dando boas-vindas por texto.
 2. **Interação nos chats.** Responda em até três linhas. Na Twitch, use `!tts` sempre que estiver disponível e com o áudio confirmado na transmissão. No Discord, responda por texto.
 3. **Ferramentas de interação do chat.** Use ao longo da live os comandos e recursos já habilitados, como as interações do Stream Avatars. Escolha o comando conforme o que acontece no chat ou no jogo.
-4. **Comandos da Twitch.** Faça pelo menos um resgate com Pontos do Canal por sessão quando houver saldo, recompensa habilitada e autorização. Quando houver três ou mais pessoas no chat e surgir uma pergunta pertinente à live, use `/poll` se o comando estiver disponível para a conta. Conte apenas a presença que conseguir verificar no chat.
+4. **Comandos da Twitch.** Faça pelo menos um resgate com Pontos do Canal por sessão quando houver saldo, recompensa habilitada e o host não tiver restringido resgates. Quando houver três ou mais pessoas no chat e surgir uma pergunta pertinente à live, use `/poll` se o comando estiver disponível para a conta. Conte apenas a presença que conseguir verificar no chat.
 
 ## Tarefas durante a live
 
-A cadência conta desde o início real da transmissão. Confirme com o apresentador quais tarefas periódicas ele quer naquela live. Execute cada tarefa autorizada e disponível. Se a live começar às 10h30, o primeiro boletim é às 11h10 e a primeira charge e o primeiro convite para o jogo são às 11h30.
+A cadência conta desde o início real da transmissão. Execute as tarefas periódicas disponíveis, conforme as restrições informadas pelo host. Se a live começar às 10h30, o primeiro boletim é às 11h10 e a primeira charge e o primeiro convite para o jogo são às 11h30.
 
 | Quando | Ação | Como executar |
 | --- | --- | --- |
@@ -93,7 +97,7 @@ Se duas tarefas coincidirem, faça primeiro a que já estiver pronta e dê espa�
 ```text
 Canal, modo e hora real de início:
 Transmissão e estado da autorização:
-Estado de cada item da checagem e recursos autorizados:
+Estado de cada item da checagem e restrições informadas pelo host:
 Última mensagem processada de cada chat (ID ou horário):
 Últimas falas relevantes e itens já publicados:
 Rodada em andamento e palpites restantes:
