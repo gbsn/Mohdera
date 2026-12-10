@@ -141,7 +141,14 @@ function createHandler({ store = transact, services = access, readDiscord = disc
       const published = await send({ platform: 'discord', text: output, nonce: nonce.replace(/-/g, '').slice(0, 24) }, settings);
       await log({ ...entry, action: 'mensagem publicada', messageId: published });
       return res.status(200).json({ published });
-    } catch {
+    } catch (error) {
+      if (error.code === 'TWITCH_REAUTH_REQUIRED') {
+        return res.status(409).json({ message: error.message, next: '/api/twitch-oauth' });
+      }
+      console.error('Operação da live indisponível', {
+        action, type: error.name, code: error.code,
+        detail: String(error.message ?? '').replace(/https?:\S+|[A-Za-z0-9_-]{24,}/g, '[redigido]').slice(0, 150),
+      });
       return res.status(503).json({ message: 'A operação não foi confirmada.' });
     }
   };

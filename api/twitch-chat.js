@@ -43,7 +43,7 @@ async function connections() {
   const stored = await storedConnections();
   if (stored) return stored;
 
-  // Recover the existing grant from Twitch if the old store could not be read.
+  // Recover account metadata from Twitch when the old store is unavailable.
   const accessToken = await token();
   const usersResponse = await helix('users?login=mohdera&login=oquasi', accessToken);
   if (!usersResponse.ok) throw new Error('Não foi possível conferir as contas na Twitch.');
@@ -52,26 +52,28 @@ async function connections() {
   const channel = users.find(user => user.login === 'oquasi');
   if (!bot || !channel) throw new Error('As contas do Mohdera e do oQuasi não foram encontradas.');
 
-  let after;
-  do {
-    const query = new URLSearchParams({ type: topic });
-    if (after) query.set('after', after);
-    const response = await helix('eventsub/subscriptions?' + query, accessToken);
-    if (!response.ok) throw new Error('A Twitch não confirmou as permissões existentes.');
-    const { data, pagination } = await response.json();
-    const existing = data.some(item => item.status === 'enabled' && item.transport.callback === callback &&
-      item.condition.user_id === bot.id && item.condition.broadcaster_user_id === channel.id);
-    if (existing) {
-      const recoveredAt = new Date().toISOString();
-      await Promise.all([
-        saveConnection('bot', { userId: bot.id, login: bot.login, recoveredAt }),
-        saveConnection('channel', { userId: channel.id, login: channel.login, recoveredAt }),
-      ]);
-      return { user_id: bot.id, broadcaster_user_id: channel.id };
-    }
-    after = pagination?.cursor;
-  } while (after);
-  throw new Error('As duas contas precisam autorizar o aplicativo.');
+  const query = new URLSearchParams([['user_id', bot.id], ['user_id', channel.id]]);
+  const response = await helix('authorization/users?' + query, accessToken);
+  if (!response.ok) throw new Error('A Twitch não confirmou as permissões existentes (HTTP ' + response.status + ').');
+  const { data } = await response.json();
+  const authorized = (user, scopes) => {
+    const grant = data.find(row => row.user_id === user.id && row.has_authorized);
+    return scopes.every(scope => grant?.scopes?.includes(scope));
+  };
+  const missing = [];
+  if (!authorized(bot, ['user:read:chat', 'user:write:chat', 'user:bot'])) missing.push('@Mohdera');
+  if (!authorized(channel, ['channel:bot'])) missing.push('@oQuasi');
+  if (missing.length) {
+    const error = new Error('Reconecte ' + missing.join(' e ') + ' na página Twitch do Mohdera.');
+    error.code = 'TWITCH_REAUTH_REQUIRED';
+    throw error;
+  }
+  const recoveredAt = new Date().toISOString();
+  await Promise.all([
+    saveConnection('bot', { userId: bot.id, login: bot.login, recoveredAt }),
+    saveConnection('channel', { userId: channel.id, login: channel.login, recoveredAt }),
+  ]);
+  return { user_id: bot.id, broadcaster_user_id: channel.id };
 }
 
 async function subscribe(accessToken, condition, subscriptionType = topic) {
