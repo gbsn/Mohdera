@@ -8,7 +8,7 @@ module.exports = async function activity(req, res) {
   const day = params.get('date') || dayFormat.format(new Date());
   const after = params.get('after');
   const before = params.get('before');
-  const id = /^\d{13}-[a-f\d-]{36}$/;
+  const id = /^\d{13}-(?:[a-f\d-]{36}|twitch-[a-f\d]{24})$/;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || (after && !id.test(after)) ||
       (before && !id.test(before)) || (after && before)) return res.status(400).end();
   try {

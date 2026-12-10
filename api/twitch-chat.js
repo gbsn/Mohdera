@@ -1,7 +1,8 @@
 const { createHash, createHmac } = require('node:crypto');
 const { equal, sessionActive } = require('../lib/ritual.cjs');
 const { transact } = require('../lib/ritual-store.cjs');
-const { dayFormat, record } = require('../lib/activity.cjs');
+const { record, saveEvent } = require('../lib/activity.cjs');
+const { connections: storedConnections, saveConnection } = require('../lib/twitch-connections.cjs');
 const { generate, discordSince } = require('../lib/twitch-brain.cjs');
 const { sendMessage } = require('../lib/messages.cjs');
 const { isOperator } = require('./ritual.js').operatorAccess;
@@ -15,16 +16,6 @@ const greeting = 'Cheguei, oQuasi! Manda uma mensagem normal no chat pra eu test
 
 function webhookKey() {
   return createHmac('sha256', process.env.MOHDERA_RITUAL_SECRET).update('mohdera-twitch-eventsub-v1').digest('hex');
-}
-
-async function connections() {
-  const { get } = await import('@vercel/blob');
-  const [bot, channel] = await Promise.all(['bot', 'channel'].map(async role => {
-    const blob = await get('twitch/connections/' + role + '.json', { access: 'private', useCache: false });
-    if (blob?.statusCode === 200) return new Response(blob.stream).json();
-  }));
-  if (!bot || !channel) throw new Error('As duas contas precisam autorizar o aplicativo.');
-  return { user_id: bot.userId, broadcaster_user_id: channel.userId };
 }
 
 async function token() {
@@ -46,6 +37,41 @@ async function helix(route, accessToken, body) {
     body: body ? JSON.stringify(body) : undefined,
     signal: AbortSignal.timeout(6000),
   });
+}
+
+async function connections() {
+  const stored = await storedConnections();
+  if (stored) return stored;
+
+  // Recover the existing grant from Twitch if the old store could not be read.
+  const accessToken = await token();
+  const usersResponse = await helix('users?login=mohdera&login=oquasi', accessToken);
+  if (!usersResponse.ok) throw new Error('Não foi possível conferir as contas na Twitch.');
+  const { data: users } = await usersResponse.json();
+  const bot = users.find(user => user.login === 'mohdera');
+  const channel = users.find(user => user.login === 'oquasi');
+  if (!bot || !channel) throw new Error('As contas do Mohdera e do oQuasi não foram encontradas.');
+
+  let after;
+  do {
+    const query = new URLSearchParams({ type: topic });
+    if (after) query.set('after', after);
+    const response = await helix('eventsub/subscriptions?' + query, accessToken);
+    if (!response.ok) throw new Error('A Twitch não confirmou as permissões existentes.');
+    const { data, pagination } = await response.json();
+    const existing = data.some(item => item.status === 'enabled' && item.transport.callback === callback &&
+      item.condition.user_id === bot.id && item.condition.broadcaster_user_id === channel.id);
+    if (existing) {
+      const recoveredAt = new Date().toISOString();
+      await Promise.all([
+        saveConnection('bot', { userId: bot.id, login: bot.login, recoveredAt }),
+        saveConnection('channel', { userId: channel.id, login: channel.login, recoveredAt }),
+      ]);
+      return { user_id: bot.id, broadcaster_user_id: channel.id };
+    }
+    after = pagination?.cursor;
+  } while (after);
+  throw new Error('As duas contas precisam autorizar o aplicativo.');
 }
 
 async function subscribe(accessToken, condition, subscriptionType = topic) {
@@ -128,11 +154,10 @@ async function relayToDiscord(message, receivedAt, current) {
   const messageId = await sendMessage({ platform: 'discord', text, nonce: delivery }, env);
   const at = new Date(receivedAt);
   const id = at.getTime() + '-twitch-' + delivery;
-  const { put } = await import('@vercel/blob');
-  await put('activity/' + dayFormat.format(at) + '/' + id + '.json', JSON.stringify({
+  await saveEvent({
     id, at: at.toISOString(), platform: 'discord', source: 'twitch-relay', action: 'mensagem da Twitch encaminhada',
     pilotId: current.id, author, messageId, twitchMessageId: message.message_id,
-  }), { access: 'private', contentType: 'application/json', allowOverwrite: true });
+  });
 }
 
 const brainLength = 5 * 60_000;

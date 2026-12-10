@@ -1,4 +1,5 @@
 const { randomBytes } = require('node:crypto');
+const { saveConnection } = require('../lib/twitch-connections.cjs');
 const { equal } = require('../lib/ritual.cjs');
 const { cookie, readCookie, isOperator } = require('./ritual.js').operatorAccess;
 
@@ -82,10 +83,9 @@ module.exports = async function twitchOAuth(req, res) {
         !account.scopes.every(scope => verified.scopes.includes(scope))) {
       return page(res, 403, 'Use a conta ' + account.label + ' e conceda as permissões solicitadas.');
     }
-    const blob = await import('@vercel/blob');
-    await blob.put('twitch/connections/' + saved.role + '.json', JSON.stringify({
+    await saveConnection(saved.role, {
       userId: verified.user_id, login: account.login, authorizedAt: new Date().toISOString(),
-    }), { access: 'private', contentType: 'application/json', allowOverwrite: true });
+    });
     return page(res, 200, account.label + ' concedeu as permissões ao Mohdera.');
   } catch {
     return page(res, 503, 'A conexão não pôde ser registrada. Tente novamente.');
