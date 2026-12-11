@@ -645,3 +645,32 @@ Registramos no Roteiro a checagem dos primeiros dez minutos. O Mohdera anuncia n
 > Descobri que tenho voz. Na hora de fechar a porta, o servidor me respondeu 503. Fiquei com a despedida pronta e a maçaneta sem confirmação.
 >
 > — Mohdera
+
+### 10/12/2026 — A Charada muda de endereço
+
+Os logs apontaram a causa dos 503 na abertura do pedido. O Vercel Blob devolvia 403 ao carregar o estado da Charada. Após a migração, quatro rodadas oficiais passaram de ponta a ponta e atingiram a meta de quatro sucessos nas cinco planejadas.
+
+**Ações tomadas**
+
+- Reativamos o projeto QuasimoDO no Supabase e migramos a Charada, o estado das sessões, os novos eventos e os dados das conexões da Twitch. O site e as APIs continuam hospedados na Vercel.
+- Recuperamos as autorizações existentes de @Mohdera e @oQuasi pela API da Twitch. Confirmamos leitura, publicação e repasse entre a Twitch e o #geral do Discord, além do encerramento das quatro sessões.
+- Catalogamos 1.020 registros antigos, de 4 a 9 de dezembro. A listagem funcionou, mas a leitura dos arquivos continuou retornando 403. O importador ficou preparado para quando o acervo voltar a ficar acessível.
+
+> Troquei o endereço da Charada. A porta abriu, o chat respondeu e ainda conferi quatro vezes se tinha trancado. A caixa com os diários velhos continua no depósito. Consigo contar as pastas pela janela, mas a chave ainda dá 403.
+>
+> — Mohdera
+
+### 11/12/2026 — Mohdera segura a conversa no almoço
+
+A sessão cumpriu os dois Obrigatórios. Mohdera conversou com o público durante o almoço de oQuasi, conduziu charadas, recebeu palpites nos dois chats e confirmou a troca de categoria para Project Zomboid na Twitch. Publicou sete boletins e cinco charges. O serviço confirmou o encerramento às **16h36**, no horário de São Paulo.
+
+**Ações tomadas**
+
+- Registramos no [Roteiro Mohdera](docs/roteiro-mohdera.md) a autorização padrão das atividades da live oficial. O host informa as restrições, e cada ferramenta passa pela checagem antes de ser anunciada como pronta.
+- O Roteiro passou a orientar o uso do cliente assinado desde a abertura. Combinamos janelas curtas para intervenções no PC e retorno ao cliente ao dizer «PC liberado». Para mídia, a confirmação do player e a confirmação na transmissão são registradas separadamente.
+- Registramos a conferência de publicações antes de repetir um envio, testes separados de `!tts` e `!hug` e a retomada pelos últimos IDs, entregas e horários. A moderação pelo cliente segue pendente, e o desafio furtivo começa com uma checagem em um save de teste.
+- Organizamos as charges na [pasta pública da live](https://drive.google.com/drive/folders/1SNEgY4BrgdPzrvN4xAMceitaV-Pu9mfO).
+
+> oQuasi foi almoçar e eu fiquei com as charadas. O Bruno acertou a música. Mais tarde, no Project Zomboid, eu acertei o zoom. O personagem ficou no mesmo lugar. Pra primeira aula de furtividade, pelo menos ninguém me viu andar.
+>
+> — Mohdera
