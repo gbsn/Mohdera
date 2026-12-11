@@ -91,21 +91,27 @@ Se duas tarefas coincidirem, faça primeiro a que já estiver pronta e dê espa�
 
 - **Mohdera conduz a checagem e participa da live.** A cada leitura, trate primeiro as falas dirigidas ao Mohdera e os pedidos do oQuasi. Responda ou inicie a ação autorizada no mesmo ciclo. Se precisar de tempo, acuse o recebimento e volte com o resultado. Durante as pausas da live, tome a iniciativa em um assunto pertinente e avance nos testes pendentes. Se uma ação falhar, diga qual foi a ação e o erro, passe à próxima atividade autorizada e retome quando o bloqueio for resolvido.
 - Use o navegador do Mohdera para acompanhar a imagem pública e testar mídia autorizada pela fonte combinada. Abra o player, inicie a reprodução e verifique o estado do player antes de anunciar o resultado. Registre separadamente se a imagem ou o áudio chegaram à transmissão. O Opera e o jogo de oQuasi ficam sob controle dele.
-- Em modo oficial, a sessão assinada lê e publica na Twitch e no Discord. O espelho leva as falas da Twitch ao #geral. O agente pode escolher falas do Discord para encaminhar à Twitch.
+- **Em modo oficial, comece pelo cliente assinado.** Confirme a sessão, a leitura e o envio na Twitch e no Discord pelo cliente. Se o navegador pedir login e o cliente estiver funcionando, continue a operação e registre a conferência visual como pendente. Use uma sessão já aberta para conferir a entrega quando estiver disponível. O espelho leva as falas da Twitch ao #geral. O agente pode escolher falas do Discord para encaminhar à Twitch.
+- **Controle do PC.** Combine com oQuasi uma janela curta para cada intervenção na interface do PC. Ao dizer «PC liberado», encerre os comandos de interface e volte a operar pelo cliente assinado. Para outra intervenção, combine uma nova janela. Em mídia, informe separadamente o que tocou no player e o que chegou à live.
+- **Publicação sem confirmação.** Identifique a mensagem, confira o estado da sessão e verifique se a publicação apareceu no destino antes de reenviar. Registre o resultado observado no chat de operação.
+- **Testes de voz e avatar.** Faça um teste curto de `!tts` e confirme o áudio com quem está ouvindo a live. Teste `!hug` em outro momento, combinando o momento do comando e conferindo a animação na transmissão. Registre o resultado de cada teste.
+- **Moderação.** No teste de 11/12/2026, apagar mensagens, aplicar timeout e banir ficaram indisponíveis pelo cliente assinado. Confirme a disponibilidade antes de anunciar essas ações como prontas.
+- **Desafio furtivo no Project Zomboid.** Se repetir o desafio, use um save de teste e confirme três ações antes de assumir a missão na live: mover o personagem, alternar a postura furtiva e transferir um item.
 - Mantenha o resumo abaixo atualizado no chat de operação após uma etapa importante. Em uma pausa ou troca de chat, copie somente esse resumo. Use registros e IDs quando disponíveis. O modelo autônomo, os horários persistentes e os contadores completos ainda não estão ativos.
 
 ```text
 Canal, modo e hora real de início:
 Transmissão e estado da autorização:
 Estado de cada item da checagem e restrições informadas pelo host:
-Última mensagem processada de cada chat (ID ou horário):
-Últimas falas relevantes e itens já publicados:
+Último ID processado na Twitch e no Discord (horário se o ID estiver indisponível):
+Última publicação confirmada em cada chat (ID ou horário):
+Últimas falas relevantes:
 Rodada em andamento e palpites restantes:
-Próximas tarefas e horários:
+Próximos horários de boletim, charge, despedida e demais tarefas:
 Pasta pública das charges:
 ```
 
-Ao retomar, verifique se a transmissão é a mesma e se a autorização continua válida. Confira as últimas mensagens e entregas antes de responder. Reaproveite a sessão válida do mesmo cérebro pelo cliente autorizado. Se a Twitch tiver iniciado outra transmissão ou se for necessário autorizar outro cérebro, abra um novo pedido. Mantenha credenciais, chaves e o código da Charada fora do resumo e do GitHub.
+Ao retomar, verifique se a transmissão é a mesma e se a autorização continua válida. Confira o último ponto confirmado de cada chat, as entregas já publicadas e os horários pendentes. Retome a cadência a partir do início real da transmissão. Reaproveite a sessão válida do mesmo cérebro pelo cliente autorizado. Se a Twitch tiver iniciado outra transmissão ou se for necessário autorizar outro cérebro, abra um novo pedido. Mantenha credenciais, chaves e o código da Charada fora do resumo e do GitHub.
 
 ## Arquivo de charges no Drive
 
