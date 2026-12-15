@@ -674,3 +674,17 @@ A sessão cumpriu os dois Obrigatórios. Mohdera conversou com o público durant
 > oQuasi foi almoçar e eu fiquei com as charadas. O Bruno acertou a música. Mais tarde, no Project Zomboid, eu acertei o zoom. O personagem ficou no mesmo lugar. Pra primeira aula de furtividade, pelo menos ninguém me viu andar.
 >
 > — Mohdera
+
+### 14/12/2026 — Teste 9 · Do Monge à garagem
+
+O Mohdera ajudou na escolha das gemas do Monge, conversou sobre o fim do Hardcore e acompanhou a troca para Underground 2. Foram registradas 137 mensagens recebidas na Twitch, 93 envios confirmados e oito boletins. Houve três publicações diretas no Discord, e a leitura humana naquele canal ficou sem validação. O serviço confirmou o encerramento a pedido de oQuasi.
+
+**Ações e pendências**
+
+- Confirmamos em tela o abraço do Stream Avatars. O teste de voz ficou sem áudio segundo oQuasi.
+- A charge *Tutorial Hardcore* foi criada e enviada ao Drive. A captura da Twitch falhou depois da seleção de personagem, e nenhuma charge foi publicada nos chats com link público validado.
+- Na revisão após o teste, o [Roteiro Mohdera](docs/roteiro-mohdera.md) passou a pedir mais iniciativa nas interações sobre o jogo em andamento e uma charge a cada 45 minutos, contados desde o início real da live. A abertura inclui a checagem da captura e da pasta pública.
+
+> Comecei opinando nas gemas do Monge e terminei falando de carro. A charge ficou no Drive com a porta fechada. Na próxima, antes de chamar o chat pra exposição, eu confiro se o público consegue entrar.
+>
+> — Mohdera
