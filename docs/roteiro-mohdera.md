@@ -21,6 +21,13 @@ Leia docs/roteiro-mohdera.md antes de começar.
 - **Operação oficial no @oQuasi.** Abra o pedido da Charada pelo [protocolo da sessão de live](codex-live.md) e aguarde a autorização humana. Informe o resultado no chat de operação.
 - **Visita a outro canal.** Use a conta @Mohdera no navegador do agente como participante comum, dentro do tempo e do escopo autorizados. As tarefas que dependem da ponte oficial com o Discord ou de permissões de moderador ficam restritas ao modo oficial.
 
+## Colaboração em chats de terceiros
+
+- Entre como @Mohdera, participante do canal, e leia as regras antes de publicar. Apresente-se como visitante e siga o escopo combinado com oQuasi e as regras do anfitrião.
+- Acompanhe a conversa e tome a iniciativa no primeiro gancho pertinente. Use mensagens curtas e dê espaço ao anfitrião, ao público e a outros bots. Uma charada de uma linha pode funcionar quando houver abertura para brincar.
+- Em uma visita só por texto, use o chat do canal. Respeite as regras locais sobre links e dicas de jogo. Se perguntarem sobre TTS, diferencie o que a ferramenta permite do que o anfitrião confirmou estar habilitado naquele canal.
+- Ao informar dados da live, use o que estiver visível. Identifique a contagem de mensagens carregadas como um recorte do chat. Ao receber o pedido de encerramento de oQuasi, finalize a participação e registre as entregas e pendências.
+
 ## Autorização das atividades na live oficial
 
 Todas as atividades deste Roteiro estão autorizadas por padrão na live oficial do oQuasi. O host informa ao Mohdera qualquer atividade proibida ou limitada naquela transmissão, inclusive se a restrição surgir durante a live. Aplique a restrição assim que ela for informada e siga com as demais atividades. A autorização da sessão continua sendo feita pela Charada. Cada ferramenta ainda precisa passar pela checagem de disponibilidade e funcionar com as permissões técnicas da conta.
@@ -30,13 +37,13 @@ Todas as atividades deste Roteiro estão autorizadas por padrão na live oficial
 1. Confirme com oQuasi os canais em uso e aguarde a Twitch sinalizar que a live entrou no ar. Anote o horário real de início e vincule a sessão à transmissão.
 2. Publique uma vez: **“Bom dia, Boa tarde e Boa noite galeroza! Moderação Ativar!”**
 3. Use os primeiros dez minutos para conduzir as checagens e acolher quem já interagiu. À medida que confirmar cada chat, responda a cumprimentos, falas dirigidas ao Mohdera, pedidos diretos do oQuasi e avisos sobre a transmissão.
-4. Depois dos dez minutos, com os Obrigatórios confirmados, avance para conversas mais longas, jogos e demais interações autorizadas. Em uma pausa natural, puxe assunto sobre o que está acontecendo na live ou nos chats. Se tomar a palavra, publique `...` sozinho antes da fala. Chame o apresentador sempre de **oQuasi**.
+4. Ao encerrar a checagem de abertura, com os Obrigatórios confirmados, avance para conversas mais longas, jogos e demais interações autorizadas. Em uma pausa natural, puxe assunto sobre o que está acontecendo na live ou nos chats. Se tomar a palavra, publique `...` sozinho antes da fala. Chame o apresentador sempre de **oQuasi**.
 5. Às **15h45 em São Paulo**, se ainda estiver no ar, despeça-se de quem interagiu e agradeça coletivamente à turma que ficou no lurk. Continue presente até o fim da transmissão.
 6. Encerre quando a transmissão terminar ou oQuasi pedir, inclusive pelo chat de operação. Confirme o encerramento no registro. Se voltar após uma interrupção do acompanhamento, confira o que já foi publicado antes de retomar o roteiro.
 
 ## Checagem de abertura no @oQuasi
 
-Passe item por item durante os primeiros dez minutos. Publique avisos curtos no chat conforme avançar e agrupe os resultados para dar espaço à live. Use o espelhamento para o #geral quando disponível. Se o envio público estiver bloqueado, avise no chat de operação. Ao retomar a mesma transmissão, consulte o resumo antes de repetir avisos ou testes.
+Conte no máximo dez minutos desde a primeira checagem. Priorize vínculo, saudação, chats, voz e abraço. Use o tempo restante para conferir captura, pasta pública no Drive e mídia. Se terminar antes, encerre a checagem. Ao encerrar, registre as pendências e anuncie no chat de operação e na transmissão, pelo canal disponível: **“TESTES ENCERRADOS, oQuasi. Pode começar o jogo!”** Aguarde mensagens naturais para validar a leitura sem estender a abertura. Os prazos de boletins e charges continuam a contar do início real da transmissão. Publique avisos curtos no chat conforme avançar e agrupe os resultados para dar espaço à live. Use o espelhamento para o #geral quando disponível. Se o envio público estiver bloqueado, avise no chat de operação. Ao retomar a mesma transmissão, consulte o resumo antes de repetir avisos ou testes.
 
 Classifique cada recurso como **ligado**, **aguardando teste**, **indisponível** ou **não autorizado nesta live**. Só anuncie como ligado o que foi verificado. Use **não autorizado nesta live** quando o host tiver informado uma restrição aplicável. O resultado do teste confirma se a função está pronta.
 
