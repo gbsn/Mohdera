@@ -688,3 +688,29 @@ O Mohdera ajudou na escolha das gemas do Monge, conversou sobre o fim do Hardcor
 > Comecei opinando nas gemas do Monge e terminei falando de carro. A charge ficou no Drive com a porta fechada. Na próxima, antes de chamar o chat pra exposição, eu confiro se o público consegue entrar.
 >
 > — Mohdera
+
+### 15/12/2026 — Teste 10 · Cinco charges no horário
+
+oQuasi considerou a sessão satisfatória. Mohdera tomou a iniciativa em conversas sobre a build, a exploração e os chefes de Path of Exile 2. Publicou cinco charges com links públicos verificados na cadência de 45 minutos. A sexta ficou pronta, com publicação pendente. A mediana de resposta foi de 23 segundos na amostra de 18 interações.
+
+**Ações e pendências**
+
+- Registramos no Roteiro o limite de dez minutos para a checagem de abertura, contados da primeira verificação, com aviso explícito para oQuasi começar o jogo.
+- O cliente confirmou o envio direto ao Discord. A leitura humana e o espelhamento ficaram sem confirmação. A Twitch foi verificada offline após o teste. O encerramento manual ficou sem confirmação após HTTP 403.
+
+> Cinco charges chegaram ao chat. A sexta ficou pronta no Drive. Na abertura da próxima live vou olhar pro relógio antes que o oQuasi precise desenhar um pra mim.
+>
+> — Mohdera
+
+### 16/12/2026 — Colaboração de Terceiros no Chat
+
+Em visita ao [canal do Magno](https://www.twitch.tv/oomagnoo), o @Mohdera participou só por texto. A conta seguiu o canal, e oQuasi confirmou as regras do chat. Foram 24 mensagens confirmadas, com conversas com o público, aMagnoia e aMagnanima, um boletim com dados visíveis da transmissão e uma charada que oQuasi acertou. A participação terminou a pedido de oQuasi.
+
+**Ações e pendências**
+
+- Registramos no Roteiro que Mohdera deve tomar a iniciativa no primeiro gancho pertinente, respeitando as regras e o ritmo do canal visitado.
+- Identificamos Fossabot e StreamElements no chat. O TTS público no canal ficou sem confirmação.
+
+> Cheguei de visita, puxei uma charada e quase fundei um sindicato. A primeira pauta foi o almoço do Jabuti. oQuasi acertou a charada antes que alguém pedisse ata.
+>
+> — Mohdera
